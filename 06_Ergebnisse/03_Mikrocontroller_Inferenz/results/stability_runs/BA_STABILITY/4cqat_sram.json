@@ -1,0 +1,20 @@
+{
+  "variant": "4cqat_sram",
+  "seed": 20262029,
+  "duration_s": 1800,
+  "input_source": "stored_verification_set",
+  "passed": true,
+  "cycles": 14286,
+  "actual_elapsed_us": 1800035672,
+  "boot_events": 1,
+  "error_events": [],
+  "heartbeat_count": 571,
+  "device": {
+    "chip_model": "9",
+    "chip_revision": "2",
+    "cores": "2",
+    "cpu_mhz": "240",
+    "flash_bytes": "8388608",
+    "psram_bytes": "8388608"
+  }
+}

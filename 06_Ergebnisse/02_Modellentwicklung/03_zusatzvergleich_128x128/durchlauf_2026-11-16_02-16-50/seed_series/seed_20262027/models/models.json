@@ -1,0 +1,684 @@
+{
+  "seed": 20262027,
+  "models": {
+    "8bit_FP32": {
+      "file": "models/8bit/fp32.tflite",
+      "bytes": 1602120,
+      "input_dtype": "<class 'numpy.float32'>",
+      "output_dtype": "<class 'numpy.float32'>",
+      "integer_only_ok": false,
+      "input_shape": [
+        1,
+        128,
+        128,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_quantization": [
+        0.0,
+        0.0
+      ],
+      "output_quantization": [
+        0.0,
+        0.0
+      ],
+      "operator_counts": {
+        "ADD": 10,
+        "CONV_2D": 35,
+        "DEPTHWISE_CONV_2D": 17,
+        "FULLY_CONNECTED": 1,
+        "LOGISTIC": 1,
+        "MEAN": 1
+      }
+    },
+    "8bit_PTQ": {
+      "file": "models/8bit/int8_ptq.tflite",
+      "bytes": 618984,
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>",
+      "integer_only_ok": true,
+      "input_shape": [
+        1,
+        128,
+        128,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_quantization": [
+        0.0078125,
+        0.0
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128.0
+      ],
+      "operator_counts": {
+        "ADD": 10,
+        "CONV_2D": 35,
+        "DEPTHWISE_CONV_2D": 17,
+        "FULLY_CONNECTED": 1,
+        "LOGISTIC": 1,
+        "MEAN": 1
+      }
+    },
+    "8bit_QAT": {
+      "file": "models/8bit/int8_qat.tflite",
+      "bytes": 628848,
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>",
+      "integer_only_ok": true,
+      "input_shape": [
+        1,
+        128,
+        128,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_quantization": [
+        0.0078125,
+        0.0
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128.0
+      ],
+      "operator_counts": {
+        "ADD": 10,
+        "CONV_2D": 35,
+        "DEPTHWISE_CONV_2D": 17,
+        "FULLY_CONNECTED": 1,
+        "LOGISTIC": 1,
+        "MEAN": 1
+      }
+    },
+    "4bit_round_FP32": {
+      "file": "models/4bit_round/fp32.tflite",
+      "bytes": 1602120,
+      "input_dtype": "<class 'numpy.float32'>",
+      "output_dtype": "<class 'numpy.float32'>",
+      "integer_only_ok": false,
+      "input_shape": [
+        1,
+        128,
+        128,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_quantization": [
+        0.0,
+        0.0
+      ],
+      "output_quantization": [
+        0.0,
+        0.0
+      ],
+      "operator_counts": {
+        "ADD": 10,
+        "CONV_2D": 35,
+        "DEPTHWISE_CONV_2D": 17,
+        "FULLY_CONNECTED": 1,
+        "LOGISTIC": 1,
+        "MEAN": 1
+      }
+    },
+    "4bit_round_PTQ": {
+      "file": "models/4bit_round/int8_ptq.tflite",
+      "bytes": 618984,
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>",
+      "integer_only_ok": true,
+      "input_shape": [
+        1,
+        128,
+        128,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_quantization": [
+        0.0078125,
+        0.0
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128.0
+      ],
+      "operator_counts": {
+        "ADD": 10,
+        "CONV_2D": 35,
+        "DEPTHWISE_CONV_2D": 17,
+        "FULLY_CONNECTED": 1,
+        "LOGISTIC": 1,
+        "MEAN": 1
+      }
+    },
+    "4bit_round_QAT": {
+      "file": "models/4bit_round/int8_qat.tflite",
+      "bytes": 628848,
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>",
+      "integer_only_ok": true,
+      "input_shape": [
+        1,
+        128,
+        128,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_quantization": [
+        0.0078125,
+        0.0
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128.0
+      ],
+      "operator_counts": {
+        "ADD": 10,
+        "CONV_2D": 35,
+        "DEPTHWISE_CONV_2D": 17,
+        "FULLY_CONNECTED": 1,
+        "LOGISTIC": 1,
+        "MEAN": 1
+      }
+    },
+    "4bit_cut_FP32": {
+      "file": "models/4bit_cut/fp32.tflite",
+      "bytes": 1602120,
+      "input_dtype": "<class 'numpy.float32'>",
+      "output_dtype": "<class 'numpy.float32'>",
+      "integer_only_ok": false,
+      "input_shape": [
+        1,
+        128,
+        128,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_quantization": [
+        0.0,
+        0.0
+      ],
+      "output_quantization": [
+        0.0,
+        0.0
+      ],
+      "operator_counts": {
+        "ADD": 10,
+        "CONV_2D": 35,
+        "DEPTHWISE_CONV_2D": 17,
+        "FULLY_CONNECTED": 1,
+        "LOGISTIC": 1,
+        "MEAN": 1
+      }
+    },
+    "4bit_cut_PTQ": {
+      "file": "models/4bit_cut/int8_ptq.tflite",
+      "bytes": 618984,
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>",
+      "integer_only_ok": true,
+      "input_shape": [
+        1,
+        128,
+        128,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_quantization": [
+        0.0078125,
+        0.0
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128.0
+      ],
+      "operator_counts": {
+        "ADD": 10,
+        "CONV_2D": 35,
+        "DEPTHWISE_CONV_2D": 17,
+        "FULLY_CONNECTED": 1,
+        "LOGISTIC": 1,
+        "MEAN": 1
+      }
+    },
+    "4bit_cut_QAT": {
+      "file": "models/4bit_cut/int8_qat.tflite",
+      "bytes": 628848,
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>",
+      "integer_only_ok": true,
+      "input_shape": [
+        1,
+        128,
+        128,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_quantization": [
+        0.0078125,
+        0.0
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128.0
+      ],
+      "operator_counts": {
+        "ADD": 10,
+        "CONV_2D": 35,
+        "DEPTHWISE_CONV_2D": 17,
+        "FULLY_CONNECTED": 1,
+        "LOGISTIC": 1,
+        "MEAN": 1
+      }
+    }
+  },
+  "fp32_tflite_equivalence": {
+    "8bit": {
+      "bit_depth": 8,
+      "n_images": 16,
+      "max_abs_diff": 8.225440979003906e-06,
+      "mean_abs_diff": 7.085590709721146e-07,
+      "tolerance": 0.0001,
+      "decision_threshold": 0.5,
+      "decision_disagreement_count": 0,
+      "passed": true,
+      "image_ids": [
+        "B0016_W0_T0_P3_D0_L3",
+        "B0017_W0_T0_P3_D1_L4",
+        "B0306_W0_T1_P1_D0_L1",
+        "B0307_W0_T1_P1_D1_L2",
+        "B0611_W0_T5_P2_D0_L2",
+        "B0612_W0_T5_P2_D1_L3",
+        "B0901_W0_T9_P0_D0_L0",
+        "B0902_W0_T9_P0_D1_L1",
+        "B1216_W0_T13_P3_D0_L3",
+        "B1217_W0_T13_P3_D1_L4",
+        "B1501_W0_T17_P0_D0_L0",
+        "B1502_W0_T17_P0_D1_L1",
+        "B1816_W0_T21_P3_D0_L3",
+        "B1817_W0_T21_P3_D1_L4",
+        "B2121_W0_T25_P4_D0_L4",
+        "B2122_W0_T25_P4_D1_L0"
+      ]
+    },
+    "4bit_round": {
+      "bit_depth": 4,
+      "n_images": 16,
+      "max_abs_diff": 1.4930963516235352e-05,
+      "mean_abs_diff": 8.708912559995952e-07,
+      "tolerance": 0.0001,
+      "decision_threshold": 0.5,
+      "decision_disagreement_count": 0,
+      "passed": true,
+      "image_ids": [
+        "B0016_W0_T0_P3_D0_L3",
+        "B0017_W0_T0_P3_D1_L4",
+        "B0306_W0_T1_P1_D0_L1",
+        "B0307_W0_T1_P1_D1_L2",
+        "B0611_W0_T5_P2_D0_L2",
+        "B0612_W0_T5_P2_D1_L3",
+        "B0901_W0_T9_P0_D0_L0",
+        "B0902_W0_T9_P0_D1_L1",
+        "B1216_W0_T13_P3_D0_L3",
+        "B1217_W0_T13_P3_D1_L4",
+        "B1501_W0_T17_P0_D0_L0",
+        "B1502_W0_T17_P0_D1_L1",
+        "B1816_W0_T21_P3_D0_L3",
+        "B1817_W0_T21_P3_D1_L4",
+        "B2121_W0_T25_P4_D0_L4",
+        "B2122_W0_T25_P4_D1_L0"
+      ]
+    },
+    "4bit_cut": {
+      "bit_depth": 4,
+      "n_images": 16,
+      "max_abs_diff": 1.3142824172973633e-05,
+      "mean_abs_diff": 5.483825020746735e-07,
+      "tolerance": 0.0001,
+      "decision_threshold": 0.5,
+      "decision_disagreement_count": 0,
+      "passed": true,
+      "image_ids": [
+        "B0016_W0_T0_P3_D0_L3",
+        "B0017_W0_T0_P3_D1_L4",
+        "B0306_W0_T1_P1_D0_L1",
+        "B0307_W0_T1_P1_D1_L2",
+        "B0611_W0_T5_P2_D0_L2",
+        "B0612_W0_T5_P2_D1_L3",
+        "B0901_W0_T9_P0_D0_L0",
+        "B0902_W0_T9_P0_D1_L1",
+        "B1216_W0_T13_P3_D0_L3",
+        "B1217_W0_T13_P3_D1_L4",
+        "B1501_W0_T17_P0_D0_L0",
+        "B1502_W0_T17_P0_D1_L1",
+        "B1816_W0_T21_P3_D0_L3",
+        "B1817_W0_T21_P3_D1_L4",
+        "B2121_W0_T25_P4_D0_L4",
+        "B2122_W0_T25_P4_D1_L0"
+      ]
+    }
+  },
+  "ptq_qat_pair_checks": {
+    "8bit": {
+      "passed": true,
+      "input_shape": [
+        1,
+        128,
+        128,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_levels_checked": 256,
+      "distinct_input_codes_ptq": 256,
+      "distinct_input_codes_qat": 256,
+      "ptq_and_qat_input_quantization_equal": true,
+      "operator_counts_equal": true,
+      "note": "Unterschiedliche gueltige Skalierungsfaktoren und Operatoranzahlen sind kein Vergleichsfehler."
+    },
+    "4bit_round": {
+      "passed": true,
+      "input_shape": [
+        1,
+        128,
+        128,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_levels_checked": 16,
+      "distinct_input_codes_ptq": 16,
+      "distinct_input_codes_qat": 16,
+      "ptq_and_qat_input_quantization_equal": true,
+      "operator_counts_equal": true,
+      "note": "Unterschiedliche gueltige Skalierungsfaktoren und Operatoranzahlen sind kein Vergleichsfehler."
+    },
+    "4bit_cut": {
+      "passed": true,
+      "input_shape": [
+        1,
+        128,
+        128,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_levels_checked": 16,
+      "distinct_input_codes_ptq": 16,
+      "distinct_input_codes_qat": 16,
+      "ptq_and_qat_input_quantization_equal": true,
+      "operator_counts_equal": true,
+      "note": "Unterschiedliche gueltige Skalierungsfaktoren und Operatoranzahlen sind kein Vergleichsfehler."
+    }
+  },
+  "qat_tflite_consistency": {
+    "8bit": {
+      "n_images": 480,
+      "keras_label_accuracy_percent": 98.54166666666667,
+      "tflite_label_accuracy_percent": 98.68055555555556,
+      "accuracy_difference_pp": 0.13888888888888573,
+      "decision_disagreement_rate": 0.004166666666666667,
+      "decision_disagreement_count": 6,
+      "mean_abs_probability_difference": 0.006775509164154861,
+      "max_accuracy_difference_pp": 1.0,
+      "max_decision_disagreement_rate": 0.03,
+      "passed": true
+    },
+    "4bit_round": {
+      "n_images": 480,
+      "keras_label_accuracy_percent": 98.54166666666667,
+      "tflite_label_accuracy_percent": 98.47222222222223,
+      "accuracy_difference_pp": -0.06944444444444287,
+      "decision_disagreement_rate": 0.0020833333333333333,
+      "decision_disagreement_count": 3,
+      "mean_abs_probability_difference": 0.00509664472210415,
+      "max_accuracy_difference_pp": 1.0,
+      "max_decision_disagreement_rate": 0.03,
+      "passed": true
+    },
+    "4bit_cut": {
+      "n_images": 480,
+      "keras_label_accuracy_percent": 98.75,
+      "tflite_label_accuracy_percent": 98.47222222222223,
+      "accuracy_difference_pp": -0.27777777777777146,
+      "decision_disagreement_rate": 0.002777777777777778,
+      "decision_disagreement_count": 4,
+      "mean_abs_probability_difference": 0.005255977949567124,
+      "max_accuracy_difference_pp": 1.0,
+      "max_decision_disagreement_rate": 0.03,
+      "passed": true
+    }
+  },
+  "qat_bias_repair": {
+    "8bit": {
+      "saturated_operators": 2,
+      "saturated_channels": 4,
+      "patched": [
+        {
+          "operator_index": 0,
+          "operator": "CONV_2D",
+          "layer": "mobilenetv2_gray_multilabel_flat_qat_source/quant_Conv1/Conv2D",
+          "channel": 3,
+          "weights_zero": true,
+          "real_bias": -3.7769057750701904,
+          "bias_int32_before": -2147483648,
+          "bias_int32_after": -1073741824,
+          "effective_bias_before": -1.4668430089950562,
+          "weight_scale_before": 8.743065649241544e-08,
+          "weight_scale_after": 4.502422541463602e-07,
+          "weights_changed": 0
+        },
+        {
+          "operator_index": 0,
+          "operator": "CONV_2D",
+          "layer": "mobilenetv2_gray_multilabel_flat_qat_source/quant_Conv1/Conv2D",
+          "channel": 6,
+          "weights_zero": true,
+          "real_bias": -3.111794948577881,
+          "bias_int32_before": -2147483648,
+          "bias_int32_after": -1073741824,
+          "effective_bias_before": -2.144655227661133,
+          "weight_scale_before": 1.2783141301042633e-07,
+          "weight_scale_after": 3.7095486504767905e-07,
+          "weights_changed": 0
+        },
+        {
+          "operator_index": 0,
+          "operator": "CONV_2D",
+          "layer": "mobilenetv2_gray_multilabel_flat_qat_source/quant_Conv1/Conv2D",
+          "channel": 8,
+          "weights_zero": true,
+          "real_bias": -1.4290060997009277,
+          "bias_int32_before": -2147483648,
+          "bias_int32_after": -1073741824,
+          "effective_bias_before": -0.24558840692043304,
+          "weight_scale_before": 1.4638209755446496e-08,
+          "weight_scale_after": 1.7035080190908047e-07,
+          "weights_changed": 0
+        },
+        {
+          "operator_index": 3,
+          "operator": "CONV_2D",
+          "layer": "mobilenetv2_gray_multilabel_flat_qat_source/quant_block_1_expand/Conv2D",
+          "channel": 32,
+          "weights_zero": true,
+          "real_bias": 6.200437068939209,
+          "bias_int32_before": 2147483647,
+          "bias_int32_after": 1073741801,
+          "effective_bias_before": 1.2509244674579592,
+          "weight_scale_before": 1.923197379127828e-09,
+          "weight_scale_after": 1.906536439832962e-08,
+          "weights_changed": 0
+        }
+      ],
+      "verified_channels": 60,
+      "bias_limit": 1073741824
+    },
+    "4bit_round": {
+      "saturated_operators": 2,
+      "saturated_channels": 4,
+      "patched": [
+        {
+          "operator_index": 0,
+          "operator": "CONV_2D",
+          "layer": "mobilenetv2_gray_multilabel_flat_qat_source/quant_Conv1/Conv2D",
+          "channel": 3,
+          "weights_zero": true,
+          "real_bias": -3.7769057750701904,
+          "bias_int32_before": -2147483648,
+          "bias_int32_after": -1073741824,
+          "effective_bias_before": -1.4668430089950562,
+          "weight_scale_before": 8.743065649241544e-08,
+          "weight_scale_after": 4.502422541463602e-07,
+          "weights_changed": 0
+        },
+        {
+          "operator_index": 0,
+          "operator": "CONV_2D",
+          "layer": "mobilenetv2_gray_multilabel_flat_qat_source/quant_Conv1/Conv2D",
+          "channel": 6,
+          "weights_zero": true,
+          "real_bias": -3.111794948577881,
+          "bias_int32_before": -2147483648,
+          "bias_int32_after": -1073741824,
+          "effective_bias_before": -2.144655227661133,
+          "weight_scale_before": 1.2783141301042633e-07,
+          "weight_scale_after": 3.7095486504767905e-07,
+          "weights_changed": 0
+        },
+        {
+          "operator_index": 0,
+          "operator": "CONV_2D",
+          "layer": "mobilenetv2_gray_multilabel_flat_qat_source/quant_Conv1/Conv2D",
+          "channel": 8,
+          "weights_zero": true,
+          "real_bias": -1.4290060997009277,
+          "bias_int32_before": -2147483648,
+          "bias_int32_after": -1073741824,
+          "effective_bias_before": -0.24558840692043304,
+          "weight_scale_before": 1.4638209755446496e-08,
+          "weight_scale_after": 1.7035080190908047e-07,
+          "weights_changed": 0
+        },
+        {
+          "operator_index": 3,
+          "operator": "CONV_2D",
+          "layer": "mobilenetv2_gray_multilabel_flat_qat_source/quant_block_1_expand/Conv2D",
+          "channel": 32,
+          "weights_zero": true,
+          "real_bias": 6.200437068939209,
+          "bias_int32_before": 2147483647,
+          "bias_int32_after": 1073741751,
+          "effective_bias_before": 1.2686015361600549,
+          "weight_scale_before": 1.923197379127828e-09,
+          "weight_scale_after": 1.8799701351213116e-08,
+          "weights_changed": 0
+        }
+      ],
+      "verified_channels": 60,
+      "bias_limit": 1073741824
+    },
+    "4bit_cut": {
+      "saturated_operators": 2,
+      "saturated_channels": 4,
+      "patched": [
+        {
+          "operator_index": 0,
+          "operator": "CONV_2D",
+          "layer": "mobilenetv2_gray_multilabel_flat_qat_source/quant_Conv1/Conv2D",
+          "channel": 3,
+          "weights_zero": true,
+          "real_bias": -3.7769057750701904,
+          "bias_int32_before": -2147483648,
+          "bias_int32_after": -1073741824,
+          "effective_bias_before": -1.4668430089950562,
+          "weight_scale_before": 8.743065649241544e-08,
+          "weight_scale_after": 4.502422541463602e-07,
+          "weights_changed": 0
+        },
+        {
+          "operator_index": 0,
+          "operator": "CONV_2D",
+          "layer": "mobilenetv2_gray_multilabel_flat_qat_source/quant_Conv1/Conv2D",
+          "channel": 6,
+          "weights_zero": true,
+          "real_bias": -3.111794948577881,
+          "bias_int32_before": -2147483648,
+          "bias_int32_after": -1073741824,
+          "effective_bias_before": -2.144655227661133,
+          "weight_scale_before": 1.2783141301042633e-07,
+          "weight_scale_after": 3.7095486504767905e-07,
+          "weights_changed": 0
+        },
+        {
+          "operator_index": 0,
+          "operator": "CONV_2D",
+          "layer": "mobilenetv2_gray_multilabel_flat_qat_source/quant_Conv1/Conv2D",
+          "channel": 8,
+          "weights_zero": true,
+          "real_bias": -1.4290060997009277,
+          "bias_int32_before": -2147483648,
+          "bias_int32_after": -1073741824,
+          "effective_bias_before": -0.24558840692043304,
+          "weight_scale_before": 1.4638209755446496e-08,
+          "weight_scale_after": 1.7035080190908047e-07,
+          "weights_changed": 0
+        },
+        {
+          "operator_index": 3,
+          "operator": "CONV_2D",
+          "layer": "mobilenetv2_gray_multilabel_flat_qat_source/quant_block_1_expand/Conv2D",
+          "channel": 32,
+          "weights_zero": true,
+          "real_bias": 6.200437068939209,
+          "bias_int32_before": 2147483647,
+          "bias_int32_after": 1073741732,
+          "effective_bias_before": 1.2617118352736756,
+          "weight_scale_before": 1.923197379127828e-09,
+          "weight_scale_after": 1.8902360565675735e-08,
+          "weights_changed": 0
+        }
+      ],
+      "verified_channels": 60,
+      "bias_limit": 1073741824
+    }
+  },
+  "evaluation_backend": {
+    "FP32": "TFLite_default",
+    "PTQ": "BUILTIN_REF",
+    "QAT": "BUILTIN_REF"
+  }
+}

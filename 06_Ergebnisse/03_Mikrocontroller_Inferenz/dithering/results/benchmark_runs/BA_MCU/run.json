@@ -1,0 +1,73 @@
+{
+  "run_id": "BA_MCU",
+  "completed_utc": "2026-11-17T05:47:49.844848+00:00",
+  "resolution": [
+    96,
+    96
+  ],
+  "seed": 20262029,
+  "seed_selection_mode": "own_validation_median",
+  "local_validation_median_seed": 20262029,
+  "training_run": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/02_hauptvergleich_96x96/durchlauf_2026-11-16_02-16-50/seed_series",
+  "model_sources": {
+    "4rdfp32": {
+      "model_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/04_zusatzvergleich_dithering/durchlauf_2026-11-16_02-16-50/auswertung/mcu_modelle/4bit_dithered_FP32.tflite",
+      "golden_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/04_zusatzvergleich_dithering/durchlauf_2026-11-16_02-16-50/auswertung/golden_vectors/4bit_dithered_FP32.npz",
+      "bytes": 1602120
+    },
+    "4rdptq": {
+      "model_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/04_zusatzvergleich_dithering/durchlauf_2026-11-16_02-16-50/auswertung/mcu_modelle/4bit_dithered_PTQ.tflite",
+      "golden_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/04_zusatzvergleich_dithering/durchlauf_2026-11-16_02-16-50/auswertung/golden_vectors/4bit_dithered_PTQ.npz",
+      "bytes": 618984
+    },
+    "4rdqat": {
+      "model_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/04_zusatzvergleich_dithering/durchlauf_2026-11-16_02-16-50/auswertung/mcu_modelle/4bit_dithered_QAT.tflite",
+      "golden_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/04_zusatzvergleich_dithering/durchlauf_2026-11-16_02-16-50/auswertung/golden_vectors/4bit_dithered_QAT.npz",
+      "bytes": 628848
+    },
+    "4cdfp32": {
+      "model_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/04_zusatzvergleich_dithering/durchlauf_2026-11-16_02-16-50/auswertung/mcu_modelle/4bit_cut_dithered_FP32.tflite",
+      "golden_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/04_zusatzvergleich_dithering/durchlauf_2026-11-16_02-16-50/auswertung/golden_vectors/4bit_cut_dithered_FP32.npz",
+      "bytes": 1602120
+    },
+    "4cdptq": {
+      "model_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/04_zusatzvergleich_dithering/durchlauf_2026-11-16_02-16-50/auswertung/mcu_modelle/4bit_cut_dithered_PTQ.tflite",
+      "golden_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/04_zusatzvergleich_dithering/durchlauf_2026-11-16_02-16-50/auswertung/golden_vectors/4bit_cut_dithered_PTQ.npz",
+      "bytes": 618984
+    },
+    "4cdqat": {
+      "model_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/04_zusatzvergleich_dithering/durchlauf_2026-11-16_02-16-50/auswertung/mcu_modelle/4bit_cut_dithered_QAT.tflite",
+      "golden_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/04_zusatzvergleich_dithering/durchlauf_2026-11-16_02-16-50/auswertung/golden_vectors/4bit_cut_dithered_QAT.npz",
+      "bytes": 628848
+    }
+  },
+  "variants": [
+    "4rdfp32",
+    "4rdptq",
+    "4rdqat",
+    "4cdfp32",
+    "4cdptq",
+    "4cdqat"
+  ],
+  "cross_input_variants": [],
+  "verification_images": 24,
+  "warmup_rounds": 5,
+  "measurement_rounds": 50,
+  "arena_probe_capacity_bytes": 4194304,
+  "arena_safety_margin_bytes": 4096,
+  "primary_arena_location": "psram",
+  "timing_definition": {
+    "input_us": "Bereitstellung des Eingabetensors aus bereits geladenem PSRAM-Quellpuffer",
+    "invoke_us": "nur TFLite-Micro Interpreter.Invoke()",
+    "total_us": "input_us plus Invoke plus Dekodierung der Ausgabe und Entscheidungsfindung; ohne Flash-zu-PSRAM-Kopie und ohne USB-Transfer"
+  },
+  "memory_peak_scope": "model_setup_first_invoke_warmup_first_measured_round_excluding_status_output",
+  "measurement_buffer_payload_bytes": 864,
+  "measurement_buffer_location": "psram",
+  "sram_variants": [],
+  "sram_result_table": null,
+  "fp32_equivalence_atol": 0.0001,
+  "source": "fixed_verification_buffers",
+  "result_table": "summary.csv",
+  "cross_input_result_table": null
+}

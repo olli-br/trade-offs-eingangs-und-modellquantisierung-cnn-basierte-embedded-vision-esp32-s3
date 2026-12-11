@@ -1,0 +1,47 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/C_14_tab_fehler_szenen.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle C_14: Testszenen mit den meisten Fehlentscheidungen
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_C_14_fehler_szenen.csv
+% Label: tab:fehler_szenen
+% Bildunterschrift (Vorschlag):
+%   Testszenen, in denen unter FP32 und QAT mindestens \num{5}~\% der Bilder falsch erkannt werden, Anteil
+%   falscher Zustandsvorhersagen (1 $-$ Exact Match) in Prozent, Mittel über fünf Seeds und 15 Bilder je Szene.
+%   Häufigster Fehler: häufigste falsche Zustandsvorhersage und ihr Anteil an allen Fehlern unter FP32 und QAT.
+%   Licht: Lichtprofil mit der höchsten Fehlerrate unter FP32 und QAT (je Szene drei Bilder pro Lichtprofil). Alle
+%   40 Testeinheiten in \texttt{fehler\_je\_testszene.csv}.
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\linewidth}{@{}lllrrrrrrYl@{}}
+\toprule
+ & & & \multicolumn{3}{c}{\textbf{FP32 und QAT}} & \multicolumn{3}{c}{\textbf{PTQ}} & & \\ 
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+\textbf{Zustand} & \textbf{Größe} & \textbf{Platz.} & \textbf{8 Bit} & \textbf{R} & \textbf{A} & \textbf{8 Bit} & \textbf{R} & \textbf{A} & \begin{tabular}[b]{@{}c@{}}\textbf{Häufigster Fehler}\\\textbf{(FP32 und QAT)}\end{tabular} & \begin{tabular}[b]{@{}c@{}}\textbf{Licht mit den}\\\textbf{meisten Fehlern}\end{tabular} \\
+\midrule
+S101 & M2 & P4 & \num{31} & \num{43} & \num{37} & \num{75} & \num{76} & \num{77} & Mutter zusätzlich (\num{53}\,\%) & L2 (\num{59}\,\%) \\
+S011 & M2 & P0 & \num{11} & \num{26} & \num{33} & \num{76} & \num{85} & \num{77} & Scheibe übersehen (\num{94}\,\%) & L4 (\num{62}\,\%) \\
+S110 & M2 & P2 & \num{27} & \num{27} & \num{11} & \num{16} & \num{27} & \num{64} & Scheibe zusätzlich (\num{91}\,\%) & L2 (\num{38}\,\%) \\
+S010 & M2 & P4 & \num{17} & \num{25} & \num{9} & \num{0} & \num{44} & \num{59} & Mutter übersehen, Scheibe zusätzlich (\num{41}\,\%) & L0 (\num{30}\,\%) \\
+S111 & M2 & P1 & \num{16} & \num{11} & \num{18} & \num{3} & \num{32} & \num{5} & Mutter übersehen (\num{91}\,\%) & L1 (\num{21}\,\%) \\
+S001 & M2 & P1 & \num{7} & \num{7} & \num{20} & \num{60} & \num{64} & \num{71} & Scheibe übersehen (\num{54}\,\%) & L2 (\num{38}\,\%) \\
+S101 & M3 & P2 & \num{4} & \num{7} & \num{17} & \num{24} & \num{44} & \num{68} & Mutter zusätzlich (\num{83}\,\%) & L0 (\num{21}\,\%) \\
+S001 & M3 & P3 & \num{9} & \num{13} & \num{5} & \num{48} & \num{51} & \num{71} & Mutter zusätzlich (\num{82}\,\%) & L2 (\num{20}\,\%) \\
+S110 & M3 & P3 & \num{2} & \num{6} & \num{9} & \num{0} & \num{3} & \num{24} & Mutter übersehen, Scheibe zusätzlich (\num{42}\,\%) & L0 (\num{22}\,\%) \\
+\bottomrule
+\end{tabularx}
+\endgroup

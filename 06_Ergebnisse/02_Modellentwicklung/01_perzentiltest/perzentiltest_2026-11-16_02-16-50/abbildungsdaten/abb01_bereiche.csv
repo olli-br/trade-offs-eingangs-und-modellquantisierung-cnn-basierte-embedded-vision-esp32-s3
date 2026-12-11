@@ -1,0 +1,4 @@
+bereich,text,lo,hi
+global_p1,P1–P99,33,183
+global_p05,"P0,5–P99,5",22,220
+minmax,Minimum–Maximum,0,255

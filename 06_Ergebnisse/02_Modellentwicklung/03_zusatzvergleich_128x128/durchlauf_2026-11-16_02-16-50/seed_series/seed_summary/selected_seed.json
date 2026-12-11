@@ -1,0 +1,51 @@
+{
+  "selected_seed": 20262029,
+  "selected_run_dir": "seed_20262029",
+  "criterion": "Gemeinsamer MCU-Seed aus der 96x96-Validierung (3x3, Medianregel)",
+  "selection_mode": "shared_96x96_mcu_seed",
+  "validation_median_seed": 20262031,
+  "selection_variants": [
+    "8bit",
+    "4bit_round",
+    "4bit_cut"
+  ],
+  "selection_methods": [
+    "FP32",
+    "PTQ",
+    "QAT"
+  ],
+  "selection_variant_weights": {
+    "8bit": 0.5,
+    "4bit_round": 0.25,
+    "4bit_cut": 0.25
+  },
+  "selection_uses_test": false,
+  "tie_break": "kleinerer Seed",
+  "candidates": [
+    {
+      "seed": 20262027,
+      "score": 0.9751444949450575,
+      "distance_to_median": 0.0009016343000970428
+    },
+    {
+      "seed": 20262028,
+      "score": 0.9761759947511467,
+      "distance_to_median": 0.00012986550599214386
+    },
+    {
+      "seed": 20262029,
+      "score": 0.9725679200369197,
+      "distance_to_median": 0.003478209208234828
+    },
+    {
+      "seed": 20262030,
+      "score": 0.9767146914491277,
+      "distance_to_median": 0.0006685622039731554
+    },
+    {
+      "seed": 20262031,
+      "score": 0.9760461292451545,
+      "distance_to_median": 0.0
+    }
+  ]
+}

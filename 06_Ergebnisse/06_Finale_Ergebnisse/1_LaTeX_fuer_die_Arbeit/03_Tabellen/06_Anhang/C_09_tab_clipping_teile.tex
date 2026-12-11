@@ -1,0 +1,36 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/C_09_tab_clipping_teile.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle C_09: Abgeschnittene Pixel nach Zahl der Bauteile
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_C_09_clipping_teile.csv
+% Label: tab:clipping_teile
+% Bildunterschrift (Vorschlag):
+%   Anteil der Pixel außerhalb der globalen Perzentilgrenzen in Abhängigkeit von der Zahl der Bauteile im Bild
+%   (Trainings- und Validierungsbilder). Beim festen Wertebereich 0 bis 255 wird kein Pixel abgeschnitten.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\textbf{Bauteile im Bild} & \textbf{Bilder} & \begin{tabular}[b]{@{}r@{}}\textbf{abgeschnitten in \%}\\\textbf{global P1--P99}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{abgeschnitten in \%}\\\textbf{global P0,5--P99,5}\end{tabular} \\
+\midrule
+\num{0} & \num{240} & \num{0.03} & \num{0.00} \\
+\num{1} & \num{720} & \num{1.20} & \num{0.66} \\
+\num{2} & \num{720} & \num{2.61} & \num{1.31} \\
+\num{3} & \num{240} & \num{4.03} & \num{1.93} \\
+\bottomrule
+\end{tabularx}
+\endgroup

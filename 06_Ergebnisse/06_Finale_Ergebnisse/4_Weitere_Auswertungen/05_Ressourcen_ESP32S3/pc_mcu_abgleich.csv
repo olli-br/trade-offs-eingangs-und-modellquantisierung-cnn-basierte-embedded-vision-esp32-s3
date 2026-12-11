@@ -1,0 +1,10 @@
+verfahren,bildquelle,abweichende_entscheidungen,max_abweichung_wahrscheinlichkeit
+FP32,8 Bit,0,4.802e-07
+PTQ,8 Bit,0,0
+QAT,8 Bit,0,0
+FP32,4 Bit R,0,1.3146e-06
+PTQ,4 Bit R,0,0
+QAT,4 Bit R,0,0
+FP32,4 Bit A,0,1.9718e-06
+PTQ,4 Bit A,0,0
+QAT,4 Bit A,0,0

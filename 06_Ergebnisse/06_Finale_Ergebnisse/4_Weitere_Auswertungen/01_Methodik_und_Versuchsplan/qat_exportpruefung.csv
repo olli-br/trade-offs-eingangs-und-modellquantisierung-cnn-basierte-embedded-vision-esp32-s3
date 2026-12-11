@@ -1,0 +1,7 @@
+aufloesung,input_variant,korrigierte_biaskanaele_je_modell,max_abweichung_labelgenauigkeit_pp,max_anteil_abweichender_entscheidungen_prozent
+96,4bit_cut,0,0.3472222222,0.625
+96,4bit_round,0,0.3472222222,0.5555555556
+96,8bit,0,0.2777777778,0.4166666667
+128,4bit_cut,4,0.3472222222,0.4166666667
+128,4bit_round,4,0.1388888889,0.3472222222
+128,8bit,4,0.2777777778,0.4166666667

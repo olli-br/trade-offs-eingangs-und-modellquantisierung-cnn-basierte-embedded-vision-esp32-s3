@@ -1,0 +1,47 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/B_01_tab_pilot_kandidaten.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle B_01: Mittlere Validierungs-BCE aller Kandidaten der Pilotstudie
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_B_01_pilot_kandidaten.csv
+% Label: tab:pilot_kandidaten
+% Bildunterschrift (Vorschlag):
+%   Mittlere binäre Kreuzentropie auf den Validierungsdaten für alle Kandidaten der Pilotstudie, gewichtet über
+%   die drei Bildquellen (8~Bit mit \num{0,5}, 4~Bit R und 4~Bit A mit je \num{0,25}), gemittelt über beide
+%   Pilotseeds und in der Abschlussphase über den FP32- und den QAT-Zweig. Die Spalten folgen den in der Zeile
+%   über jedem Block genannten Epochenzahlen, fett ist der gewählte Kandidat.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}
+\toprule
+\textbf{Lernrate} & \textbf{1. Epochenwert} & \textbf{2.} & \textbf{3.} & \textbf{4.} & \textbf{5.} & \textbf{6.} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Kopftraining}: Epochen 10, 20, 40, 60} \\
+\num{1e-3} & \num{0.1030} & \num{0.0891} & \num{0.0837} & \num{0.0827} &  &  \\
+\num{3e-3} & \num{0.0883} & \textbf{\num{0.0808}} & \num{0.0864} & \num{0.0953} &  &  \\
+\num{1e-2} & \num{0.1075} & \num{0.1048} & \num{0.1345} & \num{0.1573} &  &  \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Fine-Tuning}: Epochen 8, 16, 24, 32} \\
+\num{3e-6} & \num{0.0745} & \num{0.0726} & \num{0.0721} & \num{0.0703} &  &  \\
+\num{1e-5} & \num{0.0704} & \textbf{\num{0.0684}} & \num{0.0708} & \num{0.0696} &  &  \\
+\num{3e-5} & \num{0.0716} & \num{0.0721} & \num{0.0762} & \num{0.0718} &  &  \\
+\num{1e-4} & \num{0.0809} & \num{0.0755} & \num{0.0881} & \num{0.0822} &  &  \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Abschlussphase}: Epochen 6, 12, 18, 24, 36, 48} \\
+wie Fine-Tuning & \num{0.0636} & \num{0.0613} & \num{0.0610} & \textbf{\num{0.0591}} & \num{0.0619} & \num{0.0690} \\
+\bottomrule
+\end{tabularx}
+\endgroup

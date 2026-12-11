@@ -1,0 +1,43 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/04_Ergebnisse/04_14_tab_sram_psram.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 04_14: Tensor-Arena im internen SRAM gegenüber PSRAM
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_04_14_sram_psram.csv
+% Label: tab:sram_psram
+% Bildunterschrift (Vorschlag):
+%   Gesamtverarbeitungszeit (Median über \num{1200} Aufrufe) der sechs INT8-Konfigurationen mit der Tensor-Arena
+%   im PSRAM und im internen SRAM, reservierte Arena im SRAM und kleinster gemessener freier interner SRAM nach
+%   Aufbau von Modell, Interpreter und Arena.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lYrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Gesamtzeit}} & & & \\
+\cmidrule(lr){3-5}
+\textbf{Verfahren} & \textbf{Bildquelle} & \begin{tabular}[b]{@{}r@{}}\textbf{PSRAM}\\\textbf{in ms}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{SRAM}\\\textbf{in ms}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Änderung}\\\textbf{in \%}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Arena}\\\textbf{in Byte}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{freier interner}\\\textbf{SRAM in Byte}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{abweichende}\\\textbf{Entscheidungen}\end{tabular} \\
+\midrule
+PTQ & 8 Bit & \num{136.71} & \num{124.53} & \num{-8.9} & \num{249424} & \num{104259} & \num{0} \\
+ & 4 Bit R & \num{137.03} & \num{124.91} & \num{-8.8} & \num{249424} & \num{104259} & \num{0} \\
+ & 4 Bit A & \num{136.92} & \num{124.79} & \num{-8.9} & \num{249424} & \num{104259} & \num{0} \\
+\addlinespace
+QAT & 8 Bit & \num{136.60} & \num{124.57} & \num{-8.8} & \num{249392} & \num{104259} & \num{0} \\
+ & 4 Bit R & \num{136.93} & \num{124.96} & \num{-8.7} & \num{249392} & \num{104259} & \num{0} \\
+ & 4 Bit A & \num{136.77} & \num{124.81} & \num{-8.7} & \num{249392} & \num{104259} & \num{0} \\
+\bottomrule
+\end{tabularx}
+\endgroup

@@ -1,0 +1,59 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/04_Ergebnisse/04_06_tab_kreuzbetrieb.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 04_06: Änderung der Klassifikationsgüte bei geänderter Bildquelle
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_04_06_kreuzbetrieb.csv
+% Label: tab:kreuzbetrieb
+% Bildunterschrift (Vorschlag):
+%   Änderung gegenüber dem regulären Betrieb desselben Modells in Prozentpunkten (pp), wenn die unveränderten
+%   Modellartefakte Bilder einer anderen Bildquelle erhalten (ohne Nachtraining, Neukalibrierung oder
+%   Schwellenwertanpassung). Gewinn durch eigenes Training: eigenes Modell der neuen Bildquelle minus
+%   Kreuzbetrieb. Intervalle aus dem gekreuzten Bootstrap über Testszenen und Trainingsseeds (\num{10000}
+%   Ziehungen). Einordnung: \emph{relevant}, wenn das 95-\%-Intervall die Null ausschließt und das 90-\%-Intervall
+%   vollständig jenseits von $\pm$\num{1}~Prozentpunkt liegt, \emph{nachweisbar}, wenn das 95-\%-Intervall die
+%   Null ausschließt, ohne dass ein relevanter Unterschied vorliegt, \emph{äquivalent}, wenn das 95-\%-Intervall
+%   die Null einschließt und das 90-\%-Intervall vollständig innerhalb von $\pm$\num{1}~Prozentpunkt liegt, sonst
+%   \emph{unentschieden} (nicht entscheidbar, \cref{tab:einordnung}).
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}Yrclrr@{}}
+\toprule
+\textbf{Verfahren} & \begin{tabular}[b]{@{}r@{}}\textbf{$\Delta$ Makro-F1 in pp}\\\textbf{(95-\%-Intervall)}\end{tabular} & \begin{tabular}[b]{@{}c@{}}\textbf{90-\%-Intervall}\\\textbf{in pp}\end{tabular} & \textbf{Einordnung} & \begin{tabular}[b]{@{}r@{}}\textbf{$\Delta$ Exact Match}\\\textbf{in pp}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Gewinn durch}\\\textbf{eigenes Training}\end{tabular} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{8-Bit-Modelle, 4 Bit R-Bilder (FF2)}} \\
+FP32 & \num{-5.08} [\num{-6.80}; \num{-3.50}] & [\num{-6.53}; \num{-3.71}] & relevant & \num[uncertainty-mode=separate]{-15.29 \pm 5.29} & \num[retain-explicit-plus]{+4.45} \\
+PTQ & \num{-1.57} [\num{-2.91}; \num{-0.40}] & [\num{-2.68}; \num{-0.60}] & nachweisbar & \num[uncertainty-mode=separate]{-4.33 \pm 1.41} & \num{-0.65} \\
+QAT & \num{-4.18} [\num{-5.87}; \num{-2.69}] & [\num{-5.57}; \num{-2.91}] & relevant & \num[uncertainty-mode=separate]{-12.17 \pm 3.28} & \num[retain-explicit-plus]{+3.63} \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{8-Bit-Modelle, 4 Bit A-Bilder (FF2)}} \\
+FP32 & \num{-5.24} [\num{-6.93}; \num{-3.57}] & [\num{-6.65}; \num{-3.83}] & relevant & \num[uncertainty-mode=separate]{-15.63 \pm 4.52} & \num[retain-explicit-plus]{+4.74} \\
+PTQ & \num{-1.77} [\num{-3.14}; \num{-0.57}] & [\num{-2.89}; \num{-0.76}] & nachweisbar & \num[uncertainty-mode=separate]{-4.46 \pm 0.95} & \num{-4.18} \\
+QAT & \num{-4.86} [\num{-6.53}; \num{-3.28}] & [\num{-6.25}; \num{-3.52}] & relevant & \num[uncertainty-mode=separate]{-13.96 \pm 2.52} & \num[retain-explicit-plus]{+4.50} \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{4 Bit R-Modelle, 8-Bit-Bilder (ergänzend)}} \\
+FP32 & \num{-3.31} [\num{-5.08}; \num{-1.49}] & [\num{-4.78}; \num{-1.77}] & relevant & \num[uncertainty-mode=separate]{-10.17 \pm 2.32} & \num[retain-explicit-plus]{+3.94} \\
+PTQ & \num{-7.94} [\num{-9.79}; \num{-6.07}] & [\num{-9.48}; \num{-6.38}] & relevant & \num[uncertainty-mode=separate]{-26.46 \pm 3.85} & \num[retain-explicit-plus]{+10.16} \\
+QAT & \num{-2.35} [\num{-3.94}; \num{-0.74}] & [\num{-3.68}; \num{-1.00}] & nachweisbar & \num[uncertainty-mode=separate]{-6.46 \pm 1.20} & \num[retain-explicit-plus]{+2.91} \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{4 Bit A-Modelle, 8-Bit-Bilder (ergänzend)}} \\
+FP32 & \num{-5.52} [\num{-7.32}; \num{-3.65}] & [\num{-7.03}; \num{-3.93}] & relevant & \num[uncertainty-mode=separate]{-19.29 \pm 1.99} & \num[retain-explicit-plus]{+6.02} \\
+PTQ & \num{-7.37} [\num{-9.12}; \num{-5.83}] & [\num{-8.79}; \num{-6.08}] & relevant & \num[uncertainty-mode=separate]{-24.63 \pm 2.94} & \num[retain-explicit-plus]{+13.31} \\
+QAT & \num{-4.45} [\num{-6.42}; \num{-2.45}] & [\num{-6.10}; \num{-2.74}] & relevant & \num[uncertainty-mode=separate]{-14.79 \pm 5.38} & \num[retain-explicit-plus]{+4.81} \\
+\bottomrule
+\end{tabularx}
+\endgroup

@@ -1,0 +1,10 @@
+gruppe,verfahren,delta_pp,ki90_unten_pp,ki90_oben_pp,ki95_unten_pp,ki95_oben_pp,einordnung,delta_modellentwicklung_pp,einordnung_modellentwicklung,seeds_positiv,exact_match_delta_pp,exact_match_sd_pp,pipeline_kontrast
+4 Bit R: mit − ohne Fehlerdiffusion,FP32,0.246641437,-0.5128948723,1.040539375,-0.6307000147,1.195036822,nicht entscheidbar,0.246641437,nicht entscheidbar,5,0.3333333333,0.4796193514,round_dithering_minus_round/FP32
+4 Bit R: mit − ohne Fehlerdiffusion,PTQ,3.038862583,1.403720534,4.880371269,1.179170027,5.304836659,relevanter Unterschied,3.038862583,relevanter Unterschied,5,7.75,1.739302622,round_dithering_minus_round/PTQ
+4 Bit R: mit − ohne Fehlerdiffusion,QAT,-0.07940148189,-0.6547399112,0.4946862638,-0.7703898507,0.6168005707,praktisch äquivalent,-0.07940148189,praktisch äquivalent,3,-0.5416666667,0.8411095516,round_dithering_minus_round/QAT
+4 Bit A: mit − ohne Fehlerdiffusion,FP32,-0.1226975765,-0.9648229192,0.6317531446,-1.129050813,0.775754666,praktisch äquivalent,-0.1226975765,praktisch äquivalent,2,-0.625,0.8333333333,cut_dithering_minus_cut/FP32
+4 Bit A: mit − ohne Fehlerdiffusion,PTQ,5.617167461,3.879800459,7.078119107,3.556403875,7.348667706,relevanter Unterschied,5.617167461,relevanter Unterschied,5,22.16666667,2.132747315,cut_dithering_minus_cut/PTQ
+4 Bit A: mit − ohne Fehlerdiffusion,QAT,-0.1461457617,-0.7333130728,0.4067792831,-0.8567221852,0.513412979,praktisch äquivalent,-0.1461457617,praktisch äquivalent,2,-0.5833333333,1.125771341,cut_dithering_minus_cut/QAT
+mit Fehlerdiffusion: A − R,FP32,-0.2384768614,-1.06087092,0.4935132775,-1.247285263,0.612069862,nicht entscheidbar,-0.2384768614,nicht entscheidbar,1,-0.8333333333,0.3897559778,cut_dithering_minus_round_dithering/FP32
+mit Fehlerdiffusion: A − R,PTQ,-1.146225789,-3.035562297,0.1780621945,-3.530327434,0.3292687743,nicht entscheidbar,-1.146225789,nicht entscheidbar,0,-1.875,0.4658474953,cut_dithering_minus_round_dithering/PTQ
+mit Fehlerdiffusion: A − R,QAT,0.1276101984,-0.4804226242,0.6811625646,-0.613964341,0.814063097,praktisch äquivalent,0.1276101984,praktisch äquivalent,4,0.3333333333,0.8411095516,cut_dithering_minus_round_dithering/QAT

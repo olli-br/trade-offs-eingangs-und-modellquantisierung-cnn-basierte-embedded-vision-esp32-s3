@@ -1,0 +1,7 @@
+{
+  "datensatz": "../06_Ergebnisse/01_Datensatz",
+  "modelle": "../06_Ergebnisse/02_Modellentwicklung",
+  "mcu": "../06_Ergebnisse/03_Mikrocontroller_Inferenz",
+  "stabilitaet": "../06_Ergebnisse/04_Mikrocontroller_Stabilitaetstest",
+  "ausgabe": "../Ergebnisse_Bachelorarbeit"
+}

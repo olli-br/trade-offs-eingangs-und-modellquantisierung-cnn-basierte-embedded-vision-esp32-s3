@@ -1,0 +1,4 @@
+verfahren,bildquelle,datei_bytes,tensordaten_bytes,quantisierungsparameter_bytes,tensornamen_bytes,uebrige_struktur_bytes
+FP32,8 Bit,1602120,1570580,0,13272,18268
+PTQ,8 Bit,618984,413780,169824,13309,22071
+QAT,8 Bit,628848,413780,169776,23233,22059

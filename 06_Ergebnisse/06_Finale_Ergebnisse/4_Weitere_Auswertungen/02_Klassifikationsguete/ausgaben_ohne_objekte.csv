@@ -1,0 +1,16 @@
+eingabe_schluessel,bildquelle,verfahren,entscheidungen_je_objektart,logit_median_screw,falsch_positiv_screw,logit_median_nut,falsch_positiv_nut,logit_median_washer,falsch_positiv_washer
+4bit_cut,4 Bit A,FP32,300,-15.29539296,0,-13.48363065,0,-9.053993669,0
+4bit_cut,4 Bit A,PTQ,300,-3.916015027,23,-16.11809555,0,2.268683541,213
+4bit_cut,4 Bit A,QAT,300,-16.11809555,0,-16.11809555,0,-16.11809555,0
+4bit_cut_dithered,4 Bit A mit FS,FP32,300,-14.30317819,0,-16.11809555,0,-9.196260832,0
+4bit_cut_dithered,4 Bit A mit FS,PTQ,300,-16.11809555,0,-16.11809555,0,-16.11809555,1
+4bit_cut_dithered,4 Bit A mit FS,QAT,300,-16.11809555,0,-16.11809555,0,-16.11809555,0
+4bit_dithered,4 Bit R mit FS,FP32,300,-16.11809555,0,-16.0130424,0,-13.67454429,0
+4bit_dithered,4 Bit R mit FS,PTQ,300,-16.11809555,0,-16.11809555,0,-16.11809555,3
+4bit_dithered,4 Bit R mit FS,QAT,300,-16.11809555,0,-16.11809555,0,-16.11809555,0
+4bit_round,4 Bit R,FP32,300,-16.11809555,0,-15.16665163,0,-10.5663642,0
+4bit_round,4 Bit R,PTQ,300,-4.844187086,2,-16.11809555,0,-5.541263545,25
+4bit_round,4 Bit R,QAT,300,-16.11809555,0,-16.11809555,0,-16.11809555,0
+8bit,8 Bit,FP32,300,-15.04851177,0,-16.11809555,0,-16.11809555,0
+8bit,8 Bit,PTQ,300,-16.11809555,0,-16.11809555,0,-16.11809555,0
+8bit,8 Bit,QAT,300,-16.11809555,0,-16.11809555,0,-16.11809555,0

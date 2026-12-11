@@ -1,0 +1,10 @@
+aufloesung,variante,konfiguration,arena_ort,bestanden,dauer_s,zyklen,fehlerereignisse,bootvorgaenge,statuszeilen,mittlere_zyklusdauer_ms
+96,8qat,8 Bit · QAT,PSRAM,True,1800.042671,13139,0,1,525,136.999975
+96,4rqat,4 Bit R · QAT,PSRAM,True,1800.134667,13136,0,1,525,137.0382664
+96,4cqat,4 Bit A · QAT,PSRAM,True,1800.043669,13139,0,1,525,137.0000509
+96,8qat_sram,8 Bit · QAT,SRAM,True,1800.000673,14396,0,1,575,125.0347786
+96,4rqat_sram,4 Bit R · QAT,SRAM,True,1800.035664,14286,0,1,571,125.9999765
+96,4cqat_sram,4 Bit A · QAT,SRAM,True,1800.035672,14286,0,1,571,125.999977
+128,8qat,8 Bit · QAT,PSRAM,True,1800.182663,7723,0,1,308,233.0937023
+128,4rqat,4 Bit R · QAT,PSRAM,True,1800.162632,7693,0,1,307,234.0000822
+128,4cqat,4 Bit A · QAT,PSRAM,True,1800.161674,7693,0,1,307,233.9999576

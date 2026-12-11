@@ -1,0 +1,62 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/04_Ergebnisse/04_15_tab_dauertests.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 04_15: Ergebnisse der Dauertests
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_04_15_dauertests.csv
+% Label: tab:dauertests
+% Bildunterschrift (Vorschlag):
+%   Ergebnisse der 30-minütigen Dauertests auf dem ESP32-S3 mit den drei QAT-Konfigurationen, jeweils mit der
+%   Tensor-Arena im PSRAM, im internen SRAM und bei $128\times128$ Pixeln. Inferenz: gespeicherte
+%   Verifikationsbilder, Fehler sind fehlgeschlagene Aufrufe oder nicht endliche Ausgaben. Kamera: vollständige
+%   Kette mit laufender Kamera (Hauptlauf), Fehler sind Kamera- und Prüfsummenfehler, Lücken in der Zyklusfolge,
+%   geänderte Kameraregister und Heapfehler. Zyklusdauer: Dauer des Dauerbetriebs geteilt durch die Zahl der
+%   Zyklen. Entscheidung wie Szene: Anteil der Zyklen, in denen alle drei Entscheidungen dem Belegungszustand der
+%   Szene entsprechen. Der Inferenz-Dauertest gleicht die Entscheidungen nicht ab (--), die Übereinstimmung mit
+%   der PC-Referenz zeigt \cref{tab:pc_mcu}.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\linewidth}{@{}llYrrrrr@{}}
+\toprule
+\textbf{Dauertest} & \textbf{Bedingung} & \textbf{Konfiguration} & \begin{tabular}[b]{@{}r@{}}\textbf{Zyklen}\\\textbf{in 30 min}\end{tabular} & \textbf{Fehler} & \begin{tabular}[b]{@{}r@{}}\textbf{Neu-}\\\textbf{starts}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Zyklus-}\\\textbf{dauer in ms}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Entscheidung}\\\textbf{wie Szene in \%}\end{tabular} \\
+\midrule
+Inferenz & Arena im PSRAM & 8 Bit $\cdot$ QAT & \num{13139} & \num{0} & \num{0} & \num{137.0} & -- \\
+ &  & 4 Bit R $\cdot$ QAT & \num{13136} & \num{0} & \num{0} & \num{137.0} & -- \\
+ &  & 4 Bit A $\cdot$ QAT & \num{13139} & \num{0} & \num{0} & \num{137.0} & -- \\
+\addlinespace
+ & Arena im SRAM & 8 Bit $\cdot$ QAT & \num{14396} & \num{0} & \num{0} & \num{125.0} & -- \\
+ &  & 4 Bit R $\cdot$ QAT & \num{14286} & \num{0} & \num{0} & \num{126.0} & -- \\
+ &  & 4 Bit A $\cdot$ QAT & \num{14286} & \num{0} & \num{0} & \num{126.0} & -- \\
+\addlinespace
+ & $128\times128$ & 8 Bit $\cdot$ QAT & \num{7723} & \num{0} & \num{0} & \num{233.1} & -- \\
+ &  & 4 Bit R $\cdot$ QAT & \num{7693} & \num{0} & \num{0} & \num{234.0} & -- \\
+ &  & 4 Bit A $\cdot$ QAT & \num{7693} & \num{0} & \num{0} & \num{234.0} & -- \\
+\midrule
+Kamera & Arena im PSRAM & 8 Bit $\cdot$ QAT & \num{2234} & \num{0} & \num{0} & \num{805.9} & \num{100.00} \\
+ &  & 4 Bit R $\cdot$ QAT & \num{2234} & \num{0} & \num{0} & \num{805.9} & \num{99.96} \\
+ &  & 4 Bit A $\cdot$ QAT & \num{2234} & \num{0} & \num{0} & \num{805.9} & \num{95.93} \\
+\addlinespace
+ & Arena im SRAM & 8 Bit $\cdot$ QAT & \num{2234} & \num{0} & \num{0} & \num{805.9} & \num{100.00} \\
+ &  & 4 Bit R $\cdot$ QAT & \num{2234} & \num{0} & \num{0} & \num{805.9} & \num{99.42} \\
+ &  & 4 Bit A $\cdot$ QAT & \num{2216} & \num{0} & \num{0} & \num{812.5} & \num{94.22} \\
+\addlinespace
+ & $128\times128$ & 8 Bit $\cdot$ QAT & \num{2234} & \num{0} & \num{0} & \num{805.9} & \num{100.00} \\
+ &  & 4 Bit R $\cdot$ QAT & \num{2216} & \num{0} & \num{0} & \num{812.4} & \num{100.00} \\
+ &  & 4 Bit A $\cdot$ QAT & \num{2216} & \num{0} & \num{0} & \num{812.4} & \num{100.00} \\
+\bottomrule
+\end{tabularx}
+\endgroup

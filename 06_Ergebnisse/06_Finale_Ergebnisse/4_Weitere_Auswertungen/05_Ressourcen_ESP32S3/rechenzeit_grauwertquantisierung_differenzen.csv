@@ -1,0 +1,17 @@
+messung,aufloesung,zielspeicher,vergleich,median_differenz_us,min_differenz_us,max_differenz_us,bilder_mit_gleichem_vorzeichen,bilder
+128_8qat,128,PSRAM,cut_direct − round_direct,-788.9791667,-917.1666667,-680.0208333,12,12
+128_8qat,128,PSRAM,round_direct − 8bit_direct,894.2291667,787.9375,999.1458333,12,12
+128_8qat,128,PSRAM,cut_direct − 8bit_direct,105.5208333,66.14583333,126.7291667,12,12
+128_8qat,128,PSRAM,cut_packed − round_packed,-465.2708333,-656.9583333,-186.6666667,12,12
+128_8qat,128,SRAM,cut_direct − round_direct,-787.625,-899.7708333,-683.7083333,12,12
+128_8qat,128,SRAM,round_direct − 8bit_direct,887.03125,787,986.0833333,12,12
+128_8qat,128,SRAM,cut_direct − 8bit_direct,100.9791667,65.91666667,123.0416667,12,12
+128_8qat,128,SRAM,cut_packed − round_packed,-454.84375,-623.8125,-208.3333333,12,12
+8qat_sram,96,PSRAM,cut_direct − round_direct,-405.5520833,-509.1666667,-404.7708333,12,12
+8qat_sram,96,PSRAM,round_direct − 8bit_direct,453.8645833,439.9791667,557.4166667,12,12
+8qat_sram,96,PSRAM,cut_direct − 8bit_direct,48.30208333,34.5,69.10416667,12,12
+8qat_sram,96,PSRAM,cut_packed − round_packed,-206.78125,-351.1041667,-118.0208333,12,12
+8qat_sram,96,SRAM,cut_direct − round_direct,-405.59375,-507.1666667,-404.75,12,12
+8qat_sram,96,SRAM,round_direct − 8bit_direct,453.8645833,442.7708333,554.6458333,12,12
+8qat_sram,96,SRAM,cut_direct − 8bit_direct,48.33333333,37.29166667,69.1875,12,12
+8qat_sram,96,SRAM,cut_packed − round_packed,-206.7395833,-347.25,-121,12,12

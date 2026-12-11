@@ -1,0 +1,32 @@
+{
+  "samples_processed": 320,
+  "expected_shape": [
+    96,
+    96
+  ],
+  "forced_edge_pixels": true,
+  "first_sample_min": -1.0,
+  "first_sample_max": 0.9921875,
+  "first_sample_first_two_u8": [
+    0,
+    255
+  ],
+  "input_quantization": [
+    0.0078125,
+    0.0
+  ],
+  "output_quantization": [
+    0.00390625,
+    -128.0
+  ],
+  "input_codebook_8bit": {
+    "distinct_codes": 256,
+    "all_256_distinguishable": true,
+    "exact_u8_minus_128": true,
+    "first_code": -128,
+    "last_code": 127
+  },
+  "integer_only_ok": true,
+  "model_sha256": "e95ece17eb9c3e90dc3550740b80bffbe9d56313a3bf00a8b8f97ba8e6020067",
+  "model_bytes": 618984
+}

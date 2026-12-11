@@ -1,0 +1,55 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+host_venv
+
+# LaTeX-Hilfsdateien (Quelltexte und Abbildungen bleiben)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# ESP-IDF / Firmware (nur in den Firmware-Ordnern)
+**/build/
+**/managed_components/
+**/sdkconfig
+**/sdkconfig.old
+**/dependencies.lock
+**/firmware/**/*.map
+**/firmware/**/*.elf
+**/firmware/**/*.bin
+
+# Arbeitsdateien der Messläufe (werden bei jedem Lauf neu erzeugt)
+**/generated/
+
+# Schriftliche Arbeit: nur die abgegebene Fassung wird veröffentlicht
+01_Schriftliche_Arbeit/*
+!01_Schriftliche_Arbeit/04_Abgabe/
+01_Schriftliche_Arbeit/04_Abgabe/*
+!01_Schriftliche_Arbeit/04_Abgabe/Bachelorarbeit_anonymisiert_Eingangs-und-Modellquantisierung_ESP32-S3.pdf
+!01_Schriftliche_Arbeit/04_Abgabe/Bachelorarbeit_Braun_Oliver_Eingangs-und-Modellquantisierung_ESP32-S3.pdf

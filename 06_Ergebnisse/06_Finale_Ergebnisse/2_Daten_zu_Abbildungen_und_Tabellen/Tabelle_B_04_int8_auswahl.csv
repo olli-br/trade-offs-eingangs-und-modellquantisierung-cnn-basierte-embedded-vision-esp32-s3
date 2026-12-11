@@ -1,0 +1,7 @@
+aufloesung,bildquelle,verfahren,validierungs_makro_f1_prozent,validierungs_bce,bevorzugt
+96,8bit,PTQ,95.83939742,0.145261882,False
+96,8bit,QAT,98.97550521,0.03689771625,True
+96,4bit_round,PTQ,91.94152622,0.3590426629,False
+96,4bit_round,QAT,98.12733264,0.07174884256,True
+96,4bit_cut,PTQ,90.49255978,0.3705436695,False
+96,4bit_cut,QAT,98.67809294,0.04836805452,True

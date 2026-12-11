@@ -1,0 +1,91 @@
+{
+  "run_id": "BA_MCU",
+  "completed_utc": "2026-11-17T04:05:24.791639+00:00",
+  "resolution": [
+    128,
+    128
+  ],
+  "seed": 20262029,
+  "seed_selection_mode": "shared_96x96_mcu_seed",
+  "local_validation_median_seed": 20262031,
+  "training_run": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series",
+  "model_sources": {
+    "8fp32": {
+      "model_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/mcu_models/8bit_FP32.tflite",
+      "golden_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/golden_vectors/8bit_FP32.npz",
+      "bytes": 1602120
+    },
+    "8ptq": {
+      "model_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/mcu_models/8bit_PTQ.tflite",
+      "golden_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/golden_vectors/8bit_PTQ.npz",
+      "bytes": 618984
+    },
+    "8qat": {
+      "model_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/mcu_models/8bit_QAT.tflite",
+      "golden_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/golden_vectors/8bit_QAT.npz",
+      "bytes": 628848
+    },
+    "4rfp32": {
+      "model_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/mcu_models/4bit_round_FP32.tflite",
+      "golden_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/golden_vectors/4bit_round_FP32.npz",
+      "bytes": 1602120
+    },
+    "4rptq": {
+      "model_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/mcu_models/4bit_round_PTQ.tflite",
+      "golden_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/golden_vectors/4bit_round_PTQ.npz",
+      "bytes": 618984
+    },
+    "4rqat": {
+      "model_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/mcu_models/4bit_round_QAT.tflite",
+      "golden_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/golden_vectors/4bit_round_QAT.npz",
+      "bytes": 628848
+    },
+    "4cfp32": {
+      "model_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/mcu_models/4bit_cut_FP32.tflite",
+      "golden_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/golden_vectors/4bit_cut_FP32.npz",
+      "bytes": 1602120
+    },
+    "4cptq": {
+      "model_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/mcu_models/4bit_cut_PTQ.tflite",
+      "golden_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/golden_vectors/4bit_cut_PTQ.npz",
+      "bytes": 618984
+    },
+    "4cqat": {
+      "model_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/mcu_models/4bit_cut_QAT.tflite",
+      "golden_path": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/03_zusatzvergleich_128x128/durchlauf_2026-11-16_02-16-50/seed_series/seed_summary/golden_vectors/4bit_cut_QAT.npz",
+      "bytes": 628848
+    }
+  },
+  "variants": [
+    "8fp32",
+    "8ptq",
+    "8qat",
+    "4rfp32",
+    "4rptq",
+    "4rqat",
+    "4cfp32",
+    "4cptq",
+    "4cqat"
+  ],
+  "cross_input_variants": [],
+  "verification_images": 24,
+  "warmup_rounds": 5,
+  "measurement_rounds": 50,
+  "arena_probe_capacity_bytes": 4194304,
+  "arena_safety_margin_bytes": 4096,
+  "primary_arena_location": "psram",
+  "timing_definition": {
+    "input_us": "Bereitstellung des Eingabetensors aus bereits geladenem PSRAM-Quellpuffer",
+    "invoke_us": "nur TFLite-Micro Interpreter.Invoke()",
+    "total_us": "input_us plus Invoke plus Dekodierung der Ausgabe und Entscheidungsfindung; ohne Flash-zu-PSRAM-Kopie und ohne USB-Transfer"
+  },
+  "memory_peak_scope": "model_setup_first_invoke_warmup_first_measured_round_excluding_status_output",
+  "measurement_buffer_payload_bytes": 864,
+  "measurement_buffer_location": "psram",
+  "sram_variants": [],
+  "sram_result_table": null,
+  "fp32_equivalence_atol": 0.0001,
+  "source": "fixed_verification_buffers",
+  "result_table": "summary.csv",
+  "cross_input_result_table": null
+}

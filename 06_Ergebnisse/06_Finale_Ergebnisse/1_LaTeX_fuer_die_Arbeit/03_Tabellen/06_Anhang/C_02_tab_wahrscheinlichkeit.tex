@@ -1,0 +1,43 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/C_02_tab_wahrscheinlichkeit.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle C_02: Binäre Kreuzentropie und Brier-Score auf den Testdaten
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_C_02_wahrscheinlichkeit.csv
+% Label: tab:wahrscheinlichkeit
+% Bildunterschrift (Vorschlag):
+%   Binäre Kreuzentropie und Brier-Score der Ausgabewahrscheinlichkeiten auf den Testdaten, Mittelwert $\pm$
+%   Standardabweichung über fünf Trainingsseeds. Kleinere Werte sind besser.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}lYrr@{}}
+\toprule
+\textbf{Verfahren} & \textbf{Bildquelle} & \textbf{binäre Kreuzentropie} & \textbf{Brier-Score} \\
+\midrule
+FP32 & 8 Bit & \num[uncertainty-mode=separate]{0.063 \pm 0.006} & \num[uncertainty-mode=separate]{0.0158 \pm 0.0006} \\
+ & 4 Bit R & \num[uncertainty-mode=separate]{0.084 \pm 0.006} & \num[uncertainty-mode=separate]{0.0212 \pm 0.0021} \\
+ & 4 Bit A & \num[uncertainty-mode=separate]{0.075 \pm 0.011} & \num[uncertainty-mode=separate]{0.0195 \pm 0.0025} \\
+\addlinespace
+PTQ & 8 Bit & \num[uncertainty-mode=separate]{0.190 \pm 0.055} & \num[uncertainty-mode=separate]{0.0379 \pm 0.0062} \\
+ & 4 Bit R & \num[uncertainty-mode=separate]{0.267 \pm 0.041} & \num[uncertainty-mode=separate]{0.0576 \pm 0.0055} \\
+ & 4 Bit A & \num[uncertainty-mode=separate]{0.414 \pm 0.019} & \num[uncertainty-mode=separate]{0.0984 \pm 0.0033} \\
+\addlinespace
+QAT & 8 Bit & \num[uncertainty-mode=separate]{0.044 \pm 0.004} & \num[uncertainty-mode=separate]{0.0106 \pm 0.0006} \\
+ & 4 Bit R & \num[uncertainty-mode=separate]{0.059 \pm 0.010} & \num[uncertainty-mode=separate]{0.0145 \pm 0.0012} \\
+ & 4 Bit A & \num[uncertainty-mode=separate]{0.057 \pm 0.015} & \num[uncertainty-mode=separate]{0.0125 \pm 0.0015} \\
+\bottomrule
+\end{tabularx}
+\endgroup

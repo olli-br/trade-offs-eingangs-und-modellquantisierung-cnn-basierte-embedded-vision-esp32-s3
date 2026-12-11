@@ -1,0 +1,10 @@
+tensorflow==2.18.1
+tf-keras==2.18.0
+tensorflow-model-optimization==0.8.0
+numpy==1.26.4
+pandas==2.2.3
+Pillow==11.3.0
+scikit-learn==1.6.1
+matplotlib==3.10.9
+PyYAML==6.0.3
+scipy==1.17.1

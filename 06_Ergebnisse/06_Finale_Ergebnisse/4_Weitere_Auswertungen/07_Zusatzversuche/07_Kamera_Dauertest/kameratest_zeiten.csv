@@ -1,0 +1,82 @@
+variante,konfiguration,messgroesse,bezeichnung,n,median_ms,p95_ms,minimum_ms,maximum_ms
+8qat_sram,8 Bit · QAT (Arena im SRAM),capture_us,Warten auf das Kamerabild,2234,392.121,392.571,0.02,1191.611
+8qat_sram,8 Bit · QAT (Arena im SRAM),preprocess_us,Zuschnitt und Lanczos-Verkleinerung,2234,281.336,281.342,281.324,281.378
+8qat_sram,8 Bit · QAT (Arena im SRAM),fb_return_us,Rückgabe des Kamerapuffers,2234,0.004,0.004,0.003,0.01
+8qat_sram,8 Bit · QAT (Arena im SRAM),input_us,Befüllen des Eingabetensors einschließlich Grauwertquantisierung,2234,0.091,0.097,0.091,0.098
+8qat_sram,8 Bit · QAT (Arena im SRAM),invoke_us,Inferenz (Invoke),2234,124.548,124.555,124.492,124.559
+8qat_sram,8 Bit · QAT (Arena im SRAM),total_us,"Eingabe, Inferenz und Entscheidung",2234,124.65,124.657,124.596,124.663
+8qat_sram,8 Bit · QAT (Arena im SRAM),verarbeitung_us,Verarbeitung eines Bildes,2234,406.007,406.013,405.988,406.022
+8qat_sram,8 Bit · QAT (Arena im SRAM),cycle_us,Zyklus vom Bildabruf bis zur Entscheidung,2234,798.129,798.581,406.017,1597.615
+8qat_sram,8 Bit · QAT (Arena im SRAM),periode_us,Abstand zweier Zyklen,2233,799.997,800.002,420.887,1598.998
+4rqat_sram,4 Bit R · QAT (Arena im SRAM),capture_us,Warten auf das Kamerabild,2234,391.662,392.119,0.02,1191.617
+4rqat_sram,4 Bit R · QAT (Arena im SRAM),preprocess_us,Zuschnitt und Lanczos-Verkleinerung,2234,281.335,281.34,281.323,281.377
+4rqat_sram,4 Bit R · QAT (Arena im SRAM),fb_return_us,Rückgabe des Kamerapuffers,2234,0.005,0.005,0.003,0.005
+4rqat_sram,4 Bit R · QAT (Arena im SRAM),input_us,Befüllen des Eingabetensors einschließlich Grauwertquantisierung,2234,0.542,0.543,0.536,0.546
+4rqat_sram,4 Bit R · QAT (Arena im SRAM),invoke_us,Inferenz (Invoke),2234,124.553,124.561,124.49,124.569
+4rqat_sram,4 Bit R · QAT (Arena im SRAM),total_us,"Eingabe, Inferenz und Entscheidung",2234,125.103,125.11,125.039,125.118
+4rqat_sram,4 Bit R · QAT (Arena im SRAM),verarbeitung_us,Verarbeitung eines Bildes,2234,406.46,406.467,406.437,406.473
+4rqat_sram,4 Bit R · QAT (Arena im SRAM),cycle_us,Zyklus vom Bildabruf bis zur Entscheidung,2234,798.123,798.58,406.457,1598.072
+4rqat_sram,4 Bit R · QAT (Arena im SRAM),periode_us,Abstand zweier Zyklen,2233,799.996,800.001,421.375,1600.001
+4cqat_sram,4 Bit A · QAT (Arena im SRAM),capture_us,Warten auf das Kamerabild,2216,392.091,392.531,0.019,1191.619
+4cqat_sram,4 Bit A · QAT (Arena im SRAM),preprocess_us,Zuschnitt und Lanczos-Verkleinerung,2216,281.334,281.341,281.322,281.376
+4cqat_sram,4 Bit A · QAT (Arena im SRAM),fb_return_us,Rückgabe des Kamerapuffers,2216,0.004,0.004,0.003,0.01
+4cqat_sram,4 Bit A · QAT (Arena im SRAM),input_us,Befüllen des Eingabetensors einschließlich Grauwertquantisierung,2216,0.146,0.152,0.146,0.156
+4cqat_sram,4 Bit A · QAT (Arena im SRAM),invoke_us,Inferenz (Invoke),2216,124.537,124.546,124.474,124.557
+4cqat_sram,4 Bit A · QAT (Arena im SRAM),total_us,"Eingabe, Inferenz und Entscheidung",2216,124.694,124.703,124.634,124.717
+4cqat_sram,4 Bit A · QAT (Arena im SRAM),verarbeitung_us,Verarbeitung eines Bildes,2216,406.05,406.058,405.987,406.068
+4cqat_sram,4 Bit A · QAT (Arena im SRAM),cycle_us,Zyklus vom Bildabruf bis zur Entscheidung,2216,798.136,798.5785,406.057,1597.673
+4cqat_sram,4 Bit A · QAT (Arena im SRAM),periode_us,Abstand zweier Zyklen,2215,799.995,800,421.532,1599
+8qat,8 Bit · QAT (Arena im PSRAM),capture_us,Warten auf das Kamerabild,2234,379.715,380.174,0.018,1179.616
+8qat,8 Bit · QAT (Arena im PSRAM),preprocess_us,Zuschnitt und Lanczos-Verkleinerung,2234,281.39,281.396,281.376,281.439
+8qat,8 Bit · QAT (Arena im PSRAM),fb_return_us,Rückgabe des Kamerapuffers,2234,0.004,0.004,0.003,0.004
+8qat,8 Bit · QAT (Arena im PSRAM),input_us,Befüllen des Eingabetensors einschließlich Grauwertquantisierung,2234,0.175,0.181,0.174,0.184
+8qat,8 Bit · QAT (Arena im PSRAM),invoke_us,Inferenz (Invoke),2234,136.612,136.625,136.101,136.631
+8qat,8 Bit · QAT (Arena im PSRAM),total_us,"Eingabe, Inferenz und Entscheidung",2234,136.799,136.81,136.293,136.816
+8qat,8 Bit · QAT (Arena im PSRAM),verarbeitung_us,Verarbeitung eines Bildes,2234,418.21,418.22,417.754,418.228
+8qat,8 Bit · QAT (Arena im PSRAM),cycle_us,Zyklus vom Bildabruf bis zur Entscheidung,2234,797.923,798.38735,417.772,1597.822
+8qat,8 Bit · QAT (Arena im PSRAM),periode_us,Abstand zweier Zyklen,2233,799.978,800.041,432.762,1599.008
+4rqat,4 Bit R · QAT (Arena im PSRAM),capture_us,Warten auf das Kamerabild,2234,379.307,379.779,0.017,1178.618
+4rqat,4 Bit R · QAT (Arena im PSRAM),preprocess_us,Zuschnitt und Lanczos-Verkleinerung,2234,281.39,281.396,281.375,281.44
+4rqat,4 Bit R · QAT (Arena im PSRAM),fb_return_us,Rückgabe des Kamerapuffers,2234,0.005,0.005,0.003,0.011
+4rqat,4 Bit R · QAT (Arena im PSRAM),input_us,Befüllen des Eingabetensors einschließlich Grauwertquantisierung,2234,0.58,0.58,0.574,0.582
+4rqat,4 Bit R · QAT (Arena im PSRAM),invoke_us,Inferenz (Invoke),2234,136.656,136.667,136.032,136.677
+4rqat,4 Bit R · QAT (Arena im PSRAM),total_us,"Eingabe, Inferenz und Entscheidung",2234,137.246,137.255,136.618,137.261
+4rqat,4 Bit R · QAT (Arena im PSRAM),verarbeitung_us,Verarbeitung eines Bildes,2234,418.656,418.666,418.08,418.675
+4rqat,4 Bit R · QAT (Arena im PSRAM),cycle_us,Zyklus vom Bildabruf bis zur Entscheidung,2234,797.966,798.441,418.097,1597.263
+4rqat,4 Bit R · QAT (Arena im PSRAM),periode_us,Abstand zweier Zyklen,2233,799.962,800.038,433.169,1599
+4cqat,4 Bit A · QAT (Arena im PSRAM),capture_us,Warten auf das Kamerabild,2234,379.727,380.183,0.019,1179.615
+4cqat,4 Bit A · QAT (Arena im PSRAM),preprocess_us,Zuschnitt und Lanczos-Verkleinerung,2234,281.389,281.394,281.376,281.441
+4cqat,4 Bit A · QAT (Arena im PSRAM),fb_return_us,Rückgabe des Kamerapuffers,2234,0.003,0.004,0.003,0.009
+4cqat,4 Bit A · QAT (Arena im PSRAM),input_us,Befüllen des Eingabetensors einschließlich Grauwertquantisierung,2234,0.216,0.222,0.215,0.223
+4cqat,4 Bit A · QAT (Arena im PSRAM),invoke_us,Inferenz (Invoke),2234,136.549,136.56,136.033,136.568
+4cqat,4 Bit A · QAT (Arena im PSRAM),total_us,"Eingabe, Inferenz und Entscheidung",2234,136.776,136.788,136.261,136.798
+4cqat,4 Bit A · QAT (Arena im PSRAM),verarbeitung_us,Verarbeitung eines Bildes,2234,418.184,418.19535,417.722,418.206
+4cqat,4 Bit A · QAT (Arena im PSRAM),cycle_us,Zyklus vom Bildabruf bis zur Entscheidung,2234,797.909,798.367,417.741,1597.808
+4cqat,4 Bit A · QAT (Arena im PSRAM),periode_us,Abstand zweier Zyklen,2233,799.985,800.044,433.365,1599.006
+128_8qat,8 Bit · QAT (128 × 128),capture_us,Warten auf das Kamerabild,2234,231.907,232.362,0.017,1031.613
+128_8qat,8 Bit · QAT (128 × 128),preprocess_us,Zuschnitt und Lanczos-Verkleinerung,2234,301.234,301.24,301.22,301.254
+128_8qat,8 Bit · QAT (128 × 128),fb_return_us,Rückgabe des Kamerapuffers,2234,0.005,0.005,0.003,0.01
+128_8qat,8 Bit · QAT (128 × 128),input_us,Befüllen des Eingabetensors einschließlich Grauwertquantisierung,2234,0.358,0.364,0.357,0.364
+128_8qat,8 Bit · QAT (128 × 128),invoke_us,Inferenz (Invoke),2234,264.115,264.145,263.997,273.371
+128_8qat,8 Bit · QAT (128 × 128),total_us,"Eingabe, Inferenz und Entscheidung",2234,264.487,264.517,264.368,273.74
+128_8qat,8 Bit · QAT (128 × 128),verarbeitung_us,Verarbeitung eines Bildes,2234,565.74,565.769,565.617,575.012
+128_8qat,8 Bit · QAT (128 × 128),cycle_us,Zyklus vom Bildabruf bis zur Entscheidung,2234,797.6475,798.0907,575.029,1597.328
+128_8qat,8 Bit · QAT (128 × 128),periode_us,Abstand zweier Zyklen,2233,799.956,800.036,601.197,1599
+128_4rqat,4 Bit R · QAT (128 × 128),capture_us,Warten auf das Kamerabild,2216,230.304,230.76,0.015,1030.118
+128_4rqat,4 Bit R · QAT (128 × 128),preprocess_us,Zuschnitt und Lanczos-Verkleinerung,2216,301.232,301.238,301.219,301.241
+128_4rqat,4 Bit R · QAT (128 × 128),fb_return_us,Rückgabe des Kamerapuffers,2216,0.003,0.004,0.003,0.005
+128_4rqat,4 Bit R · QAT (128 × 128),input_us,Befüllen des Eingabetensors einschließlich Grauwertquantisierung,2216,1.042,1.043,1.041,1.048
+128_4rqat,4 Bit R · QAT (128 × 128),invoke_us,Inferenz (Invoke),2216,265.054,265.077,264.881,283.472
+128_4rqat,4 Bit R · QAT (128 × 128),total_us,"Eingabe, Inferenz und Entscheidung",2216,266.109,266.132,265.936,284.528
+128_4rqat,4 Bit R · QAT (128 × 128),verarbeitung_us,Verarbeitung eines Bildes,2216,567.36,567.385,567.188,585.792
+128_4rqat,4 Bit R · QAT (128 × 128),cycle_us,Zyklus vom Bildabruf bis zur Entscheidung,2216,797.654,798.11725,585.807,1597.42
+128_4rqat,4 Bit R · QAT (128 × 128),periode_us,Abstand zweier Zyklen,2215,799.957,800.039,612.367,1599.029
+128_4cqat,4 Bit A · QAT (128 × 128),capture_us,Warten auf das Kamerabild,2216,231.563,232.026,0.019,1031.606
+128_4cqat,4 Bit A · QAT (128 × 128),preprocess_us,Zuschnitt und Lanczos-Verkleinerung,2216,301.233,301.239,301.218,301.258
+128_4cqat,4 Bit A · QAT (128 × 128),fb_return_us,Rückgabe des Kamerapuffers,2216,0.005,0.005,0.003,0.01
+128_4cqat,4 Bit A · QAT (128 × 128),input_us,Befüllen des Eingabetensors einschließlich Grauwertquantisierung,2216,0.425,0.431,0.423,0.431
+128_4cqat,4 Bit A · QAT (128 × 128),invoke_us,Inferenz (Invoke),2216,264.407,264.459,264.251,272.191
+128_4cqat,4 Bit A · QAT (128 × 128),total_us,"Eingabe, Inferenz und Entscheidung",2216,264.846,264.897,264.687,272.633
+128_4cqat,4 Bit A · QAT (128 × 128),verarbeitung_us,Verarbeitung eines Bildes,2216,566.102,566.15425,565.933,573.913
+128_4cqat,4 Bit A · QAT (128 × 128),cycle_us,Zyklus vom Bildabruf bis zur Entscheidung,2216,797.648,798.131,573.932,1597.665
+128_4cqat,4 Bit A · QAT (128 × 128),periode_us,Abstand zweier Zyklen,2215,799.955,800.049,600.561,1599.988

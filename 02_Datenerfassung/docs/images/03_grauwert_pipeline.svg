@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 296" role="img" aria-labelledby="title desc">
+<title id="title">OV2640: Y-Kanal- und Grauwertdatenpipeline</title>
+<desc id="desc">YUV422 aus dem Sensor, direkter 8-Bit-Y-Kanal 1600x1200, mittiger 1200x1200-Ausschnitt, Lanczos-Downsampling auf 96x96 und drei Ableitungen 8 Bit, 4 Bit und 4 Bit mit Floyd-Steinberg.</desc>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#273342} .main{font-size:16px;font-weight:700}.sub{font-size:13px;fill:#475569}.head{font-size:22px;font-weight:bold;fill:#122537} .box{fill:#f4f8fc;stroke:#9bb9d7;stroke-width:1.5;rx:11}.final{fill:#f6faf4;stroke:#96bf96;stroke-width:1.5;rx:10}.arrow{stroke:#ec7b21;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<text x="22" y="32" class="head">Direkte Y-Kanal-Datenerfassung</text>
+<g>
+<rect class="box" x="20" y="72" width="200" height="107"/>
+<text x="120" y="103" text-anchor="middle" class="main">OV2640-Sensor</text>
+<text x="120" y="126" text-anchor="middle" class="sub">YUV422 · Kamerasignal</text>
+<text x="120" y="147" text-anchor="middle" class="sub">1600 × 1200 Pixel</text>
+<path class="arrow" d="M222 125 H257 M249 117 L258 125 L249 133"/>
+<rect class="box" x="260" y="72" width="198" height="107"/>
+<text x="359" y="103" text-anchor="middle" class="main">Y-Kanal (8 Bit)</text>
+<text x="359" y="126" text-anchor="middle" class="sub">Grauframe · 1600 × 1200</text>
+<text x="359" y="147" text-anchor="middle" class="sub">verlustfrei archiviert (PNG)</text>
+<path class="arrow" d="M459 125 H494 M486 117 L495 125 L486 133"/>
+<rect class="box" x="498" y="72" width="198" height="107"/>
+<text x="597" y="103" text-anchor="middle" class="main">Quadratischer Crop</text>
+<text x="597" y="126" text-anchor="middle" class="sub">1200 × 1200 · Y-8-Bit</text>
+<text x="597" y="147" text-anchor="middle" class="sub">verlustfrei archiviert (PNG)</text>
+<path class="arrow" d="M697 125 H734 M725 117 L734 125 L725 133"/>
+<rect class="box" x="737" y="72" width="190" height="107"/>
+<text x="832" y="103" text-anchor="middle" class="main">Lanczos-Filterung</text>
+<text x="832" y="126" text-anchor="middle" class="sub">96 × 96 · 8 Bit</text>
+<text x="832" y="147" text-anchor="middle" class="sub">Anti-Aliasing / Resize</text>
+<path class="arrow" d="M930 125 H964 M956 117 L965 125 L956 133"/>
+<rect class="final" x="967" y="67" width="232" height="54"/>
+<text x="1083" y="88" text-anchor="middle" class="main">8-Bit-Master</text>
+<text x="1083" y="108" text-anchor="middle" class="sub">256 Grauwerte</text>
+<rect class="final" x="967" y="132" width="232" height="54"/>
+<text x="1083" y="153" text-anchor="middle" class="main">4 Bit (linear)</text>
+<text x="1083" y="173" text-anchor="middle" class="sub">16 Stufen · Bit-Packing</text>
+<rect class="final" x="967" y="197" width="232" height="54"/>
+<text x="1083" y="218" text-anchor="middle" class="main">4 Bit (Dithering)</text>
+<text x="1083" y="238" text-anchor="middle" class="sub">Floyd–Steinberg · optional</text>
+<path class="arrow" d="M944 124 V223 H965"/>
+<path class="arrow" d="M944 159 H965"/>
+<text x="26" y="264" class="sub">Feste Aufnahmebedingungen und dieselbe Bildidentität für alle quantisierten Varianten · Kein RGB-Zwischenschritt</text>
+</g>
+</svg>

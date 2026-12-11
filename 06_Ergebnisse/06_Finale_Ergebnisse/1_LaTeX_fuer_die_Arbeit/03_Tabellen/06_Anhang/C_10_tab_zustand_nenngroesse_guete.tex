@@ -1,0 +1,70 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/C_10_tab_zustand_nenngroesse_guete.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle C_10: Exact-Match-Rate je Belegungszustand und Nenngröße
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_C_10_zustand_nenngroesse_guete.csv
+% Label: tab:zustand_nenngroesse
+% Bildunterschrift (Vorschlag):
+%   Exact-Match-Rate in Prozent je Belegungszustand und Nenngröße auf den Testdaten ($96\times96$ Pixel), Mittel
+%   über fünf Trainingsseeds. Jede Kombination mit Objekten beruht auf genau einer Testszene mit 15 Bildern.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}lYrrrrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{\textbf{8 Bit}} & \multicolumn{3}{c}{\textbf{4 Bit R}} & \multicolumn{3}{c}{\textbf{4 Bit A}} \\ \cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-12}
+\textbf{Zustand} & \textbf{Größe} & \textbf{Bilder} & \textbf{FP32} & \textbf{PTQ} & \textbf{QAT} & \textbf{FP32} & \textbf{PTQ} & \textbf{QAT} & \textbf{FP32} & \textbf{PTQ} & \textbf{QAT} \\
+\midrule
+S000 & -- & \num{60} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{91.0} & \num{100.0} & \num{100.0} & \num{28.0} & \num{100.0} \\
+\addlinespace
+S001 & M2 & \num{15} & \num{89.3} & \num{40.0} & \num{96.0} & \num{89.3} & \num{36.0} & \num{96.0} & \num{74.7} & \num{29.3} & \num{85.3} \\
+ & M3 & \num{15} & \num{89.3} & \num{52.0} & \num{93.3} & \num{85.3} & \num{49.3} & \num{89.3} & \num{90.7} & \num{29.3} & \num{100.0} \\
+ & M4 & \num{15} & \num{100.0} & \num{100.0} & \num{100.0} & \num{98.7} & \num{88.0} & \num{98.7} & \num{100.0} & \num{92.0} & \num{100.0} \\
+ & M5 & \num{15} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{98.7} & \num{100.0} & \num{100.0} & \num{93.3} & \num{100.0} \\
+\addlinespace
+S010 & M2 & \num{15} & \num{78.7} & \num{100.0} & \num{88.0} & \num{70.7} & \num{56.0} & \num{80.0} & \num{92.0} & \num{41.3} & \num{89.3} \\
+ & M3 & \num{15} & \num{100.0} & \num{93.3} & \num{100.0} & \num{97.3} & \num{93.3} & \num{98.7} & \num{100.0} & \num{85.3} & \num{100.0} \\
+ & M4 & \num{15} & \num{100.0} & \num{100.0} & \num{100.0} & \num{98.7} & \num{97.3} & \num{100.0} & \num{100.0} & \num{90.7} & \num{100.0} \\
+ & M5 & \num{15} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{84.0} & \num{100.0} \\
+\addlinespace
+S011 & M2 & \num{15} & \num{89.3} & \num{24.0} & \num{88.0} & \num{73.3} & \num{14.7} & \num{74.7} & \num{66.7} & \num{22.7} & \num{66.7} \\
+ & M3 & \num{15} & \num{100.0} & \num{96.0} & \num{100.0} & \num{100.0} & \num{82.7} & \num{100.0} & \num{100.0} & \num{97.3} & \num{100.0} \\
+ & M4 & \num{15} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{93.3} & \num{100.0} & \num{93.3} & \num{94.7} & \num{100.0} \\
+ & M5 & \num{15} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{93.3} & \num{100.0} & \num{97.3} & \num{93.3} & \num{100.0} \\
+\addlinespace
+S100 & M2 & \num{15} & \num{100.0} & \num{100.0} & \num{100.0} & \num{93.3} & \num{96.0} & \num{96.0} & \num{100.0} & \num{70.7} & \num{100.0} \\
+ & M3 & \num{15} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{97.3} & \num{100.0} & \num{100.0} & \num{70.7} & \num{100.0} \\
+ & M4 & \num{15} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{92.0} & \num{100.0} \\
+ & M5 & \num{15} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{96.0} & \num{100.0} & \num{100.0} & \num{70.7} & \num{100.0} \\
+\addlinespace
+S101 & M2 & \num{15} & \num{64.0} & \num{25.3} & \num{73.3} & \num{53.3} & \num{24.0} & \num{60.0} & \num{62.7} & \num{22.7} & \num{64.0} \\
+ & M3 & \num{15} & \num{93.3} & \num{76.0} & \num{98.7} & \num{93.3} & \num{56.0} & \num{93.3} & \num{81.3} & \num{32.0} & \num{85.3} \\
+ & M4 & \num{15} & \num{100.0} & \num{88.0} & \num{100.0} & \num{100.0} & \num{82.7} & \num{100.0} & \num{100.0} & \num{68.0} & \num{97.3} \\
+ & M5 & \num{15} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{97.3} & \num{100.0} & \num{100.0} & \num{66.7} & \num{100.0} \\
+\addlinespace
+S110 & M2 & \num{15} & \num{68.0} & \num{84.0} & \num{77.3} & \num{70.7} & \num{73.3} & \num{74.7} & \num{88.0} & \num{36.0} & \num{89.3} \\
+ & M3 & \num{15} & \num{97.3} & \num{100.0} & \num{98.7} & \num{93.3} & \num{97.3} & \num{94.7} & \num{88.0} & \num{76.0} & \num{93.3} \\
+ & M4 & \num{15} & \num{98.7} & \num{100.0} & \num{100.0} & \num{96.0} & \num{100.0} & \num{98.7} & \num{90.7} & \num{89.3} & \num{93.3} \\
+ & M5 & \num{15} & \num{92.0} & \num{94.7} & \num{90.7} & \num{97.3} & \num{86.7} & \num{97.3} & \num{100.0} & \num{61.3} & \num{97.3} \\
+\addlinespace
+S111 & M2 & \num{15} & \num{84.0} & \num{97.3} & \num{84.0} & \num{88.0} & \num{68.0} & \num{89.3} & \num{72.0} & \num{94.7} & \num{92.0} \\
+ & M3 & \num{15} & \num{100.0} & \num{98.7} & \num{100.0} & \num{97.3} & \num{94.7} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} \\
+ & M4 & \num{15} & \num{100.0} & \num{92.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{98.7} & \num{98.7} & \num{97.3} & \num{98.7} \\
+ & M5 & \num{15} & \num{96.0} & \num{98.7} & \num{98.7} & \num{93.3} & \num{98.7} & \num{100.0} & \num{97.3} & \num{100.0} & \num{100.0} \\
+\bottomrule
+\end{tabularx}
+\endgroup

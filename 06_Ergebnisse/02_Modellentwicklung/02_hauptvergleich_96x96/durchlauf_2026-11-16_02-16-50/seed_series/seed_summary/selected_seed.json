@@ -1,0 +1,51 @@
+{
+  "selected_seed": 20262029,
+  "selected_run_dir": "seed_20262029",
+  "criterion": "Median des nach Eingangsbitbreite gewichteten Validierungs-Macro-F1 ueber 8/4 Round/4 Cut x FP32/PTQ/QAT",
+  "selection_mode": "own_validation_median",
+  "validation_median_seed": 20262029,
+  "selection_variants": [
+    "8bit",
+    "4bit_round",
+    "4bit_cut"
+  ],
+  "selection_methods": [
+    "FP32",
+    "PTQ",
+    "QAT"
+  ],
+  "selection_variant_weights": {
+    "8bit": 0.5,
+    "4bit_round": 0.25,
+    "4bit_cut": 0.25
+  },
+  "selection_uses_test": false,
+  "tie_break": "kleinerer Seed",
+  "candidates": [
+    {
+      "seed": 20262027,
+      "score": 0.9666733950286529,
+      "distance_to_median": 0.001579488339475743
+    },
+    {
+      "seed": 20262028,
+      "score": 0.9639643077373029,
+      "distance_to_median": 0.004288575630825742
+    },
+    {
+      "seed": 20262029,
+      "score": 0.9682528833681286,
+      "distance_to_median": 0.0
+    },
+    {
+      "seed": 20262030,
+      "score": 0.9685628527040554,
+      "distance_to_median": 0.0003099693359267519
+    },
+    {
+      "seed": 20262031,
+      "score": 0.9688503054009856,
+      "distance_to_median": 0.0005974220328569535
+    }
+  ]
+}

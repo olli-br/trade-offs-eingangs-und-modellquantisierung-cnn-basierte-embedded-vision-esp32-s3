@@ -1,0 +1,36 @@
+{
+  "source_hauptlauf": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/02_hauptvergleich_96x96/durchlauf_2026-11-16_02-16-50",
+  "source_zusatzlauf": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/04_zusatzvergleich_dithering/durchlauf_2026-11-16_02-16-50",
+  "reference_seed": 20262029,
+  "training_new_variants_only": [
+    "4bit_dithered",
+    "4bit_cut_dithered"
+  ],
+  "reference_variants_not_retrained": [
+    "8bit",
+    "4bit_round",
+    "4bit_cut"
+  ],
+  "seeds": [
+    20262027,
+    20262028,
+    20262029,
+    20262030,
+    20262031
+  ],
+  "bootstrap_resamples": 10000,
+  "comparison_pairs": [
+    "round_dithering_minus_round/FP32",
+    "cut_dithering_minus_cut/FP32",
+    "cut_dithering_minus_round_dithering/FP32",
+    "dithering_interaktion_cut_minus_round/FP32",
+    "round_dithering_minus_round/PTQ",
+    "cut_dithering_minus_cut/PTQ",
+    "cut_dithering_minus_round_dithering/PTQ",
+    "dithering_interaktion_cut_minus_round/PTQ",
+    "round_dithering_minus_round/QAT",
+    "cut_dithering_minus_cut/QAT",
+    "cut_dithering_minus_round_dithering/QAT",
+    "dithering_interaktion_cut_minus_round/QAT"
+  ]
+}

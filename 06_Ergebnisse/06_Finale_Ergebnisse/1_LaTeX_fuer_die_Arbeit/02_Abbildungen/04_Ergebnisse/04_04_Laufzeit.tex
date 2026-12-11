@@ -1,0 +1,67 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/02_Abbildungen/04_Ergebnisse/04_04_Laufzeit.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Abbildung 04_04: Eingabebereitstellung und Gesamtverarbeitungszeit auf dem ESP32-S3
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Abbildung_04_04_Laufzeit.csv
+% Label: fig:laufzeit
+% Bildunterschrift (Vorschlag):
+%   Median der Eingabebereitstellung aus dem Bildquellpuffer einschließlich Entpacken (links) und der
+%   Gesamtverarbeitungszeit bis zur Klassifikationsentscheidung (rechts) über je \num{1200} Aufrufe auf dem
+%   ESP32-S3 (Tensor-Arena im PSRAM, Modellartefakte des Messseeds). Das 95.~Perzentil liegt höchstens
+%   \num{0.045}~ms über dem Median (\cref{tab:laufzeit}).
+
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=9mm, yticklabels at=edge left},
+  width=62mm, height=52mm, scale only axis,
+  tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  grid style={draw=MidGray!25}, axis lines=left,
+  /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+  /pgf/number format/min exponent for 1000 sep=4,
+  ymin=0.55, ymax=3.45, ytick={1,2,3}, yticklabels={QAT,PTQ,FP32},
+  major y tick style={draw=none}, xmajorgrids, xmin=0, clip=false,
+  tick label style={/pgf/number format/fixed}]
+\nextgroupplot[xlabel={Eingabebereitstellung in ms}, xmax=1.450, xtick={0,0.5,1}, legend to name=leg:laufzeit, legend columns=3, legend style={draw=none, fill=none, font=\footnotesize, inner sep=0pt, /tikz/every even column/.append style={column sep=5mm}}]
+\addplot[xbar, bar width=3.2mm, fill=THWSdark, draw=THWSdark] coordinates {(0.6480,3.25) (0.1140,2.25) (0.1140,1.25)};
+\addlegendentry{8-Bit-Bildquelle}
+\addplot[xbar, bar width=3.2mm, fill=THWSorange, draw=THWSorange] coordinates {(0.9730,3.00) (0.6890,2.00) (0.6890,1.00)};
+\addlegendentry{4 Bit durch Rundung (R)}
+\addplot[xbar, bar width=3.2mm, fill=AkzentBlau, draw=AkzentBlau] coordinates {(0.9360,2.75) (0.5780,1.75) (0.5770,0.75)};
+\addlegendentry{4 Bit durch Abschneiden (A)}
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:0.6480,3.25) {\num{0.648}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:0.9730,3.00) {\num{0.973}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:0.9360,2.75) {\num{0.936}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:0.1140,2.25) {\num{0.114}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:0.6890,2.00) {\num{0.689}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:0.5780,1.75) {\num{0.578}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:0.1140,1.25) {\num{0.114}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:0.6890,1.00) {\num{0.689}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:0.5770,0.75) {\num{0.577}};
+\nextgroupplot[xlabel={Gesamtverarbeitungszeit in ms}, xmax=2750.000, xtick={0,1000,2000}]
+\addplot[xbar, bar width=3.2mm, fill=THWSdark, draw=THWSdark] coordinates {(1854.0820,3.25) (136.7120,2.25) (136.5960,1.25)};
+\addplot[xbar, bar width=3.2mm, fill=THWSorange, draw=THWSorange] coordinates {(1854.4400,3.00) (137.0330,2.00) (136.9345,1.00)};
+\addplot[xbar, bar width=3.2mm, fill=AkzentBlau, draw=AkzentBlau] coordinates {(1854.3920,2.75) (136.9190,1.75) (136.7720,0.75)};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:1854.0820,3.25) {\num{1854.1}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:1854.4400,3.00) {\num{1854.4}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:1854.3920,2.75) {\num{1854.4}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:136.7120,2.25) {\num{136.7}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:137.0330,2.00) {\num{137.0}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:136.9190,1.75) {\num{136.9}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:136.5960,1.25) {\num{136.6}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:136.9345,1.00) {\num{136.9}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:136.7720,0.75) {\num{136.8}};
+\end{groupplot}
+\node[anchor=south, yshift=2mm] at ($(group c1r1.north)!0.5!(group c2r1.north)$) {\pgfplotslegendfromname{leg:laufzeit}};
+\end{tikzpicture}

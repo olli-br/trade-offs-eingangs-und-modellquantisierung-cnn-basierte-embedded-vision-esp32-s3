@@ -1,0 +1,64 @@
+variante,messgroesse,bezeichnung,median_ms,p95_ms,minimum_ms,maximum_ms,n
+8qat,capture_us,Warten auf das Kamerabild,379.715,380.174,0.018,1179.616,2234
+4rqat,capture_us,Warten auf das Kamerabild,379.307,379.779,0.017,1178.618,2234
+4cqat,capture_us,Warten auf das Kamerabild,379.727,380.183,0.019,1179.615,2234
+8qat_sram,capture_us,Warten auf das Kamerabild,392.121,392.571,0.02,1191.611,2234
+4rqat_sram,capture_us,Warten auf das Kamerabild,391.662,392.119,0.02,1191.617,2234
+4cqat_sram,capture_us,Warten auf das Kamerabild,392.091,392.531,0.019,1191.619,2216
+128_8qat,capture_us,Warten auf das Kamerabild,231.907,232.362,0.017,1031.613,2234
+128_4rqat,capture_us,Warten auf das Kamerabild,230.304,230.76,0.015,1030.118,2216
+128_4cqat,capture_us,Warten auf das Kamerabild,231.563,232.026,0.019,1031.606,2216
+8qat,preprocess_us,Zuschnitt und Lanczos-Verkleinerung,281.39,281.396,281.376,281.439,2234
+4rqat,preprocess_us,Zuschnitt und Lanczos-Verkleinerung,281.39,281.396,281.375,281.44,2234
+4cqat,preprocess_us,Zuschnitt und Lanczos-Verkleinerung,281.389,281.394,281.376,281.441,2234
+8qat_sram,preprocess_us,Zuschnitt und Lanczos-Verkleinerung,281.336,281.342,281.324,281.378,2234
+4rqat_sram,preprocess_us,Zuschnitt und Lanczos-Verkleinerung,281.335,281.34,281.323,281.377,2234
+4cqat_sram,preprocess_us,Zuschnitt und Lanczos-Verkleinerung,281.334,281.341,281.322,281.376,2216
+128_8qat,preprocess_us,Zuschnitt und Lanczos-Verkleinerung,301.234,301.24,301.22,301.254,2234
+128_4rqat,preprocess_us,Zuschnitt und Lanczos-Verkleinerung,301.232,301.238,301.219,301.241,2216
+128_4cqat,preprocess_us,Zuschnitt und Lanczos-Verkleinerung,301.233,301.239,301.218,301.258,2216
+8qat,input_us,Befüllen des Eingabetensors,0.175,0.181,0.174,0.184,2234
+4rqat,input_us,Befüllen des Eingabetensors,0.58,0.58,0.574,0.582,2234
+4cqat,input_us,Befüllen des Eingabetensors,0.216,0.222,0.215,0.223,2234
+8qat_sram,input_us,Befüllen des Eingabetensors,0.091,0.097,0.091,0.098,2234
+4rqat_sram,input_us,Befüllen des Eingabetensors,0.542,0.543,0.536,0.546,2234
+4cqat_sram,input_us,Befüllen des Eingabetensors,0.146,0.152,0.146,0.156,2216
+128_8qat,input_us,Befüllen des Eingabetensors,0.358,0.364,0.357,0.364,2234
+128_4rqat,input_us,Befüllen des Eingabetensors,1.042,1.043,1.041,1.048,2216
+128_4cqat,input_us,Befüllen des Eingabetensors,0.425,0.431,0.423,0.431,2216
+8qat,invoke_us,Inferenz,136.612,136.625,136.101,136.631,2234
+4rqat,invoke_us,Inferenz,136.656,136.667,136.032,136.677,2234
+4cqat,invoke_us,Inferenz,136.549,136.56,136.033,136.568,2234
+8qat_sram,invoke_us,Inferenz,124.548,124.555,124.492,124.559,2234
+4rqat_sram,invoke_us,Inferenz,124.553,124.561,124.49,124.569,2234
+4cqat_sram,invoke_us,Inferenz,124.537,124.546,124.474,124.557,2216
+128_8qat,invoke_us,Inferenz,264.115,264.145,263.997,273.371,2234
+128_4rqat,invoke_us,Inferenz,265.054,265.077,264.881,283.472,2216
+128_4cqat,invoke_us,Inferenz,264.407,264.459,264.251,272.191,2216
+8qat,total_us,"Eingabe, Inferenz, Entscheidung",136.799,136.81,136.293,136.816,2234
+4rqat,total_us,"Eingabe, Inferenz, Entscheidung",137.246,137.255,136.618,137.261,2234
+4cqat,total_us,"Eingabe, Inferenz, Entscheidung",136.776,136.788,136.261,136.798,2234
+8qat_sram,total_us,"Eingabe, Inferenz, Entscheidung",124.65,124.657,124.596,124.663,2234
+4rqat_sram,total_us,"Eingabe, Inferenz, Entscheidung",125.103,125.11,125.039,125.118,2234
+4cqat_sram,total_us,"Eingabe, Inferenz, Entscheidung",124.694,124.703,124.634,124.717,2216
+128_8qat,total_us,"Eingabe, Inferenz, Entscheidung",264.487,264.517,264.368,273.74,2234
+128_4rqat,total_us,"Eingabe, Inferenz, Entscheidung",266.109,266.132,265.936,284.528,2216
+128_4cqat,total_us,"Eingabe, Inferenz, Entscheidung",264.846,264.897,264.687,272.633,2216
+8qat,verarbeitung_us,Verarbeitung eines Bildes,418.21,418.22,417.754,418.228,2234
+4rqat,verarbeitung_us,Verarbeitung eines Bildes,418.656,418.666,418.08,418.675,2234
+4cqat,verarbeitung_us,Verarbeitung eines Bildes,418.184,418.19535,417.722,418.206,2234
+8qat_sram,verarbeitung_us,Verarbeitung eines Bildes,406.007,406.013,405.988,406.022,2234
+4rqat_sram,verarbeitung_us,Verarbeitung eines Bildes,406.46,406.467,406.437,406.473,2234
+4cqat_sram,verarbeitung_us,Verarbeitung eines Bildes,406.05,406.058,405.987,406.068,2216
+128_8qat,verarbeitung_us,Verarbeitung eines Bildes,565.74,565.769,565.617,575.012,2234
+128_4rqat,verarbeitung_us,Verarbeitung eines Bildes,567.36,567.385,567.188,585.792,2216
+128_4cqat,verarbeitung_us,Verarbeitung eines Bildes,566.102,566.15425,565.933,573.913,2216
+8qat,cycle_us,Zyklus bis zur Entscheidung,797.923,798.38735,417.772,1597.822,2234
+4rqat,cycle_us,Zyklus bis zur Entscheidung,797.966,798.441,418.097,1597.263,2234
+4cqat,cycle_us,Zyklus bis zur Entscheidung,797.909,798.367,417.741,1597.808,2234
+8qat_sram,cycle_us,Zyklus bis zur Entscheidung,798.129,798.581,406.017,1597.615,2234
+4rqat_sram,cycle_us,Zyklus bis zur Entscheidung,798.123,798.58,406.457,1598.072,2234
+4cqat_sram,cycle_us,Zyklus bis zur Entscheidung,798.136,798.5785,406.057,1597.673,2216
+128_8qat,cycle_us,Zyklus bis zur Entscheidung,797.6475,798.0907,575.029,1597.328,2234
+128_4rqat,cycle_us,Zyklus bis zur Entscheidung,797.654,798.11725,585.807,1597.42,2216
+128_4cqat,cycle_us,Zyklus bis zur Entscheidung,797.648,798.131,573.932,1597.665,2216

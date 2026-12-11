@@ -1,0 +1,6 @@
+intervall,grenzen,stufenweite_grauwerte,genutzte_stufen_mittel,genutzte_stufen_median,rmse_rueckabbildung_grauwerte,rmse_netzeingabe_grauwerte,abgeschnitten_dunkel_prozent,abgeschnitten_hell_prozent,abgeschnitten_szenen_mit_bauteilen_prozent,abgeschnitten_hell_max_bild_prozent,anderer_code_als_rundung_prozent,pixel_bei_0_oder_255_prozent,n_bilder
+"fest 0–255, Rundung (R)",0–255,17,13.23125,15,4.889192987,4.889193058,0,0,0,0,0,0.09037159107,1920
+"fest 0–255, Abschneiden (A)",0–255,16,13.55572917,15,4.645874977,4.645874977,0,0,0,0,17.63465034,,1920
+global P1–P99,33–183,10,14.46927083,16,5.062836173,20.42401314,0.9486502188,0.9887864855,2.209989356,7.747395833,,,1920
+"global P0,5–P99,5",22–220,13.2,14.109375,16,4.219350293,10.83451366,0.4825055158,0.4950403284,1.11719525,5.881076389,,,1920
+je Bild P1–P99,bildabhängig,,15.99583333,16,4.271131766,41.97949219,0.8727010091,0.9548158999,1.858543113,0.9982638889,,,1920

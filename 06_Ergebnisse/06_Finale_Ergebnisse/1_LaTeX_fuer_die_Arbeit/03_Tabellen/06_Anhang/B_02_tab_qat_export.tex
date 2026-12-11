@@ -1,0 +1,40 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/B_02_tab_qat_export.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle B_02: Prüfung der QAT-Exporte
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_B_02_qat_export.csv
+% Label: tab:qat_export
+% Bildunterschrift (Vorschlag):
+%   Abgleich des Keras-QAT-Modells mit der INT8-Datei auf allen 480 Validierungsbildern, größter Wert über die
+%   fünf Seeds, und Zahl der beim Export korrigierten 32-Bit-Biaswerte je Modell. Abbruchgrenzen: \num{1,0}~pp
+%   Unterschied in der Labelgenauigkeit und \qty{3}{\percent} abweichende Entscheidungen.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}lYrrr@{}}
+\toprule
+\textbf{Auflösung} & \textbf{Bildquelle} & \begin{tabular}[b]{@{}r@{}}\textbf{korrigierte}\\\textbf{Biaskanäle}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{max. Abweichung}\\\textbf{Genauigkeit in pp}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{max. abweichende}\\\textbf{Entscheidungen in \%}\end{tabular} \\
+\midrule
+$96\times96$ & 8 Bit & \num{0} & \num{0.28} & \num{0.42} \\
+$96\times96$ & 4 Bit R & \num{0} & \num{0.35} & \num{0.56} \\
+$96\times96$ & 4 Bit A & \num{0} & \num{0.35} & \num{0.63} \\
+\addlinespace
+$128\times128$ & 8 Bit & \num{4} & \num{0.28} & \num{0.42} \\
+$128\times128$ & 4 Bit R & \num{4} & \num{0.14} & \num{0.35} \\
+$128\times128$ & 4 Bit A & \num{4} & \num{0.35} & \num{0.42} \\
+\bottomrule
+\end{tabularx}
+\endgroup

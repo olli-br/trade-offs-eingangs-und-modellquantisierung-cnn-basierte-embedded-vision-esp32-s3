@@ -1,0 +1,25 @@
+ziel,gruppe,kontrast,delta_pp,ki90_unten_pp,ki90_oben_pp,einordnung_0_5pp,einordnung_1pp,einordnung_2pp,kleinste_schwelle_fuer_aequivalenz_pp,groesste_schwelle_fuer_relevanz_pp
+Z2,Eingang: 4 Bit − 8 Bit,FP32: 4 Bit R − 8 Bit,-0.6308427467,-1.333050831,0.004970931478,nicht entscheidbar,nicht entscheidbar,praktisch äquivalent,1.333050831,0
+Z2,Eingang: 4 Bit − 8 Bit,FP32: 4 Bit A − 8 Bit,-0.4999805947,-1.425358206,0.4089222325,nicht entscheidbar,nicht entscheidbar,praktisch äquivalent,1.425358206,0
+Z2,Kennlinie: A − R,FP32: 4 Bit A − 4 Bit R,0.130862152,-0.8199280122,1.138384422,nicht entscheidbar,nicht entscheidbar,praktisch äquivalent,1.138384422,0
+Z2,Eingang: 4 Bit − 8 Bit,PTQ: 4 Bit R − 8 Bit,-2.220327379,-3.970654253,-0.5022165417,relevanter Unterschied,"nachweisbar, Relevanz offen","nachweisbar, Relevanz offen",3.970654253,0.5022165417
+Z2,Eingang: 4 Bit − 8 Bit,PTQ: 4 Bit A − 8 Bit,-5.944858046,-7.582173963,-4.056508085,relevanter Unterschied,relevanter Unterschied,relevanter Unterschied,7.582173963,4.056508085
+Z2,Kennlinie: A − R,PTQ: 4 Bit A − 4 Bit R,-3.724530667,-5.061090788,-2.141579136,relevanter Unterschied,relevanter Unterschied,relevanter Unterschied,5.061090788,2.141579136
+Z2,Eingang: 4 Bit − 8 Bit,QAT: 4 Bit R − 8 Bit,-0.5526416148,-1.219836792,0.06014327228,nicht entscheidbar,nicht entscheidbar,praktisch äquivalent,1.219836792,0
+Z2,Eingang: 4 Bit − 8 Bit,QAT: 4 Bit A − 8 Bit,-0.3582871366,-1.179419391,0.3799876212,nicht entscheidbar,nicht entscheidbar,praktisch äquivalent,1.179419391,0
+Z2,Kennlinie: A − R,QAT: 4 Bit A − 4 Bit R,0.1943544782,-0.5619639162,0.9072789544,nicht entscheidbar,praktisch äquivalent,praktisch äquivalent,0.9072789544,0
+Z3,Modell: INT8 − FP32,8 Bit: PTQ − FP32,-2.604696585,-5.179653794,-0.4140661122,"nachweisbar, Relevanz offen","nachweisbar, Relevanz offen","nachweisbar, Relevanz offen",5.179653794,0.4140661122
+Z3,Modell: INT8 − FP32,4 Bit R: PTQ − FP32,-4.194181217,-6.112197724,-2.474135573,relevanter Unterschied,relevanter Unterschied,relevanter Unterschied,6.112197724,2.474135573
+Z3,Modell: INT8 − FP32,4 Bit A: PTQ − FP32,-8.049574036,-9.600051683,-6.496719304,relevanter Unterschied,relevanter Unterschied,relevanter Unterschied,9.600051683,6.496719304
+Z3,Modell: INT8 − FP32,8 Bit: QAT − FP32,0.6209242905,0.1826510531,1.14075149,"nachweisbar, Relevanz offen","nachweisbar, Relevanz offen","nachweisbar, kleiner als Relevanzschwelle",1.14075149,0.1826510531
+Z3,Modell: INT8 − FP32,4 Bit R: QAT − FP32,0.6991254224,0.2414679546,1.267578478,"nachweisbar, Relevanz offen","nachweisbar, Relevanz offen","nachweisbar, kleiner als Relevanzschwelle",1.267578478,0.2414679546
+Z3,Modell: INT8 − FP32,4 Bit A: QAT − FP32,0.7626177486,0.1955805569,1.382217568,"nachweisbar, Relevanz offen","nachweisbar, Relevanz offen","nachweisbar, kleiner als Relevanzschwelle",1.382217568,0.1955805569
+Z4,Wechselwirkung mit der Bittiefe,"PTQ − FP32, 4 Bit R",-1.589484632,-3.277610582,0.1978387267,nicht entscheidbar,nicht entscheidbar,nicht entscheidbar,3.277610582,0
+Z4,Wechselwirkung mit der Bittiefe,"PTQ − FP32, 4 Bit A",-5.444877451,-7.704425936,-2.986984381,relevanter Unterschied,relevanter Unterschied,relevanter Unterschied,7.704425936,2.986984381
+Z4,Wechselwirkung mit der Kennlinie,"PTQ − FP32, A − R",-3.855392819,-5.43993018,-2.132480076,relevanter Unterschied,relevanter Unterschied,relevanter Unterschied,5.43993018,2.132480076
+Z4,Wechselwirkung mit der Bittiefe,"QAT − FP32, 4 Bit R",0.07820113193,-0.4007277884,0.5634275325,nicht entscheidbar,praktisch äquivalent,praktisch äquivalent,0.5634275325,0
+Z4,Wechselwirkung mit der Bittiefe,"QAT − FP32, 4 Bit A",0.1416934581,-0.5246478113,0.7972931302,nicht entscheidbar,praktisch äquivalent,praktisch äquivalent,0.7972931302,0
+Z4,Wechselwirkung mit der Kennlinie,"QAT − FP32, A − R",0.06349232616,-0.6062902146,0.7323205013,nicht entscheidbar,praktisch äquivalent,praktisch äquivalent,0.7323205013,0
+QAT/PTQ,Verfahren: QAT − PTQ,8 Bit: QAT − PTQ,3.225620875,0.9539494746,5.898613305,relevanter Unterschied,"nachweisbar, Relevanz offen","nachweisbar, Relevanz offen",5.898613305,0.9539494746
+QAT/PTQ,Verfahren: QAT − PTQ,4 Bit R: QAT − PTQ,4.89330664,2.982933596,6.986793134,relevanter Unterschied,relevanter Unterschied,relevanter Unterschied,6.986793134,2.982933596
+QAT/PTQ,Verfahren: QAT − PTQ,4 Bit A: QAT − PTQ,8.812191785,7.238448976,10.38695465,relevanter Unterschied,relevanter Unterschied,relevanter Unterschied,10.38695465,7.238448976

@@ -1,0 +1,47 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/04_Ergebnisse/04_12_tab_aufloesung_ressourcen.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 04_12: Ressourcenbedarf bei $128\times128$ gegenüber $96\times96$ Pixeln
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_04_12_aufloesung_ressourcen.csv
+% Label: tab:aufloesung_ressourcen
+% Bildunterschrift (Vorschlag):
+%   Median der Gesamtverarbeitungszeit und genutzte Tensor-Arena auf dem ESP32-S3 (PSRAM, Messseed) bei
+%   $96\times96$ und $128\times128$ Pixeln sowie Faktor $128\times128$ zu $96\times96$. Die Pixelzahl steigt um
+%   den Faktor \num{1.78}.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lYrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Gesamtzeit in ms}} & \multicolumn{3}{c}{\textbf{Arena in Byte}} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+\textbf{Verfahren} & \textbf{Bildquelle} & \textbf{$96\times96$} & \textbf{$128\times128$} & \textbf{Faktor} & \textbf{$96\times96$} & \textbf{$128\times128$} & \textbf{Faktor} \\
+\midrule
+FP32 & 8 Bit & \num{1854.1} & \num{3299.5} & \num{1.78} & \num{619304} & \num{1049384} & \num{1.69} \\
+ & 4 Bit R & \num{1854.4} & \num{3300.0} & \num{1.78} & \num{619304} & \num{1049384} & \num{1.69} \\
+ & 4 Bit A & \num{1854.4} & \num{3300.0} & \num{1.78} & \num{619304} & \num{1049384} & \num{1.69} \\
+\addlinespace
+PTQ & 8 Bit & \num{136.7} & \num{233.2} & \num{1.71} & \num{245308} & \num{350284} & \num{1.43} \\
+ & 4 Bit R & \num{137.0} & \num{234.2} & \num{1.71} & \num{245308} & \num{350284} & \num{1.43} \\
+ & 4 Bit A & \num{136.9} & \num{233.9} & \num{1.71} & \num{245308} & \num{350284} & \num{1.43} \\
+\addlinespace
+QAT & 8 Bit & \num{136.6} & \num{233.1} & \num{1.71} & \num{245276} & \num{350252} & \num{1.43} \\
+ & 4 Bit R & \num{136.9} & \num{234.1} & \num{1.71} & \num{245276} & \num{350252} & \num{1.43} \\
+ & 4 Bit A & \num{136.8} & \num{233.9} & \num{1.71} & \num{245276} & \num{350252} & \num{1.43} \\
+\bottomrule
+\end{tabularx}
+\endgroup

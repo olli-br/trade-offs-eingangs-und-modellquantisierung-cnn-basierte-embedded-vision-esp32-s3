@@ -1,0 +1,348 @@
+{
+  "seed": 20262029,
+  "models": {
+    "4bit_dithered_FP32": {
+      "file": "models/4bit_dithered/fp32.tflite",
+      "bytes": 1602120,
+      "input_dtype": "<class 'numpy.float32'>",
+      "output_dtype": "<class 'numpy.float32'>",
+      "integer_only_ok": false,
+      "input_shape": [
+        1,
+        96,
+        96,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_quantization": [
+        0.0,
+        0.0
+      ],
+      "output_quantization": [
+        0.0,
+        0.0
+      ],
+      "operator_counts": {
+        "ADD": 10,
+        "CONV_2D": 35,
+        "DEPTHWISE_CONV_2D": 17,
+        "FULLY_CONNECTED": 1,
+        "LOGISTIC": 1,
+        "MEAN": 1
+      }
+    },
+    "4bit_dithered_PTQ": {
+      "file": "models/4bit_dithered/int8_ptq.tflite",
+      "bytes": 618984,
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>",
+      "integer_only_ok": true,
+      "input_shape": [
+        1,
+        96,
+        96,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_quantization": [
+        0.0078125,
+        0.0
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128.0
+      ],
+      "operator_counts": {
+        "ADD": 10,
+        "CONV_2D": 35,
+        "DEPTHWISE_CONV_2D": 17,
+        "FULLY_CONNECTED": 1,
+        "LOGISTIC": 1,
+        "MEAN": 1
+      }
+    },
+    "4bit_dithered_QAT": {
+      "file": "models/4bit_dithered/int8_qat.tflite",
+      "bytes": 628848,
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>",
+      "integer_only_ok": true,
+      "input_shape": [
+        1,
+        96,
+        96,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_quantization": [
+        0.0078125,
+        0.0
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128.0
+      ],
+      "operator_counts": {
+        "ADD": 10,
+        "CONV_2D": 35,
+        "DEPTHWISE_CONV_2D": 17,
+        "FULLY_CONNECTED": 1,
+        "LOGISTIC": 1,
+        "MEAN": 1
+      }
+    },
+    "4bit_cut_dithered_FP32": {
+      "file": "models/4bit_cut_dithered/fp32.tflite",
+      "bytes": 1602120,
+      "input_dtype": "<class 'numpy.float32'>",
+      "output_dtype": "<class 'numpy.float32'>",
+      "integer_only_ok": false,
+      "input_shape": [
+        1,
+        96,
+        96,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_quantization": [
+        0.0,
+        0.0
+      ],
+      "output_quantization": [
+        0.0,
+        0.0
+      ],
+      "operator_counts": {
+        "ADD": 10,
+        "CONV_2D": 35,
+        "DEPTHWISE_CONV_2D": 17,
+        "FULLY_CONNECTED": 1,
+        "LOGISTIC": 1,
+        "MEAN": 1
+      }
+    },
+    "4bit_cut_dithered_PTQ": {
+      "file": "models/4bit_cut_dithered/int8_ptq.tflite",
+      "bytes": 618984,
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>",
+      "integer_only_ok": true,
+      "input_shape": [
+        1,
+        96,
+        96,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_quantization": [
+        0.0078125,
+        0.0
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128.0
+      ],
+      "operator_counts": {
+        "ADD": 10,
+        "CONV_2D": 35,
+        "DEPTHWISE_CONV_2D": 17,
+        "FULLY_CONNECTED": 1,
+        "LOGISTIC": 1,
+        "MEAN": 1
+      }
+    },
+    "4bit_cut_dithered_QAT": {
+      "file": "models/4bit_cut_dithered/int8_qat.tflite",
+      "bytes": 628848,
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>",
+      "integer_only_ok": true,
+      "input_shape": [
+        1,
+        96,
+        96,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_quantization": [
+        0.0078125,
+        0.0
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128.0
+      ],
+      "operator_counts": {
+        "ADD": 10,
+        "CONV_2D": 35,
+        "DEPTHWISE_CONV_2D": 17,
+        "FULLY_CONNECTED": 1,
+        "LOGISTIC": 1,
+        "MEAN": 1
+      }
+    }
+  },
+  "fp32_tflite_equivalence": {
+    "4bit_dithered": {
+      "bit_depth": 4,
+      "n_images": 16,
+      "max_abs_diff": 1.8090009689331055e-05,
+      "mean_abs_diff": 1.0280911055815523e-06,
+      "tolerance": 0.0001,
+      "decision_threshold": 0.5,
+      "decision_disagreement_count": 0,
+      "passed": true,
+      "image_ids": [
+        "B0016_W0_T0_P3_D0_L3",
+        "B0017_W0_T0_P3_D1_L4",
+        "B0306_W0_T1_P1_D0_L1",
+        "B0307_W0_T1_P1_D1_L2",
+        "B0611_W0_T5_P2_D0_L2",
+        "B0612_W0_T5_P2_D1_L3",
+        "B0901_W0_T9_P0_D0_L0",
+        "B0902_W0_T9_P0_D1_L1",
+        "B1216_W0_T13_P3_D0_L3",
+        "B1217_W0_T13_P3_D1_L4",
+        "B1501_W0_T17_P0_D0_L0",
+        "B1502_W0_T17_P0_D1_L1",
+        "B1816_W0_T21_P3_D0_L3",
+        "B1817_W0_T21_P3_D1_L4",
+        "B2121_W0_T25_P4_D0_L4",
+        "B2122_W0_T25_P4_D1_L0"
+      ]
+    },
+    "4bit_cut_dithered": {
+      "bit_depth": 4,
+      "n_images": 16,
+      "max_abs_diff": 8.046627044677734e-06,
+      "mean_abs_diff": 2.536915530981787e-07,
+      "tolerance": 0.0001,
+      "decision_threshold": 0.5,
+      "decision_disagreement_count": 0,
+      "passed": true,
+      "image_ids": [
+        "B0016_W0_T0_P3_D0_L3",
+        "B0017_W0_T0_P3_D1_L4",
+        "B0306_W0_T1_P1_D0_L1",
+        "B0307_W0_T1_P1_D1_L2",
+        "B0611_W0_T5_P2_D0_L2",
+        "B0612_W0_T5_P2_D1_L3",
+        "B0901_W0_T9_P0_D0_L0",
+        "B0902_W0_T9_P0_D1_L1",
+        "B1216_W0_T13_P3_D0_L3",
+        "B1217_W0_T13_P3_D1_L4",
+        "B1501_W0_T17_P0_D0_L0",
+        "B1502_W0_T17_P0_D1_L1",
+        "B1816_W0_T21_P3_D0_L3",
+        "B1817_W0_T21_P3_D1_L4",
+        "B2121_W0_T25_P4_D0_L4",
+        "B2122_W0_T25_P4_D1_L0"
+      ]
+    }
+  },
+  "ptq_qat_pair_checks": {
+    "4bit_dithered": {
+      "passed": true,
+      "input_shape": [
+        1,
+        96,
+        96,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_levels_checked": 16,
+      "distinct_input_codes_ptq": 16,
+      "distinct_input_codes_qat": 16,
+      "ptq_and_qat_input_quantization_equal": true,
+      "operator_counts_equal": true,
+      "note": "Unterschiedliche gueltige Skalierungsfaktoren und Operatoranzahlen sind kein Vergleichsfehler."
+    },
+    "4bit_cut_dithered": {
+      "passed": true,
+      "input_shape": [
+        1,
+        96,
+        96,
+        1
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "input_levels_checked": 16,
+      "distinct_input_codes_ptq": 16,
+      "distinct_input_codes_qat": 16,
+      "ptq_and_qat_input_quantization_equal": true,
+      "operator_counts_equal": true,
+      "note": "Unterschiedliche gueltige Skalierungsfaktoren und Operatoranzahlen sind kein Vergleichsfehler."
+    }
+  },
+  "qat_tflite_consistency": {
+    "4bit_dithered": {
+      "n_images": 480,
+      "keras_label_accuracy_percent": 98.81944444444444,
+      "tflite_label_accuracy_percent": 98.54166666666667,
+      "accuracy_difference_pp": -0.27777777777777146,
+      "decision_disagreement_rate": 0.004166666666666667,
+      "decision_disagreement_count": 6,
+      "mean_abs_probability_difference": 0.007131654605773918,
+      "max_accuracy_difference_pp": 1.0,
+      "max_decision_disagreement_rate": 0.03,
+      "passed": true
+    },
+    "4bit_cut_dithered": {
+      "n_images": 480,
+      "keras_label_accuracy_percent": 98.19444444444444,
+      "tflite_label_accuracy_percent": 98.26388888888889,
+      "accuracy_difference_pp": 0.06944444444444287,
+      "decision_disagreement_rate": 0.0020833333333333333,
+      "decision_disagreement_count": 3,
+      "mean_abs_probability_difference": 0.005138584022224651,
+      "max_accuracy_difference_pp": 1.0,
+      "max_decision_disagreement_rate": 0.03,
+      "passed": true
+    }
+  },
+  "qat_bias_repair": {
+    "4bit_dithered": {
+      "saturated_operators": 0,
+      "saturated_channels": 0,
+      "patched": [],
+      "verified_channels": 0,
+      "bias_limit": 1073741824
+    },
+    "4bit_cut_dithered": {
+      "saturated_operators": 0,
+      "saturated_channels": 0,
+      "patched": [],
+      "verified_channels": 0,
+      "bias_limit": 1073741824
+    }
+  },
+  "evaluation_backend": {
+    "FP32": "TFLite_default",
+    "PTQ": "BUILTIN_REF",
+    "QAT": "BUILTIN_REF"
+  }
+}

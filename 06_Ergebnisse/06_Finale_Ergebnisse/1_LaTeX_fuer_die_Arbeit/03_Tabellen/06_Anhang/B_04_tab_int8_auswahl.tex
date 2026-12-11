@@ -1,0 +1,45 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/B_04_tab_int8_auswahl.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle B_04: Validierungsbasierte Wahl des INT8-Verfahrens
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_B_04_int8_auswahl.csv
+% Label: tab:int8_auswahl
+% Bildunterschrift (Vorschlag):
+%   Makro-F1-Wert und binäre Kreuzentropie von PTQ und QAT auf den Validierungsdaten, Mittel über fünf
+%   Trainingsseeds, je Bildquelle und gewichtet über alle drei Bildquellen (8~Bit mit \num{0,5}, 4~Bit R und 4~Bit
+%   A mit je \num{0,25}). Das je Bildquelle bevorzugte Verfahren bestimmt die Modelle der Dauertests. Testdaten
+%   gehen nicht ein.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}lYrrr@{}}
+\toprule
+\textbf{Bildquelle} & \textbf{INT8-Verfahren} & \begin{tabular}[b]{@{}r@{}}\textbf{Makro-F1}\\\textbf{in \%}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{binäre}\\\textbf{Kreuzentropie}\end{tabular} & \textbf{bevorzugt} \\
+\midrule
+8 Bit & PTQ & \num{95.84} & \num{0.145} & nein \\
+ & QAT & \num{98.98} & \num{0.037} & \textbf{ja} \\
+\addlinespace
+4 Bit R & PTQ & \num{91.94} & \num{0.359} & nein \\
+ & QAT & \num{98.13} & \num{0.072} & \textbf{ja} \\
+\addlinespace
+4 Bit A & PTQ & \num{90.49} & \num{0.371} & nein \\
+ & QAT & \num{98.68} & \num{0.048} & \textbf{ja} \\
+\midrule
+gewichtet & PTQ & \num{93.53} & \num{0.255} & nein \\
+ & QAT & \num{98.69} & \num{0.048} & \textbf{ja} \\
+\bottomrule
+\end{tabularx}
+\endgroup

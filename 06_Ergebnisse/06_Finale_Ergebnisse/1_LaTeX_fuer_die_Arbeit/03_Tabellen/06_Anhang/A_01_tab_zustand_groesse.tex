@@ -1,0 +1,42 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/A_01_tab_zustand_groesse.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle A_01: Aufteilung nach Belegungszustand und Nenngröße
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_A_01_zustand_groesse.csv
+% Label: tab:zustand_groesse
+% Bildunterschrift (Vorschlag):
+%   Szenen je Belegungszustand und Nenngröße sowie unabhängige Einheiten und Bilder, jeweils in der Form
+%   Training\,/\,Validierung\,/\,Test. Im Zustand ohne Objekte ist jede Aufnahmegruppe eine Einheit.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lYccccrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{\textbf{Szenen je Nenngröße}} & & \\ \cmidrule(lr){3-6}
+\textbf{Zustand} & \textbf{Objekte} & \textbf{M2} & \textbf{M3} & \textbf{M4} & \textbf{M5} & \textbf{Einheiten} & \textbf{Bilder} \\
+\midrule
+S000 & ohne Objekte & -- & -- & -- & -- & 36 / 12 / 12 & \num{180} / \num{60} / \num{60} \\
+S100 & Schraube & 3 / 1 / 1 & 3 / 1 / 1 & 3 / 1 / 1 & 3 / 1 / 1 & 12 / 4 / 4 & \num{180} / \num{60} / \num{60} \\
+S010 & Mutter & 3 / 1 / 1 & 3 / 1 / 1 & 3 / 1 / 1 & 3 / 1 / 1 & 12 / 4 / 4 & \num{180} / \num{60} / \num{60} \\
+S001 & Unterlegscheibe & 3 / 1 / 1 & 3 / 1 / 1 & 3 / 1 / 1 & 3 / 1 / 1 & 12 / 4 / 4 & \num{180} / \num{60} / \num{60} \\
+S110 & Schraube, Mutter & 3 / 1 / 1 & 3 / 1 / 1 & 3 / 1 / 1 & 3 / 1 / 1 & 12 / 4 / 4 & \num{180} / \num{60} / \num{60} \\
+S101 & Schraube, Scheibe & 3 / 1 / 1 & 3 / 1 / 1 & 3 / 1 / 1 & 3 / 1 / 1 & 12 / 4 / 4 & \num{180} / \num{60} / \num{60} \\
+S011 & Mutter, Scheibe & 3 / 1 / 1 & 3 / 1 / 1 & 3 / 1 / 1 & 3 / 1 / 1 & 12 / 4 / 4 & \num{180} / \num{60} / \num{60} \\
+S111 & alle drei & 3 / 1 / 1 & 3 / 1 / 1 & 3 / 1 / 1 & 3 / 1 / 1 & 12 / 4 / 4 & \num{180} / \num{60} / \num{60} \\
+\bottomrule
+\end{tabularx}
+\endgroup

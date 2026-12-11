@@ -1,0 +1,87 @@
+{
+  "variant": "4cdfp32",
+  "status": "ok",
+  "seed": 20262029,
+  "resolution": [
+    96,
+    96
+  ],
+  "n": 1200,
+  "role": "main",
+  "model_variant": "4cdfp32",
+  "source_bit_depth": 4,
+  "arena_location": "psram",
+  "total_us_median": 1854393.0,
+  "total_us_p95": 1854412.0,
+  "invoke_us_median": 1853460.0,
+  "invoke_us_p95": 1853479.0,
+  "input_us_median": 935.0,
+  "input_us_p95": 947.0,
+  "memory": {
+    "variant": "4cdfp32",
+    "internal_total": "404475",
+    "internal_free_start": "354335",
+    "internal_min_free": "354119",
+    "internal_peak_used": "50356",
+    "internal_peak_delta": "216",
+    "psram_total": "8388608",
+    "psram_free_start": "8385308",
+    "psram_min_free": "7741692",
+    "psram_peak_used": "646916",
+    "psram_peak_delta": "643616",
+    "model_bytes": "1602120",
+    "source_buffer_bytes": "4608",
+    "input_tensor_bytes": "36864",
+    "arena_reserved_bytes": "623408",
+    "arena_used_bytes": "619304",
+    "arena_probe_used_bytes": "619312",
+    "arena_location": "psram",
+    "internal_after_model": "354119",
+    "psram_after_model": "7746328",
+    "internal_after_source": "354119",
+    "psram_after_source": "7741716",
+    "internal_after_first": "354119",
+    "psram_after_first": "7741692",
+    "measurement_buffer_payload_bytes": "864",
+    "measurement_buffer_location": "psram",
+    "internal_free_before_buffers": "354511",
+    "internal_free_after_buffers": "354511",
+    "psram_free_before_buffers": "8386188",
+    "psram_free_after_buffers": "8385308",
+    "heap_peak_scope": "model_setup_first_invoke_warmup_first_measured_round_excluding_status_output",
+    "low_watermark_semantics": "conservative_per_region"
+  },
+  "device": {
+    "chip_model": "9",
+    "chip_revision": "2",
+    "cores": "2",
+    "cpu_mhz": "240",
+    "flash_bytes": "8388608",
+    "psram_bytes": "8388608"
+  },
+  "equivalence": {
+    "passed": true,
+    "max_abs_difference": 5.70910000000785e-07,
+    "tolerance": 0.0001,
+    "decision_mismatches": 0,
+    "max_repeat_spread": 0.0
+  },
+  "input_tensor": {
+    "bytes": "36864",
+    "type": "1",
+    "scale": "0",
+    "zero_point": "0"
+  },
+  "output_tensor": {
+    "bytes": "12",
+    "type": "1",
+    "scale": "0",
+    "zero_point": "0"
+  },
+  "timing_diagnostics": {
+    "postprocessing_warning_threshold_us": 1000,
+    "postprocessing_warning_count": 0,
+    "requires_review": false,
+    "postprocessing_warnings": []
+  }
+}

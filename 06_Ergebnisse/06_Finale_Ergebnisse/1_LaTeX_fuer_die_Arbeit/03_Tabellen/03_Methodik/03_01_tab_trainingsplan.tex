@@ -1,0 +1,37 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/03_Methodik/03_01_tab_trainingsplan.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 03_01: In der Pilotstudie festgelegter Trainingsplan
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_03_01_trainingsplan.csv
+% Label: tab:trainingsplan
+% Bildunterschrift (Vorschlag):
+%   In der Pilotstudie (nur Trainings- und Validierungsdaten, zwei Pilotseeds) festgelegter und anschließend
+%   eingefrorener Trainingsplan. Batchgröße 32, 90 Optimierungsschritte je Epoche, insgesamt \num{5400} Schritte
+%   je Modell. Validierungs-BCE: mittlere binäre Kreuzentropie der gewählten Einstellung.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}YrrrL{20mm}L{30mm}r@{}}
+\toprule
+\textbf{Phase} & \textbf{Epochen} & \textbf{Lernrate} & \textbf{Updates} & \begin{tabular}[b]{@{}l@{}}\textbf{geprüfte}\\\textbf{Epochen}\end{tabular} & \begin{tabular}[b]{@{}l@{}}\textbf{geprüfte}\\\textbf{Lernraten}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Validierungs-}\\\textbf{BCE}\end{tabular} \\
+\midrule
+Kopftraining (Backbone eingefroren) & \num{20} & \num{3e-3} & \num{1800} & 10, 20, 40, 60 & \num{1e-3}, \num{3e-3}, \num{1e-2} & \num{0.0808} \\
+Fine-Tuning ab block\_13\_expand & \num{16} & \num{1e-5} & \num{1440} & 8, 16, 24, 32 & \num{3e-6}, \num{1e-5}, \num{3e-5}, \num{1e-4} & \num{0.0684} \\
+Abschlussphase FP32 bzw. QAT & \num{24} & \num{1e-5} & \num{2160} & 6, 12, 18, 24, 36, 48 & wie Fine-Tuning & \num{0.0591} \\
+\bottomrule
+\end{tabularx}
+\endgroup

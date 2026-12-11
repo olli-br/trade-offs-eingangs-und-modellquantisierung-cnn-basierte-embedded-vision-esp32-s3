@@ -1,0 +1,44 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/C_01_tab_klassen_pr.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle C_01: Präzision und Recall je Objektart
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_C_01_klassen_pr.csv
+% Label: tab:klassen_pr
+% Bildunterschrift (Vorschlag):
+%   Präzision (P) und Recall (R) je Objektart in Prozent auf den Testdaten, Mittel über fünf Trainingsseeds
+%   ($96\times96$ Pixel)
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}lYrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Schraube}} & \multicolumn{2}{c}{\textbf{Mutter}} & \multicolumn{2}{c}{\textbf{Unterlegscheibe}} \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+\textbf{Verfahren} & \textbf{Bildquelle} & \textbf{P} & \textbf{R} & \textbf{P} & \textbf{R} & \textbf{P} & \textbf{R} \\
+\midrule
+FP32 & 8 Bit & \num{100.00} & \num{100.00} & \num{96.70} & \num{97.08} & \num{96.71} & \num{97.67} \\
+ & 4 Bit R & \num{100.00} & \num{100.00} & \num{96.06} & \num{97.33} & \num{95.82} & \num{95.17} \\
+ & 4 Bit A & \num{100.00} & \num{100.00} & \num{96.18} & \num{96.42} & \num{97.85} & \num{94.75} \\
+\addlinespace
+PTQ & 8 Bit & \num{97.96} & \num{100.00} & \num{91.04} & \num{99.75} & \num{98.06} & \num{86.92} \\
+ & 4 Bit R & \num{92.25} & \num{100.00} & \num{87.00} & \num{98.75} & \num{93.48} & \num{89.08} \\
+ & 4 Bit A & \num{90.87} & \num{100.00} & \num{82.05} & \num{99.50} & \num{72.86} & \num{97.25} \\
+\addlinespace
+QAT & 8 Bit & \num{99.92} & \num{100.00} & \num{97.93} & \num{97.92} & \num{97.70} & \num{98.42} \\
+ & 4 Bit R & \num{100.00} & \num{100.00} & \num{96.48} & \num{98.00} & \num{97.17} & \num{96.92} \\
+ & 4 Bit A & \num{99.83} & \num{100.00} & \num{97.12} & \num{98.17} & \num{98.40} & \num{96.25} \\
+\bottomrule
+\end{tabularx}
+\endgroup

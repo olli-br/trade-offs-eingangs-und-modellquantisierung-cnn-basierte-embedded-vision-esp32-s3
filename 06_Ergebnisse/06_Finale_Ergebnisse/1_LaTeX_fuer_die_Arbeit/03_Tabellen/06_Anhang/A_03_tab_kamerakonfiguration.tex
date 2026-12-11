@@ -1,0 +1,45 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/A_03_tab_kamerakonfiguration.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle A_03: Eingefrorene Kamerakonfiguration der Datenerfassung
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_A_03_kamerakonfiguration.csv
+% Label: tab:kamerakonfiguration
+% Bildunterschrift (Vorschlag):
+%   Eingefrorene Kamerakonfiguration des OV2640 laut Statusmeldung der Kamerafirmware beim Sperren des
+%   Datensatzes. Werte 0 und 1 stehen für ausgeschaltete beziehungsweise eingeschaltete Funktionen.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{62mm}Y@{}}
+\toprule
+\textbf{Einstellung} & \textbf{Wert} \\
+\midrule
+Sensor und Board & OV2640, ESP32-S3-EYE v2.2 \\
+Bildformat & 1600x1200 Pixel, GRAYSCALE, Bildpuffer im PSRAM \\
+Kamera-Takt & 16 MHz \\
+Automatische Belichtung (AEC, AEC2) & aus (0, 0), Belichtungswert 156 \\
+Automatische Verstärkung (AGC) & aus (0), Verstärkung 0, Obergrenze 0 \\
+Automatischer Weißabgleich (AWB) & aus (0), Weißabgleich-Verstärkungen aktiv (1) \\
+Weißabgleich-Register R, G, B & 128, 128, 128 \\
+Helligkeit, Kontrast, Sättigung, Schärfe & 0, 0, 0, 0 \\
+Gammakorrektur (raw\_gma), Linsenkorrektur (lenc) & 1, 1 \\
+Pixelkorrektur weiß (wpc), schwarz (bpc) & 1, 0 \\
+Spiegelung horizontal, vertikal & 0, 1 \\
+Registerprüfung & manuelle Register bestätigt (reg\_manual\_ok = 1), vor und nach jeder Aufnahme verglichen \\
+Wartezeiten & \qty{0.6}{\second} nach dem Drehen, \qty{1.0}{\second} nach dem Einschalten \\
+\bottomrule
+\end{tabularx}
+\endgroup

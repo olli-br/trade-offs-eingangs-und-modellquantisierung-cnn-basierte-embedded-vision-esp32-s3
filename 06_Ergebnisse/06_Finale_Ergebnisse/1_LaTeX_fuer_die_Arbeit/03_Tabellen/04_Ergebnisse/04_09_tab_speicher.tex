@@ -1,0 +1,47 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/04_Ergebnisse/04_09_tab_speicher.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 04_09: Speicherbedarf der neun Hauptkonfigurationen auf dem ESP32-S3
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_04_09_speicher.csv
+% Label: tab:speicher
+% Bildunterschrift (Vorschlag):
+%   Speicherbedarf in Byte auf dem ESP32-S3: Modelldatei im Flash, Bildquellpuffer, Eingabetensor, von TFLM
+%   gemeldete genutzte Tensor-Arena, reservierte Arena (im Probelauf ermittelter Bedarf plus \num{4096}~Byte
+%   Reserve, auf 16~Byte aufgerundet) sowie die Heap-Spitzen im PSRAM und im internen SRAM.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lYrrrrrrr@{}}
+\toprule
+ & & & & & \multicolumn{2}{c}{\textbf{Tensor-Arena}} & \multicolumn{2}{c}{\textbf{Heap-Spitze}} \\
+\cmidrule(lr){6-7}\cmidrule(l){8-9}
+\textbf{Verfahren} & \begin{tabular}[b]{@{}l@{}}\textbf{Bild-}\\\textbf{quelle}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Modell-}\\\textbf{datei}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Bildquell-}\\\textbf{puffer}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Eingabe-}\\\textbf{tensor}\end{tabular} & \textbf{genutzt} & \textbf{reserviert} & \textbf{PSRAM} & \textbf{intern} \\
+\midrule
+FP32 & 8 Bit & \num{1602120} & \num{9216} & \num{36864} & \num{619304} & \num{623408} & \num{651524} & \num{50356} \\
+ & 4 Bit R & \num{1602120} & \num{4608} & \num{36864} & \num{619304} & \num{623408} & \num{646916} & \num{50356} \\
+ & 4 Bit A & \num{1602120} & \num{4608} & \num{36864} & \num{619304} & \num{623408} & \num{646916} & \num{50356} \\
+\addlinespace
+PTQ & 8 Bit & \num{618984} & \num{9216} & \num{9216} & \num{245308} & \num{249424} & \num{262404} & \num{50356} \\
+ & 4 Bit R & \num{618984} & \num{4608} & \num{9216} & \num{245308} & \num{249424} & \num{257796} & \num{50356} \\
+ & 4 Bit A & \num{618984} & \num{4608} & \num{9216} & \num{245308} & \num{249424} & \num{257796} & \num{50356} \\
+\addlinespace
+QAT & 8 Bit & \num{628848} & \num{9216} & \num{9216} & \num{245276} & \num{249392} & \num{262404} & \num{50356} \\
+ & 4 Bit R & \num{628848} & \num{4608} & \num{9216} & \num{245276} & \num{249392} & \num{257796} & \num{50356} \\
+ & 4 Bit A & \num{628848} & \num{4608} & \num{9216} & \num{245276} & \num{249392} & \num{257796} & \num{50356} \\
+\bottomrule
+\end{tabularx}
+\endgroup

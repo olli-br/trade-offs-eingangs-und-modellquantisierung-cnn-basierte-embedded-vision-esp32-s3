@@ -1,0 +1,582 @@
+{
+  "schema": 1,
+  "variant": "8qat_sram",
+  "resolution": 96,
+  "mode": "quantization_microbenchmark",
+  "passed": true,
+  "started_utc": "2026-11-18T03:20:57+00:00",
+  "frames_requested": 12,
+  "reps_per_frame": 48,
+  "run_id": "BA_CAMERA_STABILITY",
+  "live_path_modified": false,
+  "model_weights_modified": false,
+  "source": "same_live_lanczos_y8_per_frame",
+  "timing": "timer_surrounds_batch_of_repetitions; image_capture_and_preprocessing_excluded",
+  "input_data_cache": "same_frame_repeated_with_warmup",
+  "methods": [
+    "8bit_direct",
+    "round_direct",
+    "cut_direct",
+    "round_packed",
+    "cut_packed"
+  ],
+  "memory_locations": [
+    "sram",
+    "psram"
+  ],
+  "host": {
+    "python": "3.11.15"
+  },
+  "errors": [],
+  "arena": {
+    "location": "internal",
+    "probe_used_bytes": "245284",
+    "reserved_bytes": "249392",
+    "used_bytes": "245284",
+    "margin_bytes": "4096",
+    "model_bytes": "628848"
+  },
+  "memory_init": {
+    "internal_total": "381555",
+    "psram_total": "8388608",
+    "internal_free_boot": "320315",
+    "psram_free_boot": "8386188",
+    "internal_after_usb": "67935",
+    "psram_after_usb": "8386188",
+    "internal_largest_after_usb": "31744",
+    "internal_after_camera": "56035",
+    "psram_after_camera": "6464980",
+    "internal_largest_after_camera": "31744",
+    "internal_after_restore": "56035",
+    "psram_after_restore": "6464980",
+    "internal_after_model": "70063",
+    "psram_after_model": "8386188",
+    "internal_after_buffers": "56035",
+    "psram_after_buffers": "6308932",
+    "camera_frame_bytes": "1920000",
+    "camera_fb_count": "1",
+    "lanczos_tmp_bytes": "115200",
+    "lanczos_tmp_location": "psram",
+    "image_buffers_bytes": "9216",
+    "image_buffers_location": "psram",
+    "coeff_bytes": "29952",
+    "coeff_location": "psram",
+    "usb_tx_buffer_bytes": "1024",
+    "usb_rx_buffer_bytes": "512",
+    "camera_dma_buffer_max": "8192"
+  },
+  "camera": {
+    "restore_reply": "OK RESTORE_CAMERA",
+    "status_line": "OK STATUS pid=0x0026 firmware=CAMERA_STABILITY frame=1600x1200 pixfmt=GRAYSCALE fb_count=1 grab=WHEN_EMPTY fb_location=PSRAM xclk_hz=16000000 framesize=15 scale=0 binning=0 quality=12 brightness=0 contrast=0 saturation=0 sharpness=0 denoise=0 special_effect=0 wb_mode=0 awb=0 awb_gain=1 aec=0 aec2=0 ae_level=0 aec_value=156 agc=0 agc_gain=0 gainceiling=0 bpc=0 wpc=1 raw_gma=1 lenc=1 hmirror=0 vflip=1 dcw=1 colorbar=0 reg_com8=224 reg_reg04=120 reg_aec=39 reg_reg45=0 reg_gain=1 reg_ctrl1=247 reg_quality=12 reg_wb_r=128 reg_wb_g=128 reg_wb_b=128 reg_manual_ok=1",
+    "frozen_status_line": "OK STATUS pid=0x0026 firmware=DATASET_Y8_UXGA frame=1600x1200 pixfmt=GRAYSCALE fb_count=1 grab=WHEN_EMPTY fb_location=PSRAM xclk_hz=16000000 framesize=15 scale=0 binning=0 quality=12 brightness=0 contrast=0 saturation=0 sharpness=0 denoise=0 special_effect=0 wb_mode=0 awb=0 awb_gain=1 aec=0 aec2=0 ae_level=0 aec_value=156 agc=0 agc_gain=0 gainceiling=0 bpc=0 wpc=1 raw_gma=1 lenc=1 hmirror=0 vflip=1 dcw=1 colorbar=0 reg_com8=224 reg_reg04=120 reg_aec=39 reg_reg45=0 reg_gain=1 reg_ctrl1=247 reg_quality=12 reg_wb_r=128 reg_wb_g=128 reg_wb_b=128 reg_manual_ok=1",
+    "compared_keys": [
+      "ae_level",
+      "aec",
+      "aec2",
+      "aec_value",
+      "agc",
+      "agc_gain",
+      "awb",
+      "awb_gain",
+      "binning",
+      "bpc",
+      "brightness",
+      "colorbar",
+      "contrast",
+      "dcw",
+      "denoise",
+      "fb_count",
+      "fb_location",
+      "frame",
+      "framesize",
+      "gainceiling",
+      "grab",
+      "hmirror",
+      "lenc",
+      "pid",
+      "pixfmt",
+      "quality",
+      "raw_gma",
+      "reg_aec",
+      "reg_com8",
+      "reg_ctrl1",
+      "reg_gain",
+      "reg_manual_ok",
+      "reg_quality",
+      "reg_reg04",
+      "reg_reg45",
+      "reg_wb_b",
+      "reg_wb_g",
+      "reg_wb_r",
+      "saturation",
+      "scale",
+      "sharpness",
+      "special_effect",
+      "vflip",
+      "wb_mode",
+      "wpc",
+      "xclk_hz"
+    ],
+    "mismatched_keys": {},
+    "status_matches_dataset_config": true
+  },
+  "rig": {
+    "ping": "OK PING UNO_R4_DATASET_CONTROLLER",
+    "status_initial": "OK STATUS angle=0.0 speed=25.0 calibration=1.020 gear=2.500 led_pins=3,5,6,10 servo_pin=9 leds=off pwm=0",
+    "angle_reply": "OK ANGLE table=144.0",
+    "leds_reply": "OK LEDS channels=1,2,3,4 percent=25",
+    "turn_settle_s": 0.6,
+    "light_settle_s": 1.0,
+    "status_before": "OK STATUS angle=144.0 speed=25.0 calibration=1.020 gear=2.500 led_pins=3,5,6,10 servo_pin=9 leds=1,2,3,4 pwm=25",
+    "leds_off_reply": "OK LEDS_OFF",
+    "home_reply": "OK ANGLE table=0.0"
+  },
+  "device_start": {
+    "variant": "8qat_sram",
+    "resolution": "96",
+    "frames": "12",
+    "reps": "48",
+    "source_location": "psram",
+    "output_sram": "1",
+    "output_psram": "1",
+    "packed_scratch_location": "psram",
+    "packed_scratch_bytes": "4608",
+    "camera_frame": "1600x1200",
+    "live_code_unchanged": "1"
+  },
+  "frames": [
+    {
+      "index": "0",
+      "resolution": "96",
+      "source_sum": "38205"
+    },
+    {
+      "index": "1",
+      "resolution": "96",
+      "source_sum": "581935"
+    },
+    {
+      "index": "2",
+      "resolution": "96",
+      "source_sum": "583088"
+    },
+    {
+      "index": "3",
+      "resolution": "96",
+      "source_sum": "584306"
+    },
+    {
+      "index": "4",
+      "resolution": "96",
+      "source_sum": "585052"
+    },
+    {
+      "index": "5",
+      "resolution": "96",
+      "source_sum": "584867"
+    },
+    {
+      "index": "6",
+      "resolution": "96",
+      "source_sum": "585051"
+    },
+    {
+      "index": "7",
+      "resolution": "96",
+      "source_sum": "584875"
+    },
+    {
+      "index": "8",
+      "resolution": "96",
+      "source_sum": "585329"
+    },
+    {
+      "index": "9",
+      "resolution": "96",
+      "source_sum": "585071"
+    },
+    {
+      "index": "10",
+      "resolution": "96",
+      "source_sum": "584707"
+    },
+    {
+      "index": "11",
+      "resolution": "96",
+      "source_sum": "584823"
+    }
+  ],
+  "available_locations": [
+    "sram",
+    "psram"
+  ],
+  "summary": [
+    {
+      "location": "psram",
+      "method": "8bit_direct",
+      "frames": 12,
+      "mean_us": 53.267361111111114,
+      "median_us": 48.479166666666664,
+      "stddev_us": 6.015236292592661,
+      "min_us": 48.458333333333336,
+      "max_us": 62.333333333333336,
+      "p95_nearest_rank_us": 62.333333333333336
+    },
+    {
+      "location": "psram",
+      "method": "cut_direct",
+      "frames": 12,
+      "mean_us": 100.32465277777777,
+      "median_us": 96.83333333333333,
+      "stddev_us": 8.045112595485037,
+      "min_us": 96.70833333333333,
+      "max_us": 117.5625,
+      "p95_nearest_rank_us": 117.5625
+    },
+    {
+      "location": "psram",
+      "method": "cut_packed",
+      "frames": 12,
+      "mean_us": 484.3854166666667,
+      "median_us": 450.0729166666667,
+      "stddev_us": 47.52419431341144,
+      "min_us": 444.3541666666667,
+      "max_us": 538.8958333333334,
+      "p95_nearest_rank_us": 538.8958333333334
+    },
+    {
+      "location": "psram",
+      "method": "round_direct",
+      "frames": 12,
+      "mean_us": 536.5694444444445,
+      "median_us": 502.3333333333333,
+      "stddev_us": 50.590391691322985,
+      "min_us": 502.3125,
+      "max_us": 606.0,
+      "p95_nearest_rank_us": 606.0
+    },
+    {
+      "location": "psram",
+      "method": "round_packed",
+      "frames": 12,
+      "mean_us": 688.984375,
+      "median_us": 656.9166666666666,
+      "stddev_us": 53.994067321791285,
+      "min_us": 656.7916666666666,
+      "max_us": 795.4583333333334,
+      "p95_nearest_rank_us": 795.4583333333334
+    },
+    {
+      "location": "sram",
+      "method": "8bit_direct",
+      "frames": 12,
+      "mean_us": 52.85590277777778,
+      "median_us": 48.552083333333336,
+      "stddev_us": 5.40865854952456,
+      "min_us": 48.458333333333336,
+      "max_us": 59.541666666666664,
+      "p95_nearest_rank_us": 59.541666666666664
+    },
+    {
+      "location": "sram",
+      "method": "cut_direct",
+      "frames": 12,
+      "mean_us": 100.22395833333333,
+      "median_us": 96.83333333333333,
+      "stddev_us": 7.839778764505343,
+      "min_us": 96.70833333333333,
+      "max_us": 117.66666666666667,
+      "p95_nearest_rank_us": 117.66666666666667
+    },
+    {
+      "location": "sram",
+      "method": "cut_packed",
+      "frames": 12,
+      "mean_us": 483.38368055555554,
+      "median_us": 450.1145833333333,
+      "stddev_us": 46.26499505955772,
+      "min_us": 444.3541666666667,
+      "max_us": 536.5,
+      "p95_nearest_rank_us": 536.5
+    },
+    {
+      "location": "sram",
+      "method": "round_direct",
+      "frames": 12,
+      "mean_us": 535.7447916666666,
+      "median_us": 502.38541666666663,
+      "stddev_us": 49.328327996649925,
+      "min_us": 502.3125,
+      "max_us": 603.875,
+      "p95_nearest_rank_us": 603.875
+    },
+    {
+      "location": "sram",
+      "method": "round_packed",
+      "frames": 12,
+      "mean_us": 691.1180555555555,
+      "median_us": 656.9270833333333,
+      "stddev_us": 51.74395286648634,
+      "min_us": 656.7916666666666,
+      "max_us": 791.7291666666666,
+      "p95_nearest_rank_us": 791.7291666666666
+    }
+  ],
+  "paired_differences": [
+    {
+      "location": "sram",
+      "method_a": "round_direct",
+      "method_b": "cut_direct",
+      "difference": "a_minus_b",
+      "frames": 12,
+      "mean_delta_us": 435.52083333333337,
+      "median_delta_us": 405.59375,
+      "stddev_delta_us": 44.931074458777445
+    },
+    {
+      "location": "sram",
+      "method_a": "round_direct",
+      "method_b": "8bit_direct",
+      "difference": "a_minus_b",
+      "frames": 12,
+      "mean_delta_us": 482.8888888888889,
+      "median_delta_us": 453.8645833333333,
+      "stddev_delta_us": 49.17259797727815
+    },
+    {
+      "location": "sram",
+      "method_a": "cut_direct",
+      "method_b": "8bit_direct",
+      "difference": "a_minus_b",
+      "frames": 12,
+      "mean_delta_us": 47.36805555555556,
+      "median_delta_us": 48.33333333333333,
+      "stddev_delta_us": 11.123720748906965
+    },
+    {
+      "location": "sram",
+      "method_a": "round_packed",
+      "method_b": "round_direct",
+      "difference": "a_minus_b",
+      "frames": 12,
+      "mean_delta_us": 155.37326388888889,
+      "median_delta_us": 154.40624999999997,
+      "stddev_delta_us": 87.21591258849347
+    },
+    {
+      "location": "sram",
+      "method_a": "cut_packed",
+      "method_b": "cut_direct",
+      "difference": "a_minus_b",
+      "frames": 12,
+      "mean_delta_us": 383.15972222222223,
+      "median_delta_us": 352.9791666666667,
+      "stddev_delta_us": 49.89514125645586
+    },
+    {
+      "location": "sram",
+      "method_a": "round_packed",
+      "method_b": "cut_packed",
+      "difference": "a_minus_b",
+      "frames": 12,
+      "mean_delta_us": 207.734375,
+      "median_delta_us": 206.73958333333331,
+      "stddev_delta_us": 73.00071461540097
+    },
+    {
+      "location": "psram",
+      "method_a": "round_direct",
+      "method_b": "cut_direct",
+      "difference": "a_minus_b",
+      "frames": 12,
+      "mean_delta_us": 436.2447916666667,
+      "median_delta_us": 405.55208333333337,
+      "stddev_delta_us": 46.02656420087203
+    },
+    {
+      "location": "psram",
+      "method_a": "round_direct",
+      "method_b": "8bit_direct",
+      "difference": "a_minus_b",
+      "frames": 12,
+      "mean_delta_us": 483.3020833333333,
+      "median_delta_us": 453.86458333333337,
+      "stddev_delta_us": 50.09578774518478
+    },
+    {
+      "location": "psram",
+      "method_a": "cut_direct",
+      "method_b": "8bit_direct",
+      "difference": "a_minus_b",
+      "frames": 12,
+      "mean_delta_us": 47.057291666666664,
+      "median_delta_us": 48.30208333333333,
+      "stddev_delta_us": 11.738006064891055
+    },
+    {
+      "location": "psram",
+      "method_a": "round_packed",
+      "method_b": "round_direct",
+      "difference": "a_minus_b",
+      "frames": 12,
+      "mean_delta_us": 152.41493055555554,
+      "median_delta_us": 154.54166666666666,
+      "stddev_delta_us": 88.73059765255782
+    },
+    {
+      "location": "psram",
+      "method_a": "cut_packed",
+      "method_b": "cut_direct",
+      "difference": "a_minus_b",
+      "frames": 12,
+      "mean_delta_us": 384.0607638888889,
+      "median_delta_us": 352.92708333333337,
+      "stddev_delta_us": 51.259404515859295
+    },
+    {
+      "location": "psram",
+      "method_a": "round_packed",
+      "method_b": "cut_packed",
+      "difference": "a_minus_b",
+      "frames": 12,
+      "mean_delta_us": 204.59895833333331,
+      "median_delta_us": 206.78124999999994,
+      "stddev_delta_us": 77.97774107589045
+    }
+  ],
+  "samples_count": 120,
+  "primary_comparison": {
+    "target_location": "sram",
+    "method_summary": [
+      {
+        "resolution": 96,
+        "target_location": "sram",
+        "method": "cut_direct",
+        "frames": 12,
+        "mean_us": 100.22395833333333,
+        "median_us": 96.83333333333333,
+        "stddev_us": 7.839778764505343,
+        "min_us": 96.70833333333333,
+        "max_us": 117.66666666666667
+      },
+      {
+        "resolution": 96,
+        "target_location": "sram",
+        "method": "round_direct",
+        "frames": 12,
+        "mean_us": 535.7447916666666,
+        "median_us": 502.38541666666663,
+        "stddev_us": 49.328327996649925,
+        "min_us": 502.3125,
+        "max_us": 603.875
+      },
+      {
+        "resolution": 96,
+        "target_location": "sram",
+        "method": "8bit_direct",
+        "frames": 12,
+        "mean_us": 52.85590277777778,
+        "median_us": 48.552083333333336,
+        "stddev_us": 5.40865854952456,
+        "min_us": 48.458333333333336,
+        "max_us": 59.541666666666664
+      },
+      {
+        "resolution": 96,
+        "target_location": "sram",
+        "method": "cut_packed",
+        "frames": 12,
+        "mean_us": 483.38368055555554,
+        "median_us": 450.1145833333333,
+        "stddev_us": 46.26499505955772,
+        "min_us": 444.3541666666667,
+        "max_us": 536.5
+      },
+      {
+        "resolution": 96,
+        "target_location": "sram",
+        "method": "round_packed",
+        "frames": 12,
+        "mean_us": 691.1180555555555,
+        "median_us": 656.9270833333333,
+        "stddev_us": 51.74395286648634,
+        "min_us": 656.7916666666666,
+        "max_us": 791.7291666666666
+      }
+    ],
+    "paired_differences": [
+      {
+        "resolution": 96,
+        "target_location": "sram",
+        "method_a": "round_direct",
+        "method_b": "cut_direct",
+        "frames": 12,
+        "mean_delta_us": 435.52083333333337,
+        "median_delta_us": 405.59375,
+        "stddev_delta_us": 44.931074458777445
+      },
+      {
+        "resolution": 96,
+        "target_location": "sram",
+        "method_a": "cut_direct",
+        "method_b": "8bit_direct",
+        "frames": 12,
+        "mean_delta_us": 47.36805555555556,
+        "median_delta_us": 48.33333333333333,
+        "stddev_delta_us": 11.123720748906965
+      },
+      {
+        "resolution": 96,
+        "target_location": "sram",
+        "method_a": "round_direct",
+        "method_b": "8bit_direct",
+        "frames": 12,
+        "mean_delta_us": 482.8888888888889,
+        "median_delta_us": 453.8645833333333,
+        "stddev_delta_us": 49.17259797727815
+      },
+      {
+        "resolution": 96,
+        "target_location": "sram",
+        "method_a": "cut_packed",
+        "method_b": "cut_direct",
+        "frames": 12,
+        "mean_delta_us": 383.15972222222223,
+        "median_delta_us": 352.9791666666667,
+        "stddev_delta_us": 49.89514125645586
+      },
+      {
+        "resolution": 96,
+        "target_location": "sram",
+        "method_a": "round_packed",
+        "method_b": "round_direct",
+        "frames": 12,
+        "mean_delta_us": 155.37326388888889,
+        "median_delta_us": 154.40624999999997,
+        "stddev_delta_us": 87.21591258849347
+      }
+    ],
+    "interpretation": "Gemessen wird die gesamte Eingabetransformation inklusive Zielspeicher-Schreiben. Die Differenz zu 8bit_direct approximiert den quantisierungsbedingten Zusatzaufwand; es ist keine isolierte CPU-Instruktionszeit."
+  },
+  "done": {
+    "variant": "8qat_sram",
+    "resolution": "96",
+    "frames_completed": "12",
+    "frames_requested": "12",
+    "ok": "1",
+    "sink": "0"
+  },
+  "finished_utc": "2026-11-18T03:21:38+00:00",
+  "files": {
+    "raw_csv": "8qat_sram_quant_samples.csv",
+    "serial_log": "8qat_sram_serial.log.gz",
+    "frame_images": [
+      "8qat_sram_quant_frame_0.png",
+      "8qat_sram_quant_frame_11.png"
+    ],
+    "summary_csv": "8qat_sram_quant_summary.csv",
+    "paired_differences_csv": "8qat_sram_quant_differences.csv",
+    "primary_comparison_csv": "8qat_sram_cut_round_comparison.csv",
+    "primary_differences_csv": "8qat_sram_cut_round_differences.csv"
+  }
+}

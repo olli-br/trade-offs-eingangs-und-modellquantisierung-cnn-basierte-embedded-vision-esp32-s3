@@ -1,0 +1,382 @@
+{
+  "representative_seed": 20262029,
+  "seed_selection_mode": "shared_96x96_mcu_seed",
+  "local_validation_median_seed": 20262031,
+  "selected_int8_method": "QAT",
+  "selection_source": "seed_summary/selected_seed.json, seed_summary/int8_selection.json (nur Validierung)",
+  "main_variants": [
+    "8bit_FP32",
+    "8bit_PTQ",
+    "8bit_QAT",
+    "4bit_round_FP32",
+    "4bit_round_PTQ",
+    "4bit_round_QAT",
+    "4bit_cut_FP32",
+    "4bit_cut_PTQ",
+    "4bit_cut_QAT"
+  ],
+  "exploratory_variants": [],
+  "threshold": 0.5,
+  "class_order": [
+    "screw",
+    "nut",
+    "washer"
+  ],
+  "input_encoding": "int8 = u8 - 128 (scale 1/128, zero_point 0); FP32: (u8 - 128) / 128",
+  "four_bit_reconstruction": {
+    "4bit_round": "17*q",
+    "4bit_cut": "16*q+8",
+    "4bit_dithered": "17*q"
+  },
+  "reference_runtime": "TFLite BUILTIN_REF; Abgleich mit ESP-NN auf dem Zielgeraet separat",
+  "int8_max_output_difference_lsb": 1,
+  "fp32_max_abs_difference": 0.0001,
+  "require_same_decisions": true,
+  "mcu_models": {
+    "8bit_FP32": {
+      "file": "mcu_models/8bit_FP32.tflite",
+      "source_file": "seed_20262029/models/8bit/fp32.tflite",
+      "seed": 20262029,
+      "input_variant": "8bit",
+      "method": "FP32",
+      "width": 128,
+      "height": 128,
+      "model_bytes": 1602120,
+      "golden_vectors": "golden_vectors/8bit_FP32.npz",
+      "exploratory": false
+    },
+    "8bit_PTQ": {
+      "file": "mcu_models/8bit_PTQ.tflite",
+      "source_file": "seed_20262029/models/8bit/int8_ptq.tflite",
+      "seed": 20262029,
+      "input_variant": "8bit",
+      "method": "PTQ",
+      "width": 128,
+      "height": 128,
+      "model_bytes": 618984,
+      "golden_vectors": "golden_vectors/8bit_PTQ.npz",
+      "exploratory": false
+    },
+    "8bit_QAT": {
+      "file": "mcu_models/8bit_QAT.tflite",
+      "source_file": "seed_20262029/models/8bit/int8_qat.tflite",
+      "seed": 20262029,
+      "input_variant": "8bit",
+      "method": "QAT",
+      "width": 128,
+      "height": 128,
+      "model_bytes": 628848,
+      "golden_vectors": "golden_vectors/8bit_QAT.npz",
+      "exploratory": false
+    },
+    "4bit_round_FP32": {
+      "file": "mcu_models/4bit_round_FP32.tflite",
+      "source_file": "seed_20262029/models/4bit_round/fp32.tflite",
+      "seed": 20262029,
+      "input_variant": "4bit_round",
+      "method": "FP32",
+      "width": 128,
+      "height": 128,
+      "model_bytes": 1602120,
+      "golden_vectors": "golden_vectors/4bit_round_FP32.npz",
+      "exploratory": false
+    },
+    "4bit_round_PTQ": {
+      "file": "mcu_models/4bit_round_PTQ.tflite",
+      "source_file": "seed_20262029/models/4bit_round/int8_ptq.tflite",
+      "seed": 20262029,
+      "input_variant": "4bit_round",
+      "method": "PTQ",
+      "width": 128,
+      "height": 128,
+      "model_bytes": 618984,
+      "golden_vectors": "golden_vectors/4bit_round_PTQ.npz",
+      "exploratory": false
+    },
+    "4bit_round_QAT": {
+      "file": "mcu_models/4bit_round_QAT.tflite",
+      "source_file": "seed_20262029/models/4bit_round/int8_qat.tflite",
+      "seed": 20262029,
+      "input_variant": "4bit_round",
+      "method": "QAT",
+      "width": 128,
+      "height": 128,
+      "model_bytes": 628848,
+      "golden_vectors": "golden_vectors/4bit_round_QAT.npz",
+      "exploratory": false
+    },
+    "4bit_cut_FP32": {
+      "file": "mcu_models/4bit_cut_FP32.tflite",
+      "source_file": "seed_20262029/models/4bit_cut/fp32.tflite",
+      "seed": 20262029,
+      "input_variant": "4bit_cut",
+      "method": "FP32",
+      "width": 128,
+      "height": 128,
+      "model_bytes": 1602120,
+      "golden_vectors": "golden_vectors/4bit_cut_FP32.npz",
+      "exploratory": false
+    },
+    "4bit_cut_PTQ": {
+      "file": "mcu_models/4bit_cut_PTQ.tflite",
+      "source_file": "seed_20262029/models/4bit_cut/int8_ptq.tflite",
+      "seed": 20262029,
+      "input_variant": "4bit_cut",
+      "method": "PTQ",
+      "width": 128,
+      "height": 128,
+      "model_bytes": 618984,
+      "golden_vectors": "golden_vectors/4bit_cut_PTQ.npz",
+      "exploratory": false
+    },
+    "4bit_cut_QAT": {
+      "file": "mcu_models/4bit_cut_QAT.tflite",
+      "source_file": "seed_20262029/models/4bit_cut/int8_qat.tflite",
+      "seed": 20262029,
+      "input_variant": "4bit_cut",
+      "method": "QAT",
+      "width": 128,
+      "height": 128,
+      "model_bytes": 628848,
+      "golden_vectors": "golden_vectors/4bit_cut_QAT.npz",
+      "exploratory": false
+    }
+  },
+  "cross_input_variants": {},
+  "compatibility_aliases": {
+    "8bit_INT8": {
+      "file": "mcu_models/8bit_INT8.tflite",
+      "alias_of": "8bit_QAT"
+    },
+    "4bit_round_INT8": {
+      "file": "mcu_models/4bit_round_INT8.tflite",
+      "alias_of": "4bit_round_QAT"
+    },
+    "4bit_cut_INT8": {
+      "file": "mcu_models/4bit_cut_INT8.tflite",
+      "alias_of": "4bit_cut_QAT"
+    },
+    "4bit_INT8": {
+      "file": "mcu_models/4bit_INT8.tflite",
+      "alias_of": "4bit_round_QAT"
+    }
+  },
+  "vectors": {
+    "8bit_FP32": {
+      "artifact": "8bit_FP32",
+      "path": "golden_vectors/8bit_FP32.npz",
+      "reference_backend": "TFLite BUILTIN_REF (nicht gleich ESP-NN)",
+      "n_vectors": 24,
+      "bit_depth": 8,
+      "input_dtype": "<class 'numpy.float32'>",
+      "output_dtype": "<class 'numpy.float32'>",
+      "input_quantization": [
+        0.0,
+        0.0
+      ],
+      "output_quantization": [
+        0.0,
+        0.0
+      ],
+      "validation_consistency": {
+        "max_abs_probability_difference": 1.4901161193847656e-06,
+        "decision_disagreements": 0,
+        "tolerance": 0.0001,
+        "compared_images": 24
+      },
+      "model_path": "../seed_20262029/models/8bit/fp32.tflite"
+    },
+    "8bit_PTQ": {
+      "artifact": "8bit_PTQ",
+      "path": "golden_vectors/8bit_PTQ.npz",
+      "reference_backend": "TFLite BUILTIN_REF (nicht gleich ESP-NN)",
+      "n_vectors": 24,
+      "bit_depth": 8,
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>",
+      "input_quantization": [
+        0.0078125,
+        0.0
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128.0
+      ],
+      "validation_consistency": {
+        "max_abs_probability_difference": 0.0,
+        "decision_disagreements": 0,
+        "tolerance": 1e-06,
+        "compared_images": 24
+      },
+      "model_path": "../seed_20262029/models/8bit/int8_ptq.tflite"
+    },
+    "8bit_QAT": {
+      "artifact": "8bit_QAT",
+      "path": "golden_vectors/8bit_QAT.npz",
+      "reference_backend": "TFLite BUILTIN_REF (nicht gleich ESP-NN)",
+      "n_vectors": 24,
+      "bit_depth": 8,
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>",
+      "input_quantization": [
+        0.0078125,
+        0.0
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128.0
+      ],
+      "validation_consistency": {
+        "max_abs_probability_difference": 0.0,
+        "decision_disagreements": 0,
+        "tolerance": 1e-06,
+        "compared_images": 24
+      },
+      "model_path": "../seed_20262029/models/8bit/int8_qat.tflite"
+    },
+    "4bit_round_FP32": {
+      "artifact": "4bit_round_FP32",
+      "path": "golden_vectors/4bit_round_FP32.npz",
+      "reference_backend": "TFLite BUILTIN_REF (nicht gleich ESP-NN)",
+      "n_vectors": 24,
+      "bit_depth": 4,
+      "input_dtype": "<class 'numpy.float32'>",
+      "output_dtype": "<class 'numpy.float32'>",
+      "input_quantization": [
+        0.0,
+        0.0
+      ],
+      "output_quantization": [
+        0.0,
+        0.0
+      ],
+      "validation_consistency": {
+        "max_abs_probability_difference": 3.5002827644348145e-05,
+        "decision_disagreements": 0,
+        "tolerance": 0.0001,
+        "compared_images": 24
+      },
+      "model_path": "../seed_20262029/models/4bit_round/fp32.tflite"
+    },
+    "4bit_round_PTQ": {
+      "artifact": "4bit_round_PTQ",
+      "path": "golden_vectors/4bit_round_PTQ.npz",
+      "reference_backend": "TFLite BUILTIN_REF (nicht gleich ESP-NN)",
+      "n_vectors": 24,
+      "bit_depth": 4,
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>",
+      "input_quantization": [
+        0.0078125,
+        0.0
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128.0
+      ],
+      "validation_consistency": {
+        "max_abs_probability_difference": 0.0,
+        "decision_disagreements": 0,
+        "tolerance": 1e-06,
+        "compared_images": 24
+      },
+      "model_path": "../seed_20262029/models/4bit_round/int8_ptq.tflite"
+    },
+    "4bit_round_QAT": {
+      "artifact": "4bit_round_QAT",
+      "path": "golden_vectors/4bit_round_QAT.npz",
+      "reference_backend": "TFLite BUILTIN_REF (nicht gleich ESP-NN)",
+      "n_vectors": 24,
+      "bit_depth": 4,
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>",
+      "input_quantization": [
+        0.0078125,
+        0.0
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128.0
+      ],
+      "validation_consistency": {
+        "max_abs_probability_difference": 0.0,
+        "decision_disagreements": 0,
+        "tolerance": 1e-06,
+        "compared_images": 24
+      },
+      "model_path": "../seed_20262029/models/4bit_round/int8_qat.tflite"
+    },
+    "4bit_cut_FP32": {
+      "artifact": "4bit_cut_FP32",
+      "path": "golden_vectors/4bit_cut_FP32.npz",
+      "reference_backend": "TFLite BUILTIN_REF (nicht gleich ESP-NN)",
+      "n_vectors": 24,
+      "bit_depth": 4,
+      "input_dtype": "<class 'numpy.float32'>",
+      "output_dtype": "<class 'numpy.float32'>",
+      "input_quantization": [
+        0.0,
+        0.0
+      ],
+      "output_quantization": [
+        0.0,
+        0.0
+      ],
+      "validation_consistency": {
+        "max_abs_probability_difference": 3.5762786865234375e-07,
+        "decision_disagreements": 0,
+        "tolerance": 0.0001,
+        "compared_images": 24
+      },
+      "model_path": "../seed_20262029/models/4bit_cut/fp32.tflite"
+    },
+    "4bit_cut_PTQ": {
+      "artifact": "4bit_cut_PTQ",
+      "path": "golden_vectors/4bit_cut_PTQ.npz",
+      "reference_backend": "TFLite BUILTIN_REF (nicht gleich ESP-NN)",
+      "n_vectors": 24,
+      "bit_depth": 4,
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>",
+      "input_quantization": [
+        0.0078125,
+        0.0
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128.0
+      ],
+      "validation_consistency": {
+        "max_abs_probability_difference": 0.0,
+        "decision_disagreements": 0,
+        "tolerance": 1e-06,
+        "compared_images": 24
+      },
+      "model_path": "../seed_20262029/models/4bit_cut/int8_ptq.tflite"
+    },
+    "4bit_cut_QAT": {
+      "artifact": "4bit_cut_QAT",
+      "path": "golden_vectors/4bit_cut_QAT.npz",
+      "reference_backend": "TFLite BUILTIN_REF (nicht gleich ESP-NN)",
+      "n_vectors": 24,
+      "bit_depth": 4,
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>",
+      "input_quantization": [
+        0.0078125,
+        0.0
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128.0
+      ],
+      "validation_consistency": {
+        "max_abs_probability_difference": 0.0,
+        "decision_disagreements": 0,
+        "tolerance": 1e-06,
+        "compared_images": 24
+      },
+      "model_path": "../seed_20262029/models/4bit_cut/int8_qat.tflite"
+    }
+  }
+}

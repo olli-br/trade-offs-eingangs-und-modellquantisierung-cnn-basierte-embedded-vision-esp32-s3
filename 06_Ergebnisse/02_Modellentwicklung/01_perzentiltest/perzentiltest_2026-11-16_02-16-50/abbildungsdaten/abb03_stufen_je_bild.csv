@@ -1,0 +1,5 @@
+methode,text,stufen_je_bild_mittel
+aktuell,fest 0–255 (aktuell),13.2317
+global_p1,global P1–P99,14.4679
+global_p05,"global P0,5–P99,5",14.1142
+bild_p1,pro Bild P1–P99,15.9967

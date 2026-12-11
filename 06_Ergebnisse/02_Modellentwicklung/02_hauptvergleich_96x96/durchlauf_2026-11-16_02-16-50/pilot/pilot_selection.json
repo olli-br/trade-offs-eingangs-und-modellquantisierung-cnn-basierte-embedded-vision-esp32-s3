@@ -1,0 +1,1024 @@
+{
+  "status": "completed",
+  "pilot_protocol_version": "pilot_protocol_2026_11c",
+  "rule": "gemeinsame Kopf-/Fine-Tuning-Wahl nach gemitteltem Validierungs-BCE (8 Bit, 4 Bit Round/Cut, Pilotseeds gleich gewichtet); Abschlussdauer nach gemitteltem BCE von FP32- und QAT-Zweig; einmalige Rastererweiterung bei Treffer der oberen Epochengrenze",
+  "test_evaluated": false,
+  "pilot_seeds": [
+    20264001,
+    20264002
+  ],
+  "main_seeds": [
+    20262027,
+    20262028,
+    20262029,
+    20262030,
+    20262031
+  ],
+  "input_variants_used_for_selection": [
+    "8bit",
+    "4bit_round",
+    "4bit_cut"
+  ],
+  "dataset_source": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/01_Datensatz",
+  "qat_toolchain_check": {
+    "passed": true,
+    "input_quantization": [
+      0.0078125,
+      0.0
+    ],
+    "activation_range_init": {
+      "method": "calibration_minmax",
+      "images": 32,
+      "quantizers": 64,
+      "degenerate_ranges": 0,
+      "range_width_min": 1.1637729406356812,
+      "range_width_max": 102.0359001159668
+    },
+    "qat_calibration_inputs": {
+      "method": "calibration_minmax",
+      "images": {
+        "8": 320,
+        "4bit_round": 320,
+        "4bit_cut": 320
+      }
+    }
+  },
+  "selected_parameters": {
+    "training.head_epochs": 20,
+    "training.learning_rate_head": 0.003,
+    "training.finetune_epochs": 16,
+    "training.learning_rate_finetune": 1e-05,
+    "training.final_epochs": 24
+  },
+  "fixed_configuration": {
+    "experiment": {
+      "name": "BA_ESP32S3_InputQuantization_FP32_INT8",
+      "seed": 20262027,
+      "repeat_seeds": [
+        20262028,
+        20262029,
+        20262030,
+        20262031
+      ],
+      "threshold": 0.5,
+      "bootstrap_resamples": 10000,
+      "crossed_bootstrap_seed_offset": 500991
+    },
+    "environment": {
+      "platform_system": "Darwin",
+      "machine": "arm64",
+      "python_major_minor": "3.11",
+      "required_environment": {
+        "PYTHONHASHSEED": "20262027",
+        "TF_DETERMINISTIC_OPS": "1"
+      },
+      "packages": {
+        "tensorflow": "2.18.1",
+        "tf-keras": "2.18.0",
+        "tensorflow-model-optimization": "0.8.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "Pillow": "11.3.0",
+        "scikit-learn": "1.6.1",
+        "scipy": "1.17.1",
+        "matplotlib": "3.10.9",
+        "PyYAML": "6.0.3"
+      }
+    },
+    "protocol": {
+      "expected_total_images": 2400,
+      "expected_states": 8,
+      "expected_per_state": 300,
+      "expected_train": 1440,
+      "expected_validation": 480,
+      "expected_test": 480,
+      "expected_groups_per_state": 60,
+      "expected_images_per_group": 5,
+      "expected_train_groups_per_state": 36,
+      "expected_validation_groups_per_state": 12,
+      "expected_test_groups_per_state": 12
+    },
+    "split": {
+      "unit": "scene",
+      "strategy": "size_placement_stratified",
+      "assignment_seed": 20262100,
+      "size_labels": [
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "min_train_scenes_per_state_size": 3,
+      "assignment_file": "config/dataset_split.csv"
+    },
+    "dataset_validation": {
+      "reject_orphan_pngs": true,
+      "require_capture_configuration": true,
+      "qc_min_pixel_std_warning": 2.0,
+      "qc_max_saturated_fraction_warning": 0.98
+    },
+    "input": {
+      "height": 96,
+      "width": 96,
+      "channels": 1,
+      "bit_depths": [
+        8,
+        4
+      ]
+    },
+    "model": {
+      "backbone": "MobileNetV2",
+      "alpha": 0.35,
+      "imagenet_weights": true,
+      "dropout": 0.2
+    },
+    "training": {
+      "batch_size": 32,
+      "head_epochs": null,
+      "learning_rate_head": null,
+      "finetune_epochs": null,
+      "learning_rate_finetune": null,
+      "final_epochs": null,
+      "fine_tune_from_layer": "block_13_expand",
+      "reshuffle_each_epoch": true
+    },
+    "augmentation": {
+      "rotation_deg": 8.0,
+      "translate_fraction": 0.06,
+      "scale_min": 0.94,
+      "scale_max": 1.06,
+      "horizontal_flip_probability": 0.5,
+      "vertical_flip_probability": 0.5
+    },
+    "quantization": {
+      "representative_images_total": 320,
+      "calibration_selection_seed": 90271027,
+      "int8_candidates": [
+        "PTQ",
+        "QAT"
+      ],
+      "int8_selection_variants": [
+        "8bit",
+        "4bit_round",
+        "4bit_cut"
+      ],
+      "qat_activation_range_init": "calibration_minmax"
+    },
+    "verification": {
+      "fp32_tflite_max_abs_diff": 0.0001,
+      "equivalence_images_per_state": 2,
+      "require_column": true,
+      "expected_total": 24,
+      "expected_per_state": 3,
+      "required_split": "validation",
+      "golden_vectors_per_state": 3,
+      "turntable_id": "D2",
+      "qat_flatten_max_abs_diff": 1e-05,
+      "int8_output_tolerance_lsb": 1,
+      "fp32_output_tolerance": 0.0001,
+      "require_same_binary_decisions": true
+    },
+    "analysis": {
+      "equivalence_margin_pp": 1.0,
+      "equivalence_ci_level": 0.9,
+      "difference_ci_level": 0.95
+    },
+    "dithering_experiment": {
+      "enabled": false
+    },
+    "hyperparameter_pilot": {
+      "seeds": [
+        20264001,
+        20264002
+      ],
+      "boundary_extension_factors": [
+        1.5,
+        2.0
+      ],
+      "head": {
+        "learning_rates": [
+          0.001,
+          0.003,
+          0.01
+        ],
+        "epoch_candidates": [
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "finetune": {
+        "learning_rates": [
+          3e-06,
+          1e-05,
+          3e-05,
+          0.0001
+        ],
+        "epoch_candidates": [
+          8,
+          16,
+          24,
+          32
+        ]
+      },
+      "final": {
+        "epoch_candidates": [
+          6,
+          12,
+          18,
+          24
+        ]
+      }
+    }
+  },
+  "head_selection": {
+    "learning_rate": 0.003,
+    "epochs": 20,
+    "mean_validation_binary_crossentropy": 0.08078041486442089,
+    "winner_at_upper_epoch_boundary": false,
+    "all_candidate_scores": [
+      {
+        "learning_rate": 0.003,
+        "epoch": 20,
+        "mean_val_loss": 0.08078041486442089
+      },
+      {
+        "learning_rate": 0.001,
+        "epoch": 60,
+        "mean_val_loss": 0.0827239491045475
+      },
+      {
+        "learning_rate": 0.001,
+        "epoch": 40,
+        "mean_val_loss": 0.08366069849580526
+      },
+      {
+        "learning_rate": 0.003,
+        "epoch": 40,
+        "mean_val_loss": 0.08643768727779388
+      },
+      {
+        "learning_rate": 0.003,
+        "epoch": 10,
+        "mean_val_loss": 0.08831948321312666
+      },
+      {
+        "learning_rate": 0.001,
+        "epoch": 20,
+        "mean_val_loss": 0.08910984732210636
+      },
+      {
+        "learning_rate": 0.003,
+        "epoch": 60,
+        "mean_val_loss": 0.09527567215263844
+      },
+      {
+        "learning_rate": 0.001,
+        "epoch": 10,
+        "mean_val_loss": 0.102965141646564
+      },
+      {
+        "learning_rate": 0.01,
+        "epoch": 20,
+        "mean_val_loss": 0.10483195725828409
+      },
+      {
+        "learning_rate": 0.01,
+        "epoch": 10,
+        "mean_val_loss": 0.10745297465473413
+      },
+      {
+        "learning_rate": 0.01,
+        "epoch": 40,
+        "mean_val_loss": 0.13447611220180988
+      },
+      {
+        "learning_rate": 0.01,
+        "epoch": 60,
+        "mean_val_loss": 0.15734735317528248
+      }
+    ]
+  },
+  "finetune_selection": {
+    "learning_rate": 1e-05,
+    "epochs": 16,
+    "mean_validation_binary_crossentropy": 0.06841066759079695,
+    "winner_at_upper_epoch_boundary": false,
+    "all_candidate_scores": [
+      {
+        "learning_rate": 1e-05,
+        "epoch": 16,
+        "mean_val_loss": 0.06841066759079695
+      },
+      {
+        "learning_rate": 1e-05,
+        "epoch": 32,
+        "mean_val_loss": 0.06957821920514107
+      },
+      {
+        "learning_rate": 3e-06,
+        "epoch": 32,
+        "mean_val_loss": 0.07029383070766926
+      },
+      {
+        "learning_rate": 1e-05,
+        "epoch": 8,
+        "mean_val_loss": 0.07036269921809435
+      },
+      {
+        "learning_rate": 1e-05,
+        "epoch": 24,
+        "mean_val_loss": 0.07079986110329628
+      },
+      {
+        "learning_rate": 3e-05,
+        "epoch": 8,
+        "mean_val_loss": 0.0715618897229433
+      },
+      {
+        "learning_rate": 3e-05,
+        "epoch": 32,
+        "mean_val_loss": 0.07181433215737343
+      },
+      {
+        "learning_rate": 3e-05,
+        "epoch": 16,
+        "mean_val_loss": 0.07205133140087128
+      },
+      {
+        "learning_rate": 3e-06,
+        "epoch": 24,
+        "mean_val_loss": 0.07205652166157961
+      },
+      {
+        "learning_rate": 3e-06,
+        "epoch": 16,
+        "mean_val_loss": 0.07259529735893011
+      },
+      {
+        "learning_rate": 3e-06,
+        "epoch": 8,
+        "mean_val_loss": 0.07445614784955978
+      },
+      {
+        "learning_rate": 0.0001,
+        "epoch": 16,
+        "mean_val_loss": 0.075521569699049
+      },
+      {
+        "learning_rate": 3e-05,
+        "epoch": 24,
+        "mean_val_loss": 0.07618676032871008
+      },
+      {
+        "learning_rate": 0.0001,
+        "epoch": 8,
+        "mean_val_loss": 0.08092365972697735
+      },
+      {
+        "learning_rate": 0.0001,
+        "epoch": 32,
+        "mean_val_loss": 0.08221852127462626
+      },
+      {
+        "learning_rate": 0.0001,
+        "epoch": 24,
+        "mean_val_loss": 0.08806296437978745
+      }
+    ]
+  },
+  "final_selection": {
+    "epochs": 24,
+    "mean_validation_binary_crossentropy": 0.05911528621800244,
+    "winner_at_upper_epoch_boundary": false,
+    "all_candidate_scores": [
+      {
+        "epoch": 24,
+        "mean_val_loss": 0.05911528621800244
+      },
+      {
+        "epoch": 18,
+        "mean_val_loss": 0.061017024563625455
+      },
+      {
+        "epoch": 12,
+        "mean_val_loss": 0.0612572047393769
+      },
+      {
+        "epoch": 36,
+        "mean_val_loss": 0.06190646416507661
+      },
+      {
+        "epoch": 6,
+        "mean_val_loss": 0.06355368695221841
+      },
+      {
+        "epoch": 48,
+        "mean_val_loss": 0.06898302934132516
+      }
+    ]
+  },
+  "effective_epoch_candidates": {
+    "head": [
+      10,
+      20,
+      40,
+      60
+    ],
+    "finetune": [
+      8,
+      16,
+      24,
+      32
+    ],
+    "final": [
+      6,
+      12,
+      18,
+      24,
+      36,
+      48
+    ]
+  },
+  "boundary_extension_applied": {
+    "head": false,
+    "finetune": false,
+    "final": true
+  },
+  "review_flags": {
+    "head_epochs_upper_boundary_after_extension": false,
+    "finetune_epochs_upper_boundary_after_extension": false,
+    "final_epochs_upper_boundary_after_extension": false,
+    "head_learning_rate_at_grid_edge": false,
+    "finetune_learning_rate_at_grid_edge": false
+  },
+  "diagnostics": {
+    "head": {
+      "units": 6,
+      "winner": [
+        0.003,
+        20
+      ],
+      "runner_up": [
+        0.001,
+        60
+      ],
+      "runner_up_paired_difference": 0.001917290190855662,
+      "runner_up_paired_t": 1.499468219869874,
+      "winner_clearly_separated": false,
+      "one_standard_error_choice": [
+        0.003,
+        10
+      ],
+      "winner_by_variant": {
+        "8bit": [
+          0.003,
+          20
+        ],
+        "4bit_round": [
+          0.001,
+          40
+        ],
+        "4bit_cut": [
+          0.003,
+          20
+        ]
+      },
+      "variant_winners_agree": false,
+      "gap_4bit_minus_8bit_min": 0.044289326295256615,
+      "gap_4bit_minus_8bit_max": 0.10746688768267632,
+      "gap_sign_stable_over_grid": true,
+      "candidates": [
+        {
+          "learning_rate": 0.003,
+          "epoch": 20,
+          "mean": 0.08078041486442089,
+          "sd": 0.028267886161411373,
+          "se": 0.011540316200423286,
+          "paired_diff_to_best": 0.0,
+          "paired_diff_sd": 0.0,
+          "units_best_better": 0,
+          "mean_8bit": 0.056174809113144875,
+          "mean_4bit_round": 0.11835768073797226,
+          "mean_4bit_cut": 0.09241436049342155,
+          "gap_4bit_minus_8bit": 0.04921121150255203
+        },
+        {
+          "learning_rate": 0.001,
+          "epoch": 60,
+          "mean": 0.0827239491045475,
+          "sd": 0.02730817594275772,
+          "se": 0.01114851614431723,
+          "paired_diff_to_best": 0.001917290190855662,
+          "paired_diff_sd": 0.0031320321392655486,
+          "units_best_better": 5,
+          "mean_8bit": 0.05819707550108433,
+          "mean_4bit_round": 0.11847735196352005,
+          "mean_4bit_cut": 0.0960242934525013,
+          "gap_4bit_minus_8bit": 0.049053747206926346
+        },
+        {
+          "learning_rate": 0.001,
+          "epoch": 40,
+          "mean": 0.08366069849580526,
+          "sd": 0.025980601768137334,
+          "se": 0.010606536257064484,
+          "paired_diff_to_best": 0.002349968378742536,
+          "paired_diff_sd": 0.004094816279953189,
+          "units_best_better": 5,
+          "mean_8bit": 0.06064603850245476,
+          "mean_4bit_round": 0.1175738014280796,
+          "mean_4bit_cut": 0.09577691555023193,
+          "gap_4bit_minus_8bit": 0.04602931998670101
+        },
+        {
+          "learning_rate": 0.003,
+          "epoch": 40,
+          "mean": 0.08643768727779388,
+          "sd": 0.029791991905349934,
+          "se": 0.012162529764872356,
+          "paired_diff_to_best": 0.005823136617739995,
+          "paired_diff_sd": 0.005186804486621247,
+          "units_best_better": 5,
+          "mean_8bit": 0.06133448891341686,
+          "mean_4bit_round": 0.1270829625427723,
+          "mean_4bit_cut": 0.09599880874156952,
+          "gap_4bit_minus_8bit": 0.050206396728754044
+        },
+        {
+          "learning_rate": 0.003,
+          "epoch": 10,
+          "mean": 0.08831948321312666,
+          "sd": 0.0261953930191105,
+          "se": 0.010694224418080874,
+          "paired_diff_to_best": 0.007245156293114026,
+          "paired_diff_sd": 0.0068630805150399895,
+          "units_best_better": 5,
+          "mean_8bit": 0.06459561362862587,
+          "mean_4bit_round": 0.12201806530356407,
+          "mean_4bit_cut": 0.10206864029169083,
+          "gap_4bit_minus_8bit": 0.04744773916900158
+        },
+        {
+          "learning_rate": 0.001,
+          "epoch": 20,
+          "mean": 0.08910984732210636,
+          "sd": 0.02490813017887293,
+          "se": 0.010168701564176229,
+          "paired_diff_to_best": 0.007700350756446521,
+          "paired_diff_sd": 0.006175180052127147,
+          "units_best_better": 5,
+          "mean_8bit": 0.0663914866745472,
+          "mean_4bit_round": 0.12082792446017265,
+          "mean_4bit_cut": 0.1028284914791584,
+          "gap_4bit_minus_8bit": 0.04543672129511833
+        },
+        {
+          "learning_rate": 0.003,
+          "epoch": 60,
+          "mean": 0.09527567215263844,
+          "sd": 0.03660713361739777,
+          "se": 0.014944799718084852,
+          "paired_diff_to_best": 0.01673022098839283,
+          "paired_diff_sd": 0.00987859448165906,
+          "units_best_better": 6,
+          "mean_8bit": 0.06396517530083656,
+          "mean_4bit_round": 0.14566504210233688,
+          "mean_4bit_cut": 0.10750729590654373,
+          "gap_4bit_minus_8bit": 0.06262099370360374
+        },
+        {
+          "learning_rate": 0.001,
+          "epoch": 10,
+          "mean": 0.102965141646564,
+          "sd": 0.024289929203326066,
+          "se": 0.00991632207274613,
+          "paired_diff_to_best": 0.021364412580927212,
+          "paired_diff_sd": 0.007252082800412206,
+          "units_best_better": 6,
+          "mean_8bit": 0.0808204784989357,
+          "mean_4bit_round": 0.13385411351919174,
+          "mean_4bit_cut": 0.11636549606919289,
+          "gap_4bit_minus_8bit": 0.044289326295256615
+        },
+        {
+          "learning_rate": 0.01,
+          "epoch": 20,
+          "mean": 0.10483195725828409,
+          "sd": 0.045040073793689094,
+          "se": 0.01838753312863981,
+          "paired_diff_to_best": 0.02919810265302658,
+          "paired_diff_sd": 0.019205196141246147,
+          "units_best_better": 6,
+          "mean_8bit": 0.06478667072951794,
+          "mean_4bit_round": 0.1586473435163498,
+          "mean_4bit_cut": 0.1311071440577507,
+          "gap_4bit_minus_8bit": 0.08009057305753231
+        },
+        {
+          "learning_rate": 0.01,
+          "epoch": 10,
+          "mean": 0.10745297465473413,
+          "sd": 0.04628005390980381,
+          "se": 0.018893752891252828,
+          "paired_diff_to_best": 0.03026508477826913,
+          "paired_diff_sd": 0.03502660081997654,
+          "units_best_better": 5,
+          "mean_8bit": 0.07206979393959045,
+          "mean_4bit_round": 0.13359027355909348,
+          "mean_4bit_cut": 0.15208203718066216,
+          "gap_4bit_minus_8bit": 0.07076636143028736
+        },
+        {
+          "learning_rate": 0.01,
+          "epoch": 40,
+          "mean": 0.13447611220180988,
+          "sd": 0.04870333616950777,
+          "se": 0.019883053731088375,
+          "paired_diff_to_best": 0.059328670923908554,
+          "paired_diff_sd": 0.021657616084569006,
+          "units_best_better": 6,
+          "mean_8bit": 0.09297158569097519,
+          "mean_4bit_round": 0.1986878588795662,
+          "mean_4bit_cut": 0.15327341854572296,
+          "gap_4bit_minus_8bit": 0.08300905302166939
+        },
+        {
+          "learning_rate": 0.01,
+          "epoch": 60,
+          "mean": 0.15734735317528248,
+          "sd": 0.0767101430712946,
+          "se": 0.03131678477009437,
+          "paired_diff_to_best": 0.08627621767421563,
+          "paired_diff_sd": 0.0516578763870181,
+          "units_best_better": 6,
+          "mean_8bit": 0.10361390933394432,
+          "mean_4bit_round": 0.2695094496011734,
+          "mean_4bit_cut": 0.15265214443206787,
+          "gap_4bit_minus_8bit": 0.10746688768267632
+        }
+      ]
+    },
+    "finetune": {
+      "units": 6,
+      "winner": [
+        1e-05,
+        16
+      ],
+      "runner_up": [
+        1e-05,
+        32
+      ],
+      "runner_up_paired_difference": 0.0010693588604529698,
+      "runner_up_paired_t": 1.1890795790178168,
+      "winner_clearly_separated": false,
+      "one_standard_error_choice": [
+        3e-06,
+        8
+      ],
+      "winner_by_variant": {
+        "8bit": [
+          1e-05,
+          8
+        ],
+        "4bit_round": [
+          0.0001,
+          8
+        ],
+        "4bit_cut": [
+          1e-05,
+          24
+        ]
+      },
+      "variant_winners_agree": false,
+      "gap_4bit_minus_8bit_min": 0.02620954066514969,
+      "gap_4bit_minus_8bit_max": 0.050245288759469986,
+      "gap_sign_stable_over_grid": true,
+      "candidates": [
+        {
+          "learning_rate": 1e-05,
+          "epoch": 16,
+          "mean": 0.06841066759079695,
+          "sd": 0.025681147749875115,
+          "se": 0.0104842846660364,
+          "paired_diff_to_best": 0.0,
+          "paired_diff_sd": 0.0,
+          "units_best_better": 0,
+          "mean_8bit": 0.04693153686821461,
+          "mean_4bit_round": 0.1041167676448822,
+          "mean_4bit_cut": 0.07566282898187637,
+          "gap_4bit_minus_8bit": 0.04295826144516468
+        },
+        {
+          "learning_rate": 1e-05,
+          "epoch": 32,
+          "mean": 0.06957821920514107,
+          "sd": 0.025479008714637385,
+          "se": 0.010401761750464582,
+          "paired_diff_to_best": 0.0010693588604529698,
+          "paired_diff_sd": 0.002202866491238102,
+          "units_best_better": 4,
+          "mean_8bit": 0.04839366674423218,
+          "mean_4bit_round": 0.10499194636940956,
+          "mean_4bit_cut": 0.07653359696269035,
+          "gap_4bit_minus_8bit": 0.04236910492181778
+        },
+        {
+          "learning_rate": 3e-06,
+          "epoch": 32,
+          "mean": 0.07029383070766926,
+          "sd": 0.026025194290203457,
+          "se": 0.01062474107796545,
+          "paired_diff_to_best": 0.0020633364717165628,
+          "paired_diff_sd": 0.0019260402649530386,
+          "units_best_better": 5,
+          "mean_8bit": 0.04827417992055416,
+          "mean_4bit_round": 0.10613403096795082,
+          "mean_4bit_cut": 0.07849293202161789,
+          "gap_4bit_minus_8bit": 0.044039301574230194
+        },
+        {
+          "learning_rate": 1e-05,
+          "epoch": 8,
+          "mean": 0.07036269921809435,
+          "sd": 0.02818480228475082,
+          "se": 0.011506397349811502,
+          "paired_diff_to_best": 0.0027199524144331613,
+          "paired_diff_sd": 0.003638027668493049,
+          "units_best_better": 5,
+          "mean_8bit": 0.04657980613410473,
+          "mean_4bit_round": 0.10934276506304741,
+          "mean_4bit_cut": 0.07894841954112053,
+          "gap_4bit_minus_8bit": 0.04756578616797924
+        },
+        {
+          "learning_rate": 1e-05,
+          "epoch": 24,
+          "mean": 0.07079986110329628,
+          "sd": 0.024090255844526412,
+          "se": 0.009834805765364994,
+          "paired_diff_to_best": 0.001521347090601921,
+          "paired_diff_sd": 0.0034581492238542856,
+          "units_best_better": 4,
+          "mean_8bit": 0.051924269646406174,
+          "mean_4bit_round": 0.1053650863468647,
+          "mean_4bit_cut": 0.07398581877350807,
+          "gap_4bit_minus_8bit": 0.03775118291378021
+        },
+        {
+          "learning_rate": 3e-05,
+          "epoch": 8,
+          "mean": 0.0715618897229433,
+          "sd": 0.025989393185881764,
+          "se": 0.010610125338329402,
+          "paired_diff_to_best": 0.0033981986343860626,
+          "paired_diff_sd": 0.0031483935420684095,
+          "units_best_better": 5,
+          "mean_8bit": 0.04934182949364185,
+          "mean_4bit_round": 0.10733366757631302,
+          "mean_4bit_cut": 0.0802302323281765,
+          "gap_4bit_minus_8bit": 0.044440120458602905
+        },
+        {
+          "learning_rate": 3e-05,
+          "epoch": 32,
+          "mean": 0.07181433215737343,
+          "sd": 0.027537478550573362,
+          "se": 0.011242128541956872,
+          "paired_diff_to_best": 0.004106064016620318,
+          "paired_diff_sd": 0.006208956720123768,
+          "units_best_better": 5,
+          "mean_8bit": 0.048228003084659576,
+          "mean_4bit_round": 0.10846851766109467,
+          "mean_4bit_cut": 0.0823328047990799,
+          "gap_4bit_minus_8bit": 0.047172658145427704
+        },
+        {
+          "learning_rate": 3e-05,
+          "epoch": 16,
+          "mean": 0.07205133140087128,
+          "sd": 0.027019479537509893,
+          "se": 0.011030656330411743,
+          "paired_diff_to_best": 0.003451791281501452,
+          "paired_diff_sd": 0.0036021883993317327,
+          "units_best_better": 5,
+          "mean_8bit": 0.05113881826400757,
+          "mean_4bit_round": 0.11047940328717232,
+          "mean_4bit_cut": 0.07544828578829765,
+          "gap_4bit_minus_8bit": 0.04182502627372742
+        },
+        {
+          "learning_rate": 3e-06,
+          "epoch": 24,
+          "mean": 0.07205652166157961,
+          "sd": 0.02646597611956038,
+          "se": 0.01080468950626795,
+          "paired_diff_to_best": 0.0037081905951102576,
+          "paired_diff_sd": 0.0018363745447231156,
+          "units_best_better": 6,
+          "mean_8bit": 0.05039038136601448,
+          "mean_4bit_round": 0.10892816632986069,
+          "mean_4bit_cut": 0.07851715758442879,
+          "gap_4bit_minus_8bit": 0.04333228059113026
+        },
+        {
+          "learning_rate": 3e-06,
+          "epoch": 16,
+          "mean": 0.07259529735893011,
+          "sd": 0.028409149306548857,
+          "se": 0.01159798663793121,
+          "paired_diff_to_best": 0.0050059594213962555,
+          "paired_diff_sd": 0.0038668715409126394,
+          "units_best_better": 6,
+          "mean_8bit": 0.048652177676558495,
+          "mean_4bit_round": 0.11129303649067879,
+          "mean_4bit_cut": 0.08178379759192467,
+          "gap_4bit_minus_8bit": 0.04788623936474323
+        },
+        {
+          "learning_rate": 3e-06,
+          "epoch": 8,
+          "mean": 0.07445614784955978,
+          "sd": 0.029204768696608714,
+          "se": 0.011922796893783049,
+          "paired_diff_to_best": 0.007259984811147054,
+          "paired_diff_sd": 0.004225403081957386,
+          "units_best_better": 6,
+          "mean_8bit": 0.04933350346982479,
+          "mean_4bit_round": 0.11407438665628433,
+          "mean_4bit_cut": 0.08508319780230522,
+          "gap_4bit_minus_8bit": 0.050245288759469986
+        },
+        {
+          "learning_rate": 0.0001,
+          "epoch": 16,
+          "mean": 0.075521569699049,
+          "sd": 0.021118035451657614,
+          "se": 0.008621401871094475,
+          "paired_diff_to_best": 0.004841819405555725,
+          "paired_diff_sd": 0.008537288501380875,
+          "units_best_better": 4,
+          "mean_8bit": 0.060849687084555626,
+          "mean_4bit_round": 0.10496567562222481,
+          "mean_4bit_cut": 0.07542122900485992,
+          "gap_4bit_minus_8bit": 0.02934376522898674
+        },
+        {
+          "learning_rate": 3e-05,
+          "epoch": 24,
+          "mean": 0.07618676032871008,
+          "sd": 0.022877188683015234,
+          "se": 0.009339573170460204,
+          "paired_diff_to_best": 0.006771363938848178,
+          "paired_diff_sd": 0.004338634983812162,
+          "units_best_better": 6,
+          "mean_8bit": 0.0577218160033226,
+          "mean_4bit_round": 0.10849126800894737,
+          "mean_4bit_cut": 0.08081214129924774,
+          "gap_4bit_minus_8bit": 0.036929888650774956
+        },
+        {
+          "learning_rate": 0.0001,
+          "epoch": 8,
+          "mean": 0.08092365972697735,
+          "sd": 0.018491058160589127,
+          "se": 0.007548942882928375,
+          "paired_diff_to_best": 0.009721538672844568,
+          "paired_diff_sd": 0.016260087043938,
+          "units_best_better": 3,
+          "mean_8bit": 0.0678188893944025,
+          "mean_4bit_round": 0.100565105676651,
+          "mean_4bit_cut": 0.08749175444245338,
+          "gap_4bit_minus_8bit": 0.02620954066514969
+        },
+        {
+          "learning_rate": 0.0001,
+          "epoch": 32,
+          "mean": 0.08221852127462626,
+          "sd": 0.039640227144091045,
+          "se": 0.01618305496517439,
+          "paired_diff_to_best": 0.014203446606794993,
+          "paired_diff_sd": 0.025141743972293618,
+          "units_best_better": 4,
+          "mean_8bit": 0.05955261178314686,
+          "mean_4bit_round": 0.12470168247818947,
+          "mean_4bit_cut": 0.08506717905402184,
+          "gap_4bit_minus_8bit": 0.045331818982958794
+        },
+        {
+          "learning_rate": 0.0001,
+          "epoch": 24,
+          "mean": 0.08806296437978745,
+          "sd": 0.022082805937463878,
+          "se": 0.009015267772614874,
+          "paired_diff_to_best": 0.017041141167283058,
+          "paired_diff_sd": 0.01385494495786604,
+          "units_best_better": 5,
+          "mean_8bit": 0.07441730052232742,
+          "mean_4bit_round": 0.11613861471414566,
+          "mean_4bit_cut": 0.08727864176034927,
+          "gap_4bit_minus_8bit": 0.027291327714920044
+        }
+      ]
+    },
+    "final": {
+      "units": 12,
+      "winner": 24,
+      "runner_up": 18,
+      "runner_up_paired_difference": 0.001446835386256377,
+      "runner_up_paired_t": 0.8357200362607341,
+      "winner_clearly_separated": false,
+      "one_standard_error_choice": 6,
+      "winner_by_variant": {
+        "8bit": 12,
+        "4bit_round": 24,
+        "4bit_cut": 18
+      },
+      "variant_winners_agree": false,
+      "gap_4bit_minus_8bit_min": 0.018055978696793318,
+      "gap_4bit_minus_8bit_max": 0.03637227928265929,
+      "gap_sign_stable_over_grid": true,
+      "candidates": [
+        {
+          "epoch": 24,
+          "mean": 0.05911528621800244,
+          "sd": 0.022952071335919373,
+          "se": 0.006625692282126272,
+          "paired_diff_to_best": 0.0,
+          "paired_diff_sd": 0.0,
+          "units_best_better": 0,
+          "mean_8bit": 0.04525971133261919,
+          "mean_4bit_round": 0.08493481483310461,
+          "mean_4bit_cut": 0.06100690737366676,
+          "gap_4bit_minus_8bit": 0.027711149770766497
+        },
+        {
+          "epoch": 18,
+          "mean": 0.061017024563625455,
+          "sd": 0.022932099399238015,
+          "se": 0.006619926880616662,
+          "paired_diff_to_best": 0.001446835386256377,
+          "paired_diff_sd": 0.005997205500533789,
+          "units_best_better": 7,
+          "mean_8bit": 0.048526158556342125,
+          "mean_4bit_round": 0.08842074126005173,
+          "mean_4bit_cut": 0.05859503988176584,
+          "gap_4bit_minus_8bit": 0.02498173201456666
+        },
+        {
+          "epoch": 12,
+          "mean": 0.0612572047393769,
+          "sd": 0.0233547954788657,
+          "se": 0.006741948728295884,
+          "paired_diff_to_best": 0.00358544010668993,
+          "paired_diff_sd": 0.00749377232522197,
+          "units_best_better": 9,
+          "mean_8bit": 0.043071065098047256,
+          "mean_4bit_round": 0.09115030989050865,
+          "mean_4bit_cut": 0.06773637887090445,
+          "gap_4bit_minus_8bit": 0.03637227928265929
+        },
+        {
+          "epoch": 36,
+          "mean": 0.06190646416507661,
+          "sd": 0.025840797097138414,
+          "se": 0.0074595955800536825,
+          "paired_diff_to_best": 0.002115316689014435,
+          "paired_diff_sd": 0.007944515252754011,
+          "units_best_better": 10,
+          "mean_8bit": 0.050078473053872585,
+          "mean_4bit_round": 0.08586478605866432,
+          "mean_4bit_cut": 0.06160412449389696,
+          "gap_4bit_minus_8bit": 0.023655982222408056
+        },
+        {
+          "epoch": 6,
+          "mean": 0.06355368695221841,
+          "sd": 0.022327014215855222,
+          "se": 0.006445253833862307,
+          "paired_diff_to_best": 0.005570588943858941,
+          "paired_diff_sd": 0.009444574417306876,
+          "units_best_better": 8,
+          "mean_8bit": 0.046301547437906265,
+          "mean_4bit_round": 0.09415658377110958,
+          "mean_4bit_cut": 0.06745506916195154,
+          "gap_4bit_minus_8bit": 0.034504279028624296
+        },
+        {
+          "epoch": 48,
+          "mean": 0.06898302934132516,
+          "sd": 0.02603560749603375,
+          "se": 0.007515832498175262,
+          "paired_diff_to_best": 0.008258547944327196,
+          "paired_diff_sd": 0.014499992553645126,
+          "units_best_better": 8,
+          "mean_8bit": 0.059955039992928505,
+          "mean_4bit_round": 0.09548246115446091,
+          "mean_4bit_cut": 0.06053957622498274,
+          "gap_4bit_minus_8bit": 0.018055978696793318
+        }
+      ]
+    }
+  }
+}

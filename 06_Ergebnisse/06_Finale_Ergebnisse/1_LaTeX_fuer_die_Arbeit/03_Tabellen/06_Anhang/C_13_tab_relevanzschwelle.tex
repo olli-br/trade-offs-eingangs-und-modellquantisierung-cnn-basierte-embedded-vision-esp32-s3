@@ -1,0 +1,64 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/C_13_tab_relevanzschwelle.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle C_13: Einordnung der Makro-F1-Kontraste bei anderen Relevanzschwellen
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_C_13_relevanzschwelle.csv
+% Label: tab:relevanzschwelle
+% Bildunterschrift (Vorschlag):
+%   Einordnung der Kontraste aus \cref{tab:kontraste} bei Relevanzschwellen $\delta$ von \num{0,5}, \num{1} und
+%   \num{2}~Prozentpunkten (Regel nach \cref{tab:einordnung}, Intervalle unverändert, nachw.: nachweisbar, äquiv.:
+%   äquivalent, unentsch.: unentschieden). Letzte Spalte: kleinste Schwelle, ab der der Kontrast als praktisch
+%   äquivalent gälte (größerer Betrag der beiden 90-\%-Grenzen).
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\linewidth}{@{}lYrclllr@{}}
+\toprule
+ & & & & \multicolumn{3}{c}{\textbf{Einordnung bei $\delta$ =}} & \\ 
+\cmidrule(lr){5-7}
+\textbf{Ziel} & \textbf{Vergleich} & \textbf{$\Delta$ in pp} & \begin{tabular}[b]{@{}c@{}}\textbf{90-\%-Intervall}\\\textbf{in pp}\end{tabular} & \textbf{\num{0,5}~pp} & \textbf{\num{1}~pp} & \textbf{\num{2}~pp} & \begin{tabular}[b]{@{}r@{}}\textbf{äquivalent}\\\textbf{ab $\delta$ in pp}\end{tabular} \\
+\midrule
+Z2 & FP32: R $-$ 8 Bit & \num{-0.63} & [\num{-1.33}; \num{0.00}] & unentsch. & unentsch. & äquiv. & \num{1.33} \\
+ & FP32: A $-$ 8 Bit & \num{-0.50} & [\num{-1.43}; \num[retain-explicit-plus]{+0.41}] & unentsch. & unentsch. & äquiv. & \num{1.43} \\
+ & FP32: A $-$ R & \num[retain-explicit-plus]{+0.13} & [\num{-0.82}; \num[retain-explicit-plus]{+1.14}] & unentsch. & unentsch. & äquiv. & \num{1.14} \\
+ & PTQ: R $-$ 8 Bit & \num{-2.22} & [\num{-3.97}; \num{-0.50}] & relevant & nachw. & nachw. & \num{3.97} \\
+ & PTQ: A $-$ 8 Bit & \num{-5.94} & [\num{-7.58}; \num{-4.06}] & relevant & relevant & relevant & \num{7.58} \\
+ & PTQ: A $-$ R & \num{-3.72} & [\num{-5.06}; \num{-2.14}] & relevant & relevant & relevant & \num{5.06} \\
+ & QAT: R $-$ 8 Bit & \num{-0.55} & [\num{-1.22}; \num[retain-explicit-plus]{+0.06}] & unentsch. & unentsch. & äquiv. & \num{1.22} \\
+ & QAT: A $-$ 8 Bit & \num{-0.36} & [\num{-1.18}; \num[retain-explicit-plus]{+0.38}] & unentsch. & unentsch. & äquiv. & \num{1.18} \\
+ & QAT: A $-$ R & \num[retain-explicit-plus]{+0.19} & [\num{-0.56}; \num[retain-explicit-plus]{+0.91}] & unentsch. & äquiv. & äquiv. & \num{0.91} \\
+\addlinespace
+Z3 & 8 Bit: PTQ $-$ FP32 & \num{-2.60} & [\num{-5.18}; \num{-0.41}] & nachw. & nachw. & nachw. & \num{5.18} \\
+ & R: PTQ $-$ FP32 & \num{-4.19} & [\num{-6.11}; \num{-2.47}] & relevant & relevant & relevant & \num{6.11} \\
+ & A: PTQ $-$ FP32 & \num{-8.05} & [\num{-9.60}; \num{-6.50}] & relevant & relevant & relevant & \num{9.60} \\
+ & 8 Bit: QAT $-$ FP32 & \num[retain-explicit-plus]{+0.62} & [\num[retain-explicit-plus]{+0.18}; \num[retain-explicit-plus]{+1.14}] & nachw. & nachw. & nachw. & \num{1.14} \\
+ & R: QAT $-$ FP32 & \num[retain-explicit-plus]{+0.70} & [\num[retain-explicit-plus]{+0.24}; \num[retain-explicit-plus]{+1.27}] & nachw. & nachw. & nachw. & \num{1.27} \\
+ & A: QAT $-$ FP32 & \num[retain-explicit-plus]{+0.76} & [\num[retain-explicit-plus]{+0.20}; \num[retain-explicit-plus]{+1.38}] & nachw. & nachw. & nachw. & \num{1.38} \\
+\addlinespace
+Z4 & PTQ $-$ FP32, R & \num{-1.59} & [\num{-3.28}; \num[retain-explicit-plus]{+0.20}] & unentsch. & unentsch. & unentsch. & \num{3.28} \\
+ & PTQ $-$ FP32, A & \num{-5.44} & [\num{-7.70}; \num{-2.99}] & relevant & relevant & relevant & \num{7.70} \\
+ & PTQ $-$ FP32, A $-$ R & \num{-3.86} & [\num{-5.44}; \num{-2.13}] & relevant & relevant & relevant & \num{5.44} \\
+ & QAT $-$ FP32, R & \num[retain-explicit-plus]{+0.08} & [\num{-0.40}; \num[retain-explicit-plus]{+0.56}] & unentsch. & äquiv. & äquiv. & \num{0.56} \\
+ & QAT $-$ FP32, A & \num[retain-explicit-plus]{+0.14} & [\num{-0.52}; \num[retain-explicit-plus]{+0.80}] & unentsch. & äquiv. & äquiv. & \num{0.80} \\
+ & QAT $-$ FP32, A $-$ R & \num[retain-explicit-plus]{+0.06} & [\num{-0.61}; \num[retain-explicit-plus]{+0.73}] & unentsch. & äquiv. & äquiv. & \num{0.73} \\
+\addlinespace
+QAT/PTQ & 8 Bit: QAT $-$ PTQ & \num[retain-explicit-plus]{+3.23} & [\num[retain-explicit-plus]{+0.95}; \num[retain-explicit-plus]{+5.90}] & relevant & nachw. & nachw. & \num{5.90} \\
+ & R: QAT $-$ PTQ & \num[retain-explicit-plus]{+4.89} & [\num[retain-explicit-plus]{+2.98}; \num[retain-explicit-plus]{+6.99}] & relevant & relevant & relevant & \num{6.99} \\
+ & A: QAT $-$ PTQ & \num[retain-explicit-plus]{+8.81} & [\num[retain-explicit-plus]{+7.24}; \num[retain-explicit-plus]{+10.39}] & relevant & relevant & relevant & \num{10.39} \\
+\bottomrule
+\end{tabularx}
+\endgroup

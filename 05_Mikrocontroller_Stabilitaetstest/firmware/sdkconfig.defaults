@@ -1,0 +1,30 @@
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP32S3_DATA_CACHE_64KB=y
+CONFIG_ESP32S3_DATA_CACHE_LINE_64B=y
+CONFIG_LOG_DEFAULT_LEVEL_WARN=y
+# ESP32-camera v2.1.7: Begrenzung des internen DMA-Arbeitspuffers.
+# Bei 249392 B SRAM-Tensor-Arena bleibt sonst nur ein 31744-B-Block frei,
+# waehrend der Kameratreiber standardmaessig bis zu 32768 B DMA allokiert.
+# Alle neun Varianten verwenden denselben Treiberwert; unveraendert bleiben
+# UXGA Y8, OV2640, Framebuffer im PSRAM und die eigentliche Inferenz.
+CONFIG_CAMERA_DMA_BUFFER_SIZE_MAX=8192
+# Originalmodus beibehalten: DMA-Puffer im internen SRAM, kein PSRAM-DMA.
+# CONFIG_CAMERA_PSRAM_DMA is not set
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_8mb.csv"
+CONFIG_PARTITION_TABLE_FILENAME="partitions_8mb.csv"
+# Gleiche Laufzeitbasis wie 04_Mikrocontroller_Inferenz (Takt, PSRAM, Cache,
+# Tick-Rate, Optimierung). USB-Serial/JTAG ist der Port /dev/cu.usbmodem*.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# Task-Watchdog wie in 04_Mikrocontroller_Inferenz (Maximum 60 s).
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=60
+# Wie in 02_Datenerfassung: groesserer Stack fuer Kamera- und Bildtransfercode.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192

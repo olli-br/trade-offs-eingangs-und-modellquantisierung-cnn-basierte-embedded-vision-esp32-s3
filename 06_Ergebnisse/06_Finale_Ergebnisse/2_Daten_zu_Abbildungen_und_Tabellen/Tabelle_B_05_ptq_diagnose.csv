@@ -1,0 +1,11 @@
+bildquelle,export,kennung,bilder,makro_f1_prozent,exact_match_prozent,f1_unterlegscheibe_prozent,fp_unterlegscheibe,fn_unterlegscheibe,fp_mutter,fn_mutter,fp_schraube,bce,eingang_skala,eingang_nullpunkt,makro_f1_modellentwicklung_prozent
+4 Bit R,FP32 (Hauptlauf),hauptlauf_fp32,480,97.13413511,92.5,94.93670886,9,15,9,8,0,0.1047632763,,,97.13413511
+4 Bit R,PTQ (Hauptlauf),hauptlauf_ptq,480,92.2344121,79.375,89.07922912,19,32,47,3,14,0.3273709941,,,92.2344121
+4 Bit R,"PTQ, 320 Kalibrierbilder mit Randpixeln (wie Hauptlauf)",320_mit_randpixeln,480,92.2344121,79.375,89.07922912,19,32,47,3,14,0.3273709941,0.0078125,0,92.2344121
+4 Bit R,"PTQ, 320 Kalibrierbilder ohne Randpixel",320_ohne_randpixel,480,92.2344121,79.375,89.07922912,19,32,47,3,14,0.3273709941,0.0078125,0,92.2344121
+4 Bit R,"PTQ, 640 Kalibrierbilder mit Randpixeln",640_mit_randpixeln,480,92.01690486,78.54166667,88.84026258,14,37,46,3,17,0.3273503297,0.0078125,0,92.01690486
+4 Bit A,FP32 (Hauptlauf),hauptlauf_fp32,480,97.85428582,93.95833333,96.26556017,10,8,7,6,0,0.07240913961,,,97.85428582
+4 Bit A,PTQ (Hauptlauf),hauptlauf_ptq,480,89.68844715,67.29166667,84.5323741,81,5,61,0,21,0.3947284969,,,89.68844715
+4 Bit A,"PTQ, 320 Kalibrierbilder mit Randpixeln (wie Hauptlauf)",320_mit_randpixeln,480,89.68844715,67.29166667,84.5323741,81,5,61,0,21,0.3947284969,0.0078125,0,89.68844715
+4 Bit A,"PTQ, 320 Kalibrierbilder ohne Randpixel",320_ohne_randpixel,480,89.8672878,68.33333333,84.73967684,81,4,59,0,21,0.3982675697,0.007352941204,-1,89.8672878
+4 Bit A,"PTQ, 640 Kalibrierbilder mit Randpixeln",640_mit_randpixeln,480,90.11719348,69.58333333,84.99095841,78,5,56,0,21,0.4053476889,0.0078125,0,90.11719348

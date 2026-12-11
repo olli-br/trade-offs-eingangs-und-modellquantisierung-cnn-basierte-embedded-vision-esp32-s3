@@ -1,0 +1,46 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/A_02_tab_verifikationsbilder.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle A_02: Verifikationsbilder für die Messungen auf dem ESP32-S3
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_A_02_verifikationsbilder.csv
+% Label: tab:verifikationsbilder
+% Bildunterschrift (Vorschlag):
+%   Die 24 Verifikationsbilder aus der Validierung, je Zustand drei Bilder aus drei Szenen und je Kamerawinkel
+%   eines, alle an der Drehtellerstellung D2. Kamerawinkel (W) und Lichtprofil (L) sind in der Bildkennung
+%   enthalten. Die Bilder dienen dem Abgleich mit der PC-Referenz und als Bildsatz der Laufzeitmessung.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{\hspace{8mm}}lll@{}}
+\toprule
+\textbf{Bild} & \textbf{Zustand} & \textbf{Größe} & \textbf{Bild} & \textbf{Zustand} & \textbf{Größe} \\
+\midrule
+\texttt{B0018\_W0\_T0\_P3\_D2\_L0} & S000 & -- & \texttt{B1263\_W0\_T15\_P2\_D2\_L4} & S110 & M4 \\
+\texttt{B0173\_W1\_T0\_P4\_D2\_L1} & S000 & -- & \texttt{B1333\_W1\_T14\_P1\_D2\_L3} & S110 & M3 \\
+\texttt{B0233\_W2\_T0\_P1\_D2\_L3} & S000 & -- & \texttt{B1498\_W2\_T16\_P4\_D2\_L1} & S110 & M5 \\
+\texttt{B0388\_W0\_T4\_P2\_D2\_L4} & S100 & M5 & \texttt{B1558\_W0\_T19\_P1\_D2\_L3} & S101 & M4 \\
+\texttt{B0408\_W1\_T1\_P1\_D2\_L3} & S100 & M2 & \texttt{B1648\_W1\_T18\_P4\_D2\_L1} & S101 & M3 \\
+\texttt{B0568\_W2\_T3\_P3\_D2\_L0} & S100 & M4 & \texttt{B1788\_W2\_T20\_P2\_D2\_L4} & S101 & M5 \\
+\texttt{B0693\_W0\_T8\_P3\_D2\_L0} & S010 & M5 & \texttt{B1818\_W0\_T21\_P3\_D2\_L0} & S011 & M2 \\
+\texttt{B0713\_W1\_T5\_P2\_D2\_L4} & S010 & M2 & \texttt{B1973\_W1\_T23\_P4\_D2\_L1} & S011 & M4 \\
+\texttt{B0853\_W2\_T7\_P0\_D2\_L2} & S010 & M4 & \texttt{B2038\_W2\_T22\_P2\_D2\_L4} & S011 & M3 \\
+\texttt{B0903\_W0\_T9\_P0\_D2\_L2} & S001 & M2 & \texttt{B2143\_W0\_T26\_P3\_D2\_L0} & S111 & M3 \\
+\texttt{B1058\_W1\_T11\_P1\_D2\_L3} & S001 & M4 & \texttt{B2283\_W1\_T28\_P1\_D2\_L3} & S111 & M5 \\
+\texttt{B1138\_W2\_T10\_P2\_D2\_L4} & S001 & M3 & \texttt{B2323\_W2\_T25\_P4\_D2\_L1} & S111 & M2 \\
+\bottomrule
+\end{tabular*}
+\endgroup

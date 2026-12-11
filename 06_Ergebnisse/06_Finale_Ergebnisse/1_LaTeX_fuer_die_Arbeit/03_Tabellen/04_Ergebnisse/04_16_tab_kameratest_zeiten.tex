@@ -1,0 +1,46 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/04_Ergebnisse/04_16_tab_kameratest_zeiten.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 04_16: Laufzeiten der Teilschritte im Kamera-Dauertest
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_04_16_kameratest_zeiten.csv
+% Label: tab:kameratest_zeiten
+% Bildunterschrift (Vorschlag):
+%   Median der Teilschritte im 30-minütigen Kamera-Dauertest (Hauptlauf) auf dem ESP32-S3 für die drei
+%   QAT-Konfigurationen 8~Bit, 4~Bit R und 4~Bit A. Das Befüllen des Eingabetensors enthält die
+%   Grauwertquantisierung. Verarbeitung eines Bildes: Zyklus ohne die Wartezeit auf das Kamerabild.
+%   95.~Perzentile, Minima und Maxima in den Daten zur Tabelle. Die Datenübertragung an den Entwicklungsrechner
+%   liegt außerhalb aller angegebenen Zeiten.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Arena im PSRAM}} & \multicolumn{3}{c}{\textbf{Arena im SRAM}} & \multicolumn{3}{c}{\textbf{$128\times128$}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+\textbf{Median in ms} & \textbf{8 Bit} & \textbf{R} & \textbf{A} & \textbf{8 Bit} & \textbf{R} & \textbf{A} & \textbf{8 Bit} & \textbf{R} & \textbf{A} \\
+\midrule
+Warten auf das Kamerabild & \num{379.72} & \num{379.31} & \num{379.73} & \num{392.12} & \num{391.66} & \num{392.09} & \num{231.91} & \num{230.30} & \num{231.56} \\
+Zuschnitt und Lanczos-Verkleinerung & \num{281.39} & \num{281.39} & \num{281.39} & \num{281.34} & \num{281.34} & \num{281.33} & \num{301.23} & \num{301.23} & \num{301.23} \\
+\midrule
+Befüllen des Eingabetensors & \num{0.18} & \num{0.58} & \num{0.22} & \num{0.09} & \num{0.54} & \num{0.15} & \num{0.36} & \num{1.04} & \num{0.43} \\
+Inferenz & \num{136.61} & \num{136.66} & \num{136.55} & \num{124.55} & \num{124.55} & \num{124.54} & \num{264.12} & \num{265.05} & \num{264.41} \\
+Eingabe, Inferenz, Entscheidung & \num{136.80} & \num{137.25} & \num{136.78} & \num{124.65} & \num{125.10} & \num{124.69} & \num{264.49} & \num{266.11} & \num{264.85} \\
+Verarbeitung eines Bildes & \num{418.21} & \num{418.66} & \num{418.18} & \num{406.01} & \num{406.46} & \num{406.05} & \num{565.74} & \num{567.36} & \num{566.10} \\
+Zyklus bis zur Entscheidung & \num{797.92} & \num{797.97} & \num{797.91} & \num{798.13} & \num{798.12} & \num{798.14} & \num{797.65} & \num{797.65} & \num{797.65} \\
+\bottomrule
+\end{tabularx}
+\endgroup

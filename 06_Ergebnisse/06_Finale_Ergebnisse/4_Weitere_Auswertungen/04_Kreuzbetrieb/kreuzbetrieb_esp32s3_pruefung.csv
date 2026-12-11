@@ -1,0 +1,13 @@
+messung,modell,bildquelle,status,aufrufe,abweichende_entscheidungen,max_abweichung_wahrscheinlichkeit,gesamtzeit_median_ms
+8fp32_on4r,8 Bit · FP32,4 Bit R,ok,1200,0,1.61096e-05,1854.44
+4rfp32_on8,4 Bit R · FP32,8 Bit,ok,1200,0,9.7342e-06,1854.081
+8ptq_on4r,8 Bit · PTQ,4 Bit R,ok,1200,0,0,137.027
+4rptq_on8,4 Bit R · PTQ,8 Bit,ok,1200,0,0,136.707
+8qat_on4r,8 Bit · QAT,4 Bit R,ok,1200,0,0,136.939
+4rqat_on8,4 Bit R · QAT,8 Bit,ok,1200,0,0,136.604
+8fp32_on4c,8 Bit · FP32,4 Bit A,ok,1200,0,2.8753e-06,1854.394
+4cfp32_on8,4 Bit A · FP32,8 Bit,ok,1200,0,1.34681e-05,1854.083
+8ptq_on4c,8 Bit · PTQ,4 Bit A,ok,1200,0,0,136.927
+4cptq_on8,4 Bit A · PTQ,8 Bit,ok,1200,0,0,136.7
+8qat_on4c,8 Bit · QAT,4 Bit A,ok,1200,0,0,136.8275
+4cqat_on8,4 Bit A · QAT,8 Bit,ok,1200,0,0,136.575

@@ -1,0 +1,29 @@
+{
+  "dataset": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/01_Datensatz",
+  "original_run": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/02_hauptvergleich_96x96/durchlauf_2026-11-16_02-16-50",
+  "seed": 20262027,
+  "frozen_config": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/02_hauptvergleich_96x96/durchlauf_2026-11-16_02-16-50/pilot/frozen_experiment.yaml",
+  "modes": [
+    [
+      "320_mit_randpixeln",
+      320,
+      true
+    ],
+    [
+      "320_ohne_randpixel",
+      320,
+      false
+    ],
+    [
+      "640_mit_randpixeln",
+      640,
+      true
+    ]
+  ],
+  "variants": [
+    "4bit_round",
+    "4bit_cut"
+  ],
+  "source": "03_Modellentwicklung code",
+  "test_split_used": false
+}

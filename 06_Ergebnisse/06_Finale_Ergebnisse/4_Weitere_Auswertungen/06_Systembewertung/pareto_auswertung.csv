@@ -1,0 +1,10 @@
+variante,konfiguration,makro_f1_prozent,makro_f1_fuenf_seeds_mittel,makro_f1_fuenf_seeds_min,makro_f1_fuenf_seeds_max,gesamtzeit_ms,arena_bytes,modelldatei_bytes,bildquellpuffer_bytes,strikt_dominiert,strikt_dominiert_von,toleranz_dominiert,toleranz_dominiert_von
+8fp32,8 Bit · FP32,98.06390241,98.0211139,97.9929138,98.06390241,1854.082,619304,1602120,9216,True,"8 Bit · QAT, 4 Bit R · QAT",True,"8 Bit · QAT, 4 Bit R · QAT"
+8ptq,8 Bit · PTQ,94.78101825,95.41641732,94.64604392,96.29272421,136.712,245308,618984,9216,False,,True,"8 Bit · QAT, 4 Bit R · QAT, 4 Bit A · QAT"
+8qat,8 Bit · QAT,98.54681092,98.64203819,98.47796143,98.81958882,136.596,245276,628848,9216,False,,False,
+4rfp32,4 Bit R · FP32,97.30670103,97.39027116,97.10382514,97.91111867,1854.44,619304,1602120,4608,True,"4 Bit R · QAT, 4 Bit A · FP32, 4 Bit A · QAT",True,"4 Bit R · QAT, 4 Bit A · FP32, 4 Bit A · QAT"
+4rptq,4 Bit R · PTQ,94.09782173,93.19608994,91.96195712,94.09782173,137.033,245308,618984,4608,False,,True,"4 Bit R · QAT, 4 Bit A · QAT"
+4rqat,4 Bit R · QAT,98.19791779,98.08939658,97.79610562,98.3436782,136.9345,245276,628848,4608,False,,False,
+4cfp32,4 Bit A · FP32,97.33328606,97.52113331,97.12720651,97.97868623,1854.392,619304,1602120,4608,True,"4 Bit R · QAT, 4 Bit A · QAT",True,"4 Bit R · QAT, 4 Bit A · QAT"
+4cptq,4 Bit A · PTQ,89.92553346,89.47155927,89.01671241,90.06525218,136.919,245308,618984,4608,False,,True,"4 Bit R · PTQ, 4 Bit R · QAT, 4 Bit A · QAT"
+4cqat,4 Bit A · QAT,98.03890409,98.28375106,97.81680802,98.54641132,136.772,245276,628848,4608,False,,True,4 Bit R · QAT

@@ -1,0 +1,57 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/04_Ergebnisse/04_11_tab_aufloesung_guete.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 04_11: Klassifikationsgüte bei $128\times128$ gegenüber $96\times96$ Pixeln
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_04_11_aufloesung_guete.csv
+% Label: tab:aufloesung_guete
+% Bildunterschrift (Vorschlag):
+%   Makro-F1-Wert (Mittel über fünf Trainingsseeds) bei $96\times96$ und $128\times128$ Pixeln und gepaarte
+%   Differenz $128\times128$ minus $96\times96$ in Prozentpunkten (pp) mit 95- und 90-\%-Intervall aus dem
+%   gekreuzten Bootstrap. Einordnung wie in \cref{tab:kontraste}.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}llrrrcY@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Makro-F1 in \%}} & & & \\
+\cmidrule(lr){3-4}
+\textbf{Verfahren} & \begin{tabular}[b]{@{}l@{}}\textbf{Bild-}\\\textbf{quelle}\end{tabular} & \textbf{$96\times96$} & \textbf{$128\times128$} & \begin{tabular}[b]{@{}r@{}}\textbf{$\Delta$ in pp}\\\textbf{(95-\%-Intervall)}\end{tabular} & \begin{tabular}[b]{@{}c@{}}\textbf{90-\%-Intervall}\\\textbf{in pp}\end{tabular} & \textbf{Einordnung} \\
+\midrule
+FP32 & 8 Bit & \num{98.02} & \num{98.66} & \num[retain-explicit-plus]{+0.64} [\num{-0.21}; \num[retain-explicit-plus]{+1.58}] & [\num{-0.10}; \num[retain-explicit-plus]{+1.43}] & unentschieden \\
+ & 4 Bit R & \num{97.39} & \num{98.15} & \num[retain-explicit-plus]{+0.76} [\num{-0.43}; \num[retain-explicit-plus]{+2.08}] & [\num{-0.26}; \num[retain-explicit-plus]{+1.84}] & unentschieden \\
+ & 4 Bit A & \num{97.52} & \num{97.97} & \num[retain-explicit-plus]{+0.45} [\num{-0.75}; \num[retain-explicit-plus]{+1.70}] & [\num{-0.57}; \num[retain-explicit-plus]{+1.48}] & unentschieden \\
+\addlinespace
+PTQ & 8 Bit & \num{95.42} & \num{96.18} & \num[retain-explicit-plus]{+0.76} [\num{-1.04}; \num[retain-explicit-plus]{+3.25}] & [\num{-0.82}; \num[retain-explicit-plus]{+2.76}] & unentschieden \\
+ & 4 Bit R & \num{93.20} & \num{96.47} & \num[retain-explicit-plus]{+3.27} [\num[retain-explicit-plus]{+1.28}; \num[retain-explicit-plus]{+5.42}] & [\num[retain-explicit-plus]{+1.57}; \num[retain-explicit-plus]{+5.06}] & relevant \\
+ & 4 Bit A & \num{89.47} & \num{95.16} & \num[retain-explicit-plus]{+5.69} [\num[retain-explicit-plus]{+3.11}; \num[retain-explicit-plus]{+7.94}] & [\num[retain-explicit-plus]{+3.59}; \num[retain-explicit-plus]{+7.59}] & relevant \\
+\addlinespace
+QAT & 8 Bit & \num{98.64} & \num{98.99} & \num[retain-explicit-plus]{+0.35} [\num{-0.39}; \num[retain-explicit-plus]{+1.15}] & [\num{-0.27}; \num[retain-explicit-plus]{+1.01}] & unentschieden \\
+ & 4 Bit R & \num{98.09} & \num{98.80} & \num[retain-explicit-plus]{+0.71} [\num{-0.30}; \num[retain-explicit-plus]{+1.85}] & [\num{-0.16}; \num[retain-explicit-plus]{+1.65}] & unentschieden \\
+ & 4 Bit A & \num{98.28} & \num{98.59} & \num[retain-explicit-plus]{+0.31} [\num{-0.79}; \num[retain-explicit-plus]{+1.48}] & [\num{-0.62}; \num[retain-explicit-plus]{+1.28}] & unentschieden \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Ähnlich großer Bildquellpuffer: $128\times128$ mit 4~Bit (\num{8192}~Byte) gegenüber $96\times96$ mit 8~Bit (\num{9216}~Byte)}} \\
+FP32 & 8 / Bit R & \num{98.02} & \num{98.15} & \num[retain-explicit-plus]{+0.13} [\num{-0.80}; \num[retain-explicit-plus]{+1.03}] & [\num{-0.64}; \num[retain-explicit-plus]{+0.89}] & äquivalent \\
+ & 8 / Bit A & \num{98.02} & \num{97.97} & \num{-0.05} [\num{-1.07}; \num[retain-explicit-plus]{+0.97}] & [\num{-0.92}; \num[retain-explicit-plus]{+0.81}] & äquivalent \\
+\addlinespace
+PTQ & 8 / Bit R & \num{95.42} & \num{96.47} & \num[retain-explicit-plus]{+1.05} [\num{-0.53}; \num[retain-explicit-plus]{+3.02}] & [\num{-0.35}; \num[retain-explicit-plus]{+2.70}] & unentschieden \\
+ & 8 / Bit A & \num{95.42} & \num{95.16} & \num{-0.25} [\num{-1.90}; \num[retain-explicit-plus]{+1.41}] & [\num{-1.63}; \num[retain-explicit-plus]{+1.15}] & unentschieden \\
+\addlinespace
+QAT & 8 / Bit R & \num{98.64} & \num{98.80} & \num[retain-explicit-plus]{+0.16} [\num{-0.67}; \num[retain-explicit-plus]{+0.93}] & [\num{-0.52}; \num[retain-explicit-plus]{+0.81}] & äquivalent \\
+ & 8 / Bit A & \num{98.64} & \num{98.59} & \num{-0.05} [\num{-0.83}; \num[retain-explicit-plus]{+0.73}] & [\num{-0.70}; \num[retain-explicit-plus]{+0.61}] & äquivalent \\
+\bottomrule
+\end{tabularx}
+\endgroup

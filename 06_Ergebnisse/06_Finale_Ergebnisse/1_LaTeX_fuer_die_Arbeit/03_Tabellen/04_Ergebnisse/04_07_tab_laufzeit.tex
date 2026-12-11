@@ -1,0 +1,46 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/04_Ergebnisse/04_07_tab_laufzeit.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 04_07: Laufzeiten der neun Hauptkonfigurationen auf dem ESP32-S3
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_04_07_laufzeit.csv
+% Label: tab:laufzeit
+% Bildunterschrift (Vorschlag):
+%   Laufzeiten auf dem ESP32-S3 (Tensor-Arena im PSRAM, Modellartefakte des Messseeds): Median über je \num{1200}
+%   Aufrufe für Eingabebereitstellung einschließlich Entpacken, reine Inferenz und Gesamtverarbeitungszeit,
+%   Inferenzen je Sekunde aus dem Median der Gesamtzeit.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}lYrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Median in ms}} & & \\
+\cmidrule(lr){3-5}
+\textbf{Verfahren} & \textbf{Bildquelle} & \textbf{Eingabe} & \textbf{Inferenz} & \textbf{Gesamt} & \begin{tabular}[b]{@{}r@{}}\textbf{Gesamt}\\\textbf{95. Perzentil}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Inferenzen}\\\textbf{je Sekunde}\end{tabular} \\
+\midrule
+FP32 & 8 Bit & \num{0.648} & \num{1853.43} & \num{1854.08} & \num{1854.09} & \num{0.54} \\
+ & 4 Bit R & \num{0.973} & \num{1853.47} & \num{1854.44} & \num{1854.46} & \num{0.54} \\
+ & 4 Bit A & \num{0.936} & \num{1853.46} & \num{1854.39} & \num{1854.41} & \num{0.54} \\
+\addlinespace
+PTQ & 8 Bit & \num{0.114} & \num{136.59} & \num{136.71} & \num{136.75} & \num{7.31} \\
+ & 4 Bit R & \num{0.689} & \num{136.34} & \num{137.03} & \num{137.05} & \num{7.30} \\
+ & 4 Bit A & \num{0.578} & \num{136.34} & \num{136.92} & \num{136.94} & \num{7.30} \\
+\addlinespace
+QAT & 8 Bit & \num{0.114} & \num{136.48} & \num{136.60} & \num{136.63} & \num{7.32} \\
+ & 4 Bit R & \num{0.689} & \num{136.24} & \num{136.93} & \num{136.95} & \num{7.30} \\
+ & 4 Bit A & \num{0.577} & \num{136.19} & \num{136.77} & \num{136.82} & \num{7.31} \\
+\bottomrule
+\end{tabularx}
+\endgroup

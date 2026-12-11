@@ -1,0 +1,7 @@
+messung,status,aufrufe,abweichende_entscheidungen,max_abweichung_wahrscheinlichkeit,eingabe_median_ms,gesamtzeit_median_ms,bildquellpuffer_bytes
+4rdfp32,ok,1200,0,6.9764e-07,0.973,1854.44,4608
+4rdptq,ok,1200,0,0,0.688,136.992,4608
+4rdqat,ok,1200,0,0,0.689,136.912,4608
+4cdfp32,ok,1200,0,5.7091e-07,0.935,1854.393,4608
+4cdptq,ok,1200,0,0,0.577,136.896,4608
+4cdqat,ok,1200,0,0,0.578,136.782,4608

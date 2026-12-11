@@ -1,0 +1,36 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/C_06_tab_modelldatei.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle C_06: Zusammensetzung der Modelldateien
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_C_06_modelldatei.csv
+% Label: tab:modelldatei
+% Bildunterschrift (Vorschlag):
+%   Zusammensetzung der gemessenen Modelldateien des Messseeds in Byte, aus dem TensorFlow-Lite-Format ausgelesen.
+%   Quantisierungsparameter: Skalierungsfaktoren und Nullpunkte je Tensor beziehungsweise Kanal. Die 4-Bit-Modelle
+%   sind gleich aufgebaut.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+\textbf{Verfahren} & \textbf{Datei} & \begin{tabular}[b]{@{}r@{}}\textbf{Gewichte}\\\textbf{und Bias}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Quantisierungs-}\\\textbf{parameter}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Tensor-}\\\textbf{namen}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{übrige}\\\textbf{Struktur}\end{tabular} \\
+\midrule
+FP32 & \num{1602120} & \num{1570580} & \num{0} & \num{13272} & \num{18268} \\
+PTQ & \num{618984} & \num{413780} & \num{169824} & \num{13309} & \num{22071} \\
+QAT & \num{628848} & \num{413780} & \num{169776} & \num{23233} & \num{22059} \\
+\bottomrule
+\end{tabularx}
+\endgroup

@@ -1,0 +1,14 @@
+{
+  "eingangsgroesse": [
+    128,
+    128
+  ],
+  "quelle": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/01_Datensatz",
+  "quelle_grauwert_master": "dataset_gray_master (1200 x 1200, 8 Bit)",
+  "verarbeitung": "Lanczos-Resampling wie 02_Datenerfassung/imaging.build_variants, danach Round (15*x+127)//255 und Cut x>>4, beide als PNG/BIN",
+  "pruefung_96x96": "alle 2400 Bilder bitgleich mit dem vorhandenen Datensatz",
+  "pillow": "11.3.0",
+  "skript": "03_zusatzvergleich_128x128/erzeuge_datensatz.py",
+  "skript_sha256": "0a6c5025e98a73e8e8e3fdd0fb8ffd0770745a6d1a76935ae97f1ec6b71b7b98",
+  "erstellt": "2026-11-16T04:34:21"
+}

@@ -1,0 +1,42 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/03_Methodik/03_02_tab_messbedingungen.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 03_02: Messbedingungen auf dem ESP32-S3
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_03_02_messbedingungen.csv
+% Label: tab:messbedingungen
+% Bildunterschrift (Vorschlag):
+%   Einheitliche Messbedingungen für die Laufzeit- und Speichermessungen auf dem ESP32-S3.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{40mm}Y@{}}
+\toprule
+\textbf{Merkmal} & \textbf{Festlegung} \\
+\midrule
+Mikrocontroller & ESP32-S3 (Chiprevision v0.2), 2 Kerne, \qty{240}{\mega\hertz} \\
+Messbilder & 24 feste Verifikationsbilder aus der Validierung, als konstante Daten im Flash, vor jedem Aufruf in den Bildquellpuffer kopiert \\
+Messablauf & 5 Aufwärmrunden, 50 Messrunden, \num{1200} Aufrufe je Konfiguration \\
+Tensor-Arena & PSRAM, Größe nach TFLM-Bedarf plus \num{4096}~Byte Reserve \\
+Bildquellpuffer & PSRAM, in allen Konfigurationen \\
+Eingabebereitstellung & Übertragung aus dem Bildquellpuffer in den Eingabetensor, bei 4~Bit einschließlich Entpacken \\
+Inferenz & nur \texttt{Interpreter.Invoke()} von TensorFlow Lite Micro \\
+Gesamtverarbeitungszeit & Eingabebereitstellung, Inferenz, Auswertung der Ausgabe und Entscheidung, ohne Laden des Bildes und ohne Datenübertragung \\
+Kennzahl & Median über alle Aufrufe, ergänzend 95.~Perzentil \\
+Speicherspitzen & Heap-Spitze im internen SRAM und im PSRAM während Modellaufbau, erstem Aufruf, Aufwärmen und erster Messrunde \\
+Abgleich mit dem PC & Ausgaben gegen gespeicherte Referenzausgaben, bei FP32 mit Toleranz \num{0.0001}, bei INT8 bis auf 1 Quantisierungsstufe \\
+\bottomrule
+\end{tabularx}
+\endgroup

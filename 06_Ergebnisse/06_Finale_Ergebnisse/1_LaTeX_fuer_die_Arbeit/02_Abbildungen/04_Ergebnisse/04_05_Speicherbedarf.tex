@@ -1,0 +1,79 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/02_Abbildungen/04_Ergebnisse/04_05_Speicherbedarf.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Abbildung 04_05: Speicherbedarf der neun Hauptkonfigurationen auf dem ESP32-S3
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Abbildung_04_05_Speicherbedarf.csv
+% Label: fig:speicher
+% Bildunterschrift (Vorschlag):
+%   Größe der Modelldatei (links), von TFLM gemeldete Nutzung der Tensor-Arena (Mitte) und Größe des
+%   Bildquellpuffers (rechts) in kB (\num{1000}~Byte) für die Modellartefakte des Messseeds. Die Achsen haben
+%   unterschiedliche Maßstäbe, die Werte in Byte enthält \cref{tab:speicher}.
+
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=6mm, yticklabels at=edge left},
+  width=40mm, height=52mm, scale only axis,
+  tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  grid style={draw=MidGray!25}, axis lines=left,
+  /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+  /pgf/number format/min exponent for 1000 sep=4,
+  ymin=0.55, ymax=3.45, ytick={1,2,3}, yticklabels={QAT,PTQ,FP32},
+  major y tick style={draw=none}, xmajorgrids, xmin=0, clip=false,
+  tick label style={/pgf/number format/fixed}]
+\nextgroupplot[xlabel={Modelldatei in kB}, xmax=2400.000, xtick={0,1000,2000}, legend to name=leg:speicher, legend columns=3, legend style={draw=none, fill=none, font=\footnotesize, inner sep=0pt, /tikz/every even column/.append style={column sep=5mm}}]
+\addplot[xbar, bar width=3.2mm, fill=THWSdark, draw=THWSdark] coordinates {(1602.1200,3.25) (618.9840,2.25) (628.8480,1.25)};
+\addlegendentry{8-Bit-Bildquelle}
+\addplot[xbar, bar width=3.2mm, fill=THWSorange, draw=THWSorange] coordinates {(1602.1200,3.00) (618.9840,2.00) (628.8480,1.00)};
+\addlegendentry{4 Bit durch Rundung (R)}
+\addplot[xbar, bar width=3.2mm, fill=AkzentBlau, draw=AkzentBlau] coordinates {(1602.1200,2.75) (618.9840,1.75) (628.8480,0.75)};
+\addlegendentry{4 Bit durch Abschneiden (A)}
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:1602.1200,3.25) {\num{1602}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:1602.1200,3.00) {\num{1602}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:1602.1200,2.75) {\num{1602}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:618.9840,2.25) {\num{619}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:618.9840,2.00) {\num{619}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:618.9840,1.75) {\num{619}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:628.8480,1.25) {\num{629}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:628.8480,1.00) {\num{629}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:628.8480,0.75) {\num{629}};
+\nextgroupplot[xlabel={Tensor-Arena in kB}, xmax=930.000, xtick={0,400,800}]
+\addplot[xbar, bar width=3.2mm, fill=THWSdark, draw=THWSdark] coordinates {(619.3040,3.25) (245.3080,2.25) (245.2760,1.25)};
+\addplot[xbar, bar width=3.2mm, fill=THWSorange, draw=THWSorange] coordinates {(619.3040,3.00) (245.3080,2.00) (245.2760,1.00)};
+\addplot[xbar, bar width=3.2mm, fill=AkzentBlau, draw=AkzentBlau] coordinates {(619.3040,2.75) (245.3080,1.75) (245.2760,0.75)};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:619.3040,3.25) {\num{619}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:619.3040,3.00) {\num{619}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:619.3040,2.75) {\num{619}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:245.3080,2.25) {\num{245}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:245.3080,2.00) {\num{245}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:245.3080,1.75) {\num{245}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:245.2760,1.25) {\num{245}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:245.2760,1.00) {\num{245}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:245.2760,0.75) {\num{245}};
+\nextgroupplot[xlabel={Bildquellpuffer in kB}, xmax=13.500, xtick={0,5,10}]
+\addplot[xbar, bar width=3.2mm, fill=THWSdark, draw=THWSdark] coordinates {(9.2160,3.25) (9.2160,2.25) (9.2160,1.25)};
+\addplot[xbar, bar width=3.2mm, fill=THWSorange, draw=THWSorange] coordinates {(4.6080,3.00) (4.6080,2.00) (4.6080,1.00)};
+\addplot[xbar, bar width=3.2mm, fill=AkzentBlau, draw=AkzentBlau] coordinates {(4.6080,2.75) (4.6080,1.75) (4.6080,0.75)};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:9.2160,3.25) {\num{9.2}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:4.6080,3.00) {\num{4.6}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:4.6080,2.75) {\num{4.6}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:9.2160,2.25) {\num{9.2}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:4.6080,2.00) {\num{4.6}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:4.6080,1.75) {\num{4.6}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:9.2160,1.25) {\num{9.2}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:4.6080,1.00) {\num{4.6}};
+\node[anchor=west, font=\tiny, inner sep=1.2pt] at (axis cs:4.6080,0.75) {\num{4.6}};
+\end{groupplot}
+\node[anchor=south, yshift=2mm] at ($(group c1r1.north)!0.5!(group c3r1.north)$) {\pgfplotslegendfromname{leg:speicher}};
+\end{tikzpicture}

@@ -1,0 +1,240 @@
+nr,bereich,pruefung,ergebnis,detail
+1,Modellentwicklung 96,Makro-F1 und Exact Match je Seed aus den Einzelvorhersagen nachgerechnet,bestanden,"90 Kombinationen, max. Abweichung F1 1.1e-16, Exact Match 1.1e-16"
+2,Modellentwicklung 128,Makro-F1 und Exact Match je Seed aus den Einzelvorhersagen nachgerechnet,bestanden,"90 Kombinationen, max. Abweichung F1 1.1e-16, Exact Match 1.1e-16"
+3,Modellentwicklung 96,"Gleiches Trainingsbudget (Epochen, Updates, Trainingsbeispiele) für alle Varianten und Seeds",bestanden,"training_samples_total=2880, head_epochs_run=20, finetune_epochs_run=16, final_fp32_epochs_run=24, final_qat_epochs_run=24, head_optimizer_steps=1800, finetune_optimizer_steps=1440, final_fp32_optimizer_steps=2160, final_qat_optimizer_steps=2160"
+4,Modellentwicklung 96,Bildquellen im Trainingsprotokoll vollständig und ohne fremde Quellen,bestanden,"4bit_cut, 4bit_round, 8bit"
+5,Modellentwicklung 96,PTQ und QAT mit identischer Operatorstruktur,bestanden,ptq_qat_operator_counts_equal in allen protocol.csv
+6,Modellentwicklung 128,"Gleiches Trainingsbudget (Epochen, Updates, Trainingsbeispiele) für alle Varianten und Seeds",bestanden,"training_samples_total=2880, head_epochs_run=20, finetune_epochs_run=16, final_fp32_epochs_run=24, final_qat_epochs_run=24, head_optimizer_steps=1800, finetune_optimizer_steps=1440, final_fp32_optimizer_steps=2160, final_qat_optimizer_steps=2160"
+7,Modellentwicklung 128,Bildquellen im Trainingsprotokoll vollständig und ohne fremde Quellen,bestanden,"4bit_cut, 4bit_round, 8bit"
+8,Modellentwicklung 128,PTQ und QAT mit identischer Operatorstruktur,bestanden,ptq_qat_operator_counts_equal in allen protocol.csv
+9,Modellentwicklung Fehlerdiffusion,"Gleiches Trainingsbudget (Epochen, Updates, Trainingsbeispiele) für alle Varianten und Seeds",bestanden,"training_samples_total=2880, head_epochs_run=20, finetune_epochs_run=16, final_fp32_epochs_run=24, final_qat_epochs_run=24, head_optimizer_steps=1800, finetune_optimizer_steps=1440, final_fp32_optimizer_steps=2160, final_qat_optimizer_steps=2160"
+10,Modellentwicklung Fehlerdiffusion,Bildquellen im Trainingsprotokoll vollständig und ohne fremde Quellen,bestanden,"4bit_cut_dithered, 4bit_dithered"
+11,Modellentwicklung Fehlerdiffusion,PTQ und QAT mit identischer Operatorstruktur,bestanden,ptq_qat_operator_counts_equal in allen protocol.csv
+12,Modellentwicklung Fehlerdiffusion,Trainingsbudget des Zusatzlaufs = Trainingsbudget des Hauptlaufs,bestanden,"training_samples_total=2880, head_epochs_run=20, finetune_epochs_run=16, final_fp32_epochs_run=24, final_qat_epochs_run=24, head_optimizer_steps=1800, finetune_optimizer_steps=1440, final_fp32_optimizer_steps=2160, final_qat_optimizer_steps=2160"
+13,Datensatz,Szenentrennung: jede Szene und jede Aufnahmegruppe liegt in genau einem Teil,bestanden,"140 Szenen mit Objekten, 480 Aufnahmegruppen"
+14,Datensatz,Bildzahlen 1440 / 480 / 480,bestanden,"{'training': 1440, 'validation': 480, 'test': 480}"
+15,Datensatz,Aufnahmeplan enthält 2400 Bilder,bestanden,2400 Zeilen
+16,Datensatz,96 × 96 und 128 × 128 verwenden dieselben 480 Testbilder,bestanden,480 / 480 Bild-IDs
+17,Datensatz,"24 Verifikationsbilder, alle aus der Validierung",bestanden,"24 Bilder, Splits ['validation']"
+18,Modellentwicklung 96,PTQ-Kalibrierbilder stammen nur aus dem Training,bestanden,320 Bilder
+19,Modellentwicklung 128,PTQ-Kalibrierbilder stammen nur aus dem Training,bestanden,320 Bilder
+20,Modellentwicklung 96,MCU-Seed = Median der gewichteten Validierungs-Makro-F1 (ohne Testdaten),bestanden,"nachgerechnet 20262029, Pipeline 20262029"
+21,Modellentwicklung 128,128 × 128 übernimmt den MCU-Seed aus 96 × 96,bestanden,128 × 128: 20262029
+22,Modellentwicklung 96,Bevorzugtes INT8-Verfahren aus Validierungs-Makro-F1 nachvollzogen,bestanden,"nachgerechnet QAT, Pipeline QAT"
+23,Modellentwicklung 96,QAT ist für jede Bildquelle einzeln das bevorzugte INT8-Verfahren (Modelle der Dauertests),bestanden,"4bit_cut: QAT 98.68 %, PTQ 90.49 %, 4bit_round: QAT 98.13 %, PTQ 91.94 %, 8bit: QAT 98.98 %, PTQ 95.84 %"
+24,Modellentwicklung 128,Bevorzugtes INT8-Verfahren aus Validierungs-Makro-F1 nachvollzogen,bestanden,"nachgerechnet QAT, Pipeline QAT"
+25,Modellentwicklung 128,QAT ist für jede Bildquelle einzeln das bevorzugte INT8-Verfahren (Modelle der Dauertests),bestanden,"4bit_cut: QAT 98.77 %, PTQ 95.44 %, 4bit_round: QAT 98.43 %, PTQ 96.48 %, 8bit: QAT 98.75 %, PTQ 96.16 %"
+26,Statistik,Punktschätzer aller Makro-F1-Kontraste exakt reproduziert,bestanden,"120 Kontraste (96, 128 und Fehlerdiffusion)"
+27,Statistik,"Bootstrap-Intervallgrenzen reproduziert (Monte-Carlo-Toleranz 0,25 pp)",bestanden,"max. Abweichung 0,110 pp, Median 0,035 pp"
+28,Statistik,Einordnungen (Relevanz/Äquivalenz) identisch,Hinweis,96 robustness_loss/4bit_round_to_8bit/QAT; 128 8bit_minus_4bit_cut/FP32; 128 4bit_cut_minus_8bit/FP32
+29,Statistik,Entscheidungswechsel und BCE/Brier aus den Einzelvorhersagen gleich der Modellentwicklung,bestanden,"max. Abweichung 8.88e-16 pp (Wechsel), 0.00e+00 (BCE), 0.00e+00 (Brier)"
+30,Mikrocontroller 96,"Zeitmediane aus den Einzelaufrufen berechnet, gleich dem Messprotokoll",bestanden,"27 Messkonfigurationen, max. Abweichung 0.0 µs"
+31,Mikrocontroller 96,Alle Entscheidungen auf dem ESP32-S3 gleich der PC-Referenz (aus Einzelaufrufen),bestanden,0 abweichende Einzelentscheidungen
+32,Mikrocontroller 96,PC-Abgleich aus den Einzelaufrufen gleich dem Messprotokoll,bestanden,abweichende Entscheidungen und größte Ausgabedifferenz je Messung
+33,Mikrocontroller 96,Referenzausgaben (Golden Vectors) = PC-Validierungsvorhersagen des MCU-Seeds,bestanden,"Seed 20262029, max. |Δp| = 5.3e-06, 0 abweichende Entscheidungen"
+34,Mikrocontroller 96,Seed der Messartefakte = gewählter Messseed der Modellentwicklung,bestanden,"Manifest 20262029, Auswahl 20262029"
+35,Mikrocontroller 96,Gemessene Modelldateien = exportierte Artefakte des MCU-Seeds (Dateigröße),bestanden,Abgleich mit models/models.json
+36,Mikrocontroller 96,Gemessene Modelldateien = exportierte Artefakte des MCU-Seeds (SHA-256),bestanden,9 von 9 gleich
+37,Mikrocontroller 128,"Zeitmediane aus den Einzelaufrufen berechnet, gleich dem Messprotokoll",bestanden,"9 Messkonfigurationen, max. Abweichung 0.0 µs"
+38,Mikrocontroller 128,Alle Entscheidungen auf dem ESP32-S3 gleich der PC-Referenz (aus Einzelaufrufen),bestanden,0 abweichende Einzelentscheidungen
+39,Mikrocontroller 128,PC-Abgleich aus den Einzelaufrufen gleich dem Messprotokoll,bestanden,abweichende Entscheidungen und größte Ausgabedifferenz je Messung
+40,Mikrocontroller 128,Referenzausgaben (Golden Vectors) = PC-Validierungsvorhersagen des MCU-Seeds,bestanden,"Seed 20262029, max. |Δp| = 3.5e-05, 0 abweichende Entscheidungen"
+41,Mikrocontroller 128,Seed der Messartefakte = gewählter Messseed der Modellentwicklung,bestanden,"Manifest 20262029, Auswahl 20262029"
+42,Mikrocontroller 128,Gemessene Modelldateien = exportierte Artefakte des MCU-Seeds (Dateigröße),bestanden,Abgleich mit models/models.json
+43,Mikrocontroller 128,Gemessene Modelldateien = exportierte Artefakte des MCU-Seeds (SHA-256),bestanden,9 von 9 gleich
+44,Mikrocontroller Fehlerdiffusion,"Zeitmediane aus den Einzelaufrufen berechnet, gleich dem Messprotokoll",bestanden,"6 Messkonfigurationen, max. Abweichung 0.0 µs"
+45,Mikrocontroller Fehlerdiffusion,Alle Entscheidungen auf dem ESP32-S3 gleich der PC-Referenz (aus Einzelaufrufen),bestanden,0 abweichende Einzelentscheidungen
+46,Mikrocontroller Fehlerdiffusion,PC-Abgleich aus den Einzelaufrufen gleich dem Messprotokoll,bestanden,abweichende Entscheidungen und größte Ausgabedifferenz je Messung
+47,Mikrocontroller Fehlerdiffusion,Referenzausgaben (Golden Vectors) = PC-Validierungsvorhersagen des MCU-Seeds,bestanden,"Seed 20262029, max. |Δp| = 1.4e-06, 0 abweichende Entscheidungen"
+48,Mikrocontroller 96,"Größenunterschied QAT- gegenüber PTQ-Datei: gleiche Tensordaten, Unterschied in den Tensornamen",bestanden,"Datei +9864 B, Tensordaten ±0 B, Tensornamen +9924 B (aus dem TFLite-Flatbuffer gelesen)"
+49,Dauertest,"4cqat (96 × 96): bestanden, keine Fehlerereignisse, ein Bootvorgang",bestanden,"13139 Zyklen, 1800.0 s"
+50,Dauertest,"4cqat_sram (96 × 96): bestanden, keine Fehlerereignisse, ein Bootvorgang",bestanden,"14286 Zyklen, 1800.0 s"
+51,Dauertest,"4rqat (96 × 96): bestanden, keine Fehlerereignisse, ein Bootvorgang",bestanden,"13136 Zyklen, 1800.1 s"
+52,Dauertest,"4rqat_sram (96 × 96): bestanden, keine Fehlerereignisse, ein Bootvorgang",bestanden,"14286 Zyklen, 1800.0 s"
+53,Dauertest,"8qat (96 × 96): bestanden, keine Fehlerereignisse, ein Bootvorgang",bestanden,"13139 Zyklen, 1800.0 s"
+54,Dauertest,"8qat_sram (96 × 96): bestanden, keine Fehlerereignisse, ein Bootvorgang",bestanden,"14396 Zyklen, 1800.0 s"
+55,Dauertest,"4cqat (128 × 128): bestanden, keine Fehlerereignisse, ein Bootvorgang",bestanden,"7693 Zyklen, 1800.2 s"
+56,Dauertest,"4rqat (128 × 128): bestanden, keine Fehlerereignisse, ein Bootvorgang",bestanden,"7693 Zyklen, 1800.2 s"
+57,Dauertest,"8qat (128 × 128): bestanden, keine Fehlerereignisse, ein Bootvorgang",bestanden,"7723 Zyklen, 1800.2 s"
+58,Perzentilanalyse,Bildstatistik aus den 8-Bit-Bildern gleich der Statistik des Vorversuchs,bestanden,"2400 Bilder, 29 Kennzahlen, max. Abweichung 5.7e-05"
+59,Perzentilanalyse,Globale Perzentilgrenzen aus den 1440 Trainingsbildern bestimmt,bestanden,bereiche.csv
+60,4-Bit-Quantisierung (Rechenregel),(15x+127)//255 = (x+8)//17 = round(x/17) und 17q = (q<<4)|q für alle 256 Grauwerte,bestanden,"mathematische Identität der Rechenvorschrift, keine Prüfung von Messdaten"
+61,4-Bit-Quantisierung (Rechenregel),"Abschneiden: (x & 0xF0) | 8 = 16·(x>>4) + 8, Fehler der Rückabbildung zwischen −7 und +8",bestanden,"mathematische Identität für alle 256 Grauwerte, keine Prüfung von Messdaten"
+62,4-Bit-Quantisierung (Rechenregel),Rundung: Fehler der Rückabbildung 17q − x zwischen −8 und +8,bestanden,"mathematische Eigenschaft für alle 256 Grauwerte, keine Prüfung von Messdaten"
+63,Perzentilanalyse,"Abschneiden (0–255): nichts begrenzt, höchstens 16 Stufen, RMSE ≤ 8 Grauwerte",bestanden,"bildstatistik.csv, Spalten *_abschneiden"
+64,Kamera-Dauertest,Seed des Kamera-Dauertests = Messseed der MCU-Messungen,bestanden,20262029 / 20262029
+65,Kamera-Dauertest,128_4cqat: Modelldatei identisch mit der Datei der MCU-Messungen (SHA-256),bestanden,128_4cqat.tflite
+66,Kamera-Dauertest,128_4rqat: Modelldatei identisch mit der Datei der MCU-Messungen (SHA-256),bestanden,128_4rqat.tflite
+67,Kamera-Dauertest,128_8qat: Modelldatei identisch mit der Datei der MCU-Messungen (SHA-256),bestanden,128_8qat.tflite
+68,Kamera-Dauertest,4cqat: Modelldatei identisch mit der Datei der MCU-Messungen (SHA-256),bestanden,4cqat.tflite
+69,Kamera-Dauertest,4cqat_sram: Modelldatei identisch mit der Datei der MCU-Messungen (SHA-256),bestanden,4cqat.tflite
+70,Kamera-Dauertest,4rqat: Modelldatei identisch mit der Datei der MCU-Messungen (SHA-256),bestanden,4rqat.tflite
+71,Kamera-Dauertest,4rqat_sram: Modelldatei identisch mit der Datei der MCU-Messungen (SHA-256),bestanden,4rqat.tflite
+72,Kamera-Dauertest,8qat: Modelldatei identisch mit der Datei der MCU-Messungen (SHA-256),bestanden,8qat.tflite
+73,Kamera-Dauertest,8qat_sram: Modelldatei identisch mit der Datei der MCU-Messungen (SHA-256),bestanden,8qat.tflite
+74,Kamera-Dauertest,BA_CAMERA_STABILITY/128_4cqat: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+75,Kamera-Dauertest,"BA_CAMERA_STABILITY/128_4cqat: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.4 s, Gründe: keine"
+76,Kamera-Dauertest,"BA_CAMERA_STABILITY/128_4cqat: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2216 Zeilen, DONE meldet 2216, 0 Lücken, 0 Zeitsprünge rückwärts"
+77,Kamera-Dauertest,"BA_CAMERA_STABILITY/128_4cqat: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+78,Kamera-Dauertest,BA_CAMERA_STABILITY/128_4cqat: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+79,Kamera-Dauertest,"BA_CAMERA_STABILITY/128_4cqat: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+80,Kamera-Dauertest,BA_CAMERA_STABILITY/128_4rqat: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+81,Kamera-Dauertest,"BA_CAMERA_STABILITY/128_4rqat: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.3 s, Gründe: keine"
+82,Kamera-Dauertest,"BA_CAMERA_STABILITY/128_4rqat: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2216 Zeilen, DONE meldet 2216, 0 Lücken, 0 Zeitsprünge rückwärts"
+83,Kamera-Dauertest,"BA_CAMERA_STABILITY/128_4rqat: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+84,Kamera-Dauertest,BA_CAMERA_STABILITY/128_4rqat: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+85,Kamera-Dauertest,"BA_CAMERA_STABILITY/128_4rqat: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+86,Kamera-Dauertest,BA_CAMERA_STABILITY/128_8qat: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+87,Kamera-Dauertest,"BA_CAMERA_STABILITY/128_8qat: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.4 s, Gründe: keine"
+88,Kamera-Dauertest,"BA_CAMERA_STABILITY/128_8qat: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2234 Zeilen, DONE meldet 2234, 0 Lücken, 0 Zeitsprünge rückwärts"
+89,Kamera-Dauertest,"BA_CAMERA_STABILITY/128_8qat: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+90,Kamera-Dauertest,BA_CAMERA_STABILITY/128_8qat: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+91,Kamera-Dauertest,"BA_CAMERA_STABILITY/128_8qat: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+92,Kamera-Dauertest,BA_CAMERA_STABILITY/4cqat: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+93,Kamera-Dauertest,"BA_CAMERA_STABILITY/4cqat: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.4 s, Gründe: keine"
+94,Kamera-Dauertest,"BA_CAMERA_STABILITY/4cqat: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2234 Zeilen, DONE meldet 2234, 0 Lücken, 0 Zeitsprünge rückwärts"
+95,Kamera-Dauertest,"BA_CAMERA_STABILITY/4cqat: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+96,Kamera-Dauertest,BA_CAMERA_STABILITY/4cqat: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+97,Kamera-Dauertest,"BA_CAMERA_STABILITY/4cqat: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+98,Kamera-Dauertest,BA_CAMERA_STABILITY/4cqat_sram: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+99,Kamera-Dauertest,"BA_CAMERA_STABILITY/4cqat_sram: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.4 s, Gründe: keine"
+100,Kamera-Dauertest,"BA_CAMERA_STABILITY/4cqat_sram: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2216 Zeilen, DONE meldet 2216, 0 Lücken, 0 Zeitsprünge rückwärts"
+101,Kamera-Dauertest,"BA_CAMERA_STABILITY/4cqat_sram: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+102,Kamera-Dauertest,BA_CAMERA_STABILITY/4cqat_sram: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+103,Kamera-Dauertest,"BA_CAMERA_STABILITY/4cqat_sram: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+104,Kamera-Dauertest,BA_CAMERA_STABILITY/4rqat: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+105,Kamera-Dauertest,"BA_CAMERA_STABILITY/4rqat: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.4 s, Gründe: keine"
+106,Kamera-Dauertest,"BA_CAMERA_STABILITY/4rqat: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2234 Zeilen, DONE meldet 2234, 0 Lücken, 0 Zeitsprünge rückwärts"
+107,Kamera-Dauertest,"BA_CAMERA_STABILITY/4rqat: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+108,Kamera-Dauertest,BA_CAMERA_STABILITY/4rqat: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+109,Kamera-Dauertest,"BA_CAMERA_STABILITY/4rqat: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+110,Kamera-Dauertest,BA_CAMERA_STABILITY/4rqat_sram: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+111,Kamera-Dauertest,"BA_CAMERA_STABILITY/4rqat_sram: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.3 s, Gründe: keine"
+112,Kamera-Dauertest,"BA_CAMERA_STABILITY/4rqat_sram: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2234 Zeilen, DONE meldet 2234, 0 Lücken, 0 Zeitsprünge rückwärts"
+113,Kamera-Dauertest,"BA_CAMERA_STABILITY/4rqat_sram: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+114,Kamera-Dauertest,BA_CAMERA_STABILITY/4rqat_sram: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+115,Kamera-Dauertest,"BA_CAMERA_STABILITY/4rqat_sram: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+116,Kamera-Dauertest,BA_CAMERA_STABILITY/8qat: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+117,Kamera-Dauertest,"BA_CAMERA_STABILITY/8qat: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.4 s, Gründe: keine"
+118,Kamera-Dauertest,"BA_CAMERA_STABILITY/8qat: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2234 Zeilen, DONE meldet 2234, 0 Lücken, 0 Zeitsprünge rückwärts"
+119,Kamera-Dauertest,"BA_CAMERA_STABILITY/8qat: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+120,Kamera-Dauertest,BA_CAMERA_STABILITY/8qat: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+121,Kamera-Dauertest,"BA_CAMERA_STABILITY/8qat: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+122,Kamera-Dauertest,BA_CAMERA_STABILITY/8qat_sram: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+123,Kamera-Dauertest,"BA_CAMERA_STABILITY/8qat_sram: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.4 s, Gründe: keine"
+124,Kamera-Dauertest,"BA_CAMERA_STABILITY/8qat_sram: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2234 Zeilen, DONE meldet 2234, 0 Lücken, 0 Zeitsprünge rückwärts"
+125,Kamera-Dauertest,"BA_CAMERA_STABILITY/8qat_sram: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+126,Kamera-Dauertest,BA_CAMERA_STABILITY/8qat_sram: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+127,Kamera-Dauertest,"BA_CAMERA_STABILITY/8qat_sram: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+128,Kamera-Dauertest,BA_CAMERA_CONTROL_02/128_4cqat: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+129,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/128_4cqat: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.5 s, Gründe: keine"
+130,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/128_4cqat: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2216 Zeilen, DONE meldet 2216, 0 Lücken, 0 Zeitsprünge rückwärts"
+131,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/128_4cqat: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+132,Kamera-Dauertest,BA_CAMERA_CONTROL_02/128_4cqat: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+133,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/128_4cqat: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+134,Kamera-Dauertest,BA_CAMERA_CONTROL_02/128_4rqat: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+135,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/128_4rqat: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.5 s, Gründe: keine"
+136,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/128_4rqat: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2216 Zeilen, DONE meldet 2216, 0 Lücken, 0 Zeitsprünge rückwärts"
+137,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/128_4rqat: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+138,Kamera-Dauertest,BA_CAMERA_CONTROL_02/128_4rqat: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+139,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/128_4rqat: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+140,Kamera-Dauertest,BA_CAMERA_CONTROL_02/128_8qat: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+141,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/128_8qat: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.3 s, Gründe: keine"
+142,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/128_8qat: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2234 Zeilen, DONE meldet 2234, 0 Lücken, 0 Zeitsprünge rückwärts"
+143,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/128_8qat: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+144,Kamera-Dauertest,BA_CAMERA_CONTROL_02/128_8qat: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+145,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/128_8qat: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+146,Kamera-Dauertest,BA_CAMERA_CONTROL_02/4cqat: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+147,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/4cqat: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.5 s, Gründe: keine"
+148,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/4cqat: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2234 Zeilen, DONE meldet 2234, 0 Lücken, 0 Zeitsprünge rückwärts"
+149,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/4cqat: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+150,Kamera-Dauertest,BA_CAMERA_CONTROL_02/4cqat: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+151,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/4cqat: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+152,Kamera-Dauertest,BA_CAMERA_CONTROL_02/4cqat_sram: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+153,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/4cqat_sram: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.1 s, Gründe: keine"
+154,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/4cqat_sram: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2216 Zeilen, DONE meldet 2216, 0 Lücken, 0 Zeitsprünge rückwärts"
+155,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/4cqat_sram: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+156,Kamera-Dauertest,BA_CAMERA_CONTROL_02/4cqat_sram: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+157,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/4cqat_sram: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+158,Kamera-Dauertest,BA_CAMERA_CONTROL_02/4rqat: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+159,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/4rqat: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.3 s, Gründe: keine"
+160,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/4rqat: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2234 Zeilen, DONE meldet 2234, 0 Lücken, 0 Zeitsprünge rückwärts"
+161,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/4rqat: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+162,Kamera-Dauertest,BA_CAMERA_CONTROL_02/4rqat: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+163,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/4rqat: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+164,Kamera-Dauertest,BA_CAMERA_CONTROL_02/4rqat_sram: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+165,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/4rqat_sram: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.1 s, Gründe: keine"
+166,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/4rqat_sram: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2234 Zeilen, DONE meldet 2234, 0 Lücken, 0 Zeitsprünge rückwärts"
+167,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/4rqat_sram: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+168,Kamera-Dauertest,BA_CAMERA_CONTROL_02/4rqat_sram: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+169,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/4rqat_sram: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+170,Kamera-Dauertest,BA_CAMERA_CONTROL_02/8qat: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+171,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/8qat: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.2 s, Gründe: keine"
+172,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/8qat: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2234 Zeilen, DONE meldet 2234, 0 Lücken, 0 Zeitsprünge rückwärts"
+173,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/8qat: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+174,Kamera-Dauertest,BA_CAMERA_CONTROL_02/8qat: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+175,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/8qat: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+176,Kamera-Dauertest,BA_CAMERA_CONTROL_02/8qat_sram: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+177,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/8qat_sram: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.4 s, Gründe: keine"
+178,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/8qat_sram: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2234 Zeilen, DONE meldet 2234, 0 Lücken, 0 Zeitsprünge rückwärts"
+179,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/8qat_sram: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+180,Kamera-Dauertest,BA_CAMERA_CONTROL_02/8qat_sram: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+181,Kamera-Dauertest,"BA_CAMERA_CONTROL_02/8qat_sram: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+182,Kamera-Dauertest,BA_CAMERA_CONTROL_03/128_4cqat: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+183,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/128_4cqat: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.3 s, Gründe: keine"
+184,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/128_4cqat: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2216 Zeilen, DONE meldet 2216, 0 Lücken, 0 Zeitsprünge rückwärts"
+185,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/128_4cqat: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+186,Kamera-Dauertest,BA_CAMERA_CONTROL_03/128_4cqat: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+187,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/128_4cqat: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+188,Kamera-Dauertest,BA_CAMERA_CONTROL_03/128_4rqat: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+189,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/128_4rqat: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.6 s, Gründe: keine"
+190,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/128_4rqat: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2216 Zeilen, DONE meldet 2216, 0 Lücken, 0 Zeitsprünge rückwärts"
+191,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/128_4rqat: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+192,Kamera-Dauertest,BA_CAMERA_CONTROL_03/128_4rqat: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+193,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/128_4rqat: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+194,Kamera-Dauertest,BA_CAMERA_CONTROL_03/128_8qat: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+195,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/128_8qat: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.5 s, Gründe: keine"
+196,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/128_8qat: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2216 Zeilen, DONE meldet 2216, 0 Lücken, 0 Zeitsprünge rückwärts"
+197,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/128_8qat: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+198,Kamera-Dauertest,BA_CAMERA_CONTROL_03/128_8qat: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+199,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/128_8qat: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+200,Kamera-Dauertest,BA_CAMERA_CONTROL_03/4cqat_sram: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+201,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/4cqat_sram: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.4 s, Gründe: keine"
+202,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/4cqat_sram: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2216 Zeilen, DONE meldet 2216, 0 Lücken, 0 Zeitsprünge rückwärts"
+203,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/4cqat_sram: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+204,Kamera-Dauertest,BA_CAMERA_CONTROL_03/4cqat_sram: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+205,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/4cqat_sram: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+206,Kamera-Dauertest,BA_CAMERA_CONTROL_03/8qat_sram: alle Werte der Kamera-Statuszeile wie in dataset_config.json (außer Firmwarename),bestanden,46 Werte verglichen
+207,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/8qat_sram: Testprotokoll bestanden, kein Probelauf, Dauer mindestens 1800 s",bestanden,"1800.4 s, Gründe: keine"
+208,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/8qat_sram: Zyklus-CSV vollständig und fortlaufend, Zeit nur steigend (kein Neustart)",bestanden,"2234 Zeilen, DONE meldet 2234, 0 Lücken, 0 Zeitsprünge rückwärts"
+209,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/8qat_sram: Prüfbilder vor und nach dem Dauerbetrieb bitgleich zu Pillow, Modelleingabe wie Trainingsformel",bestanden,check und check_end
+210,Kamera-Dauertest,BA_CAMERA_CONTROL_03/8qat_sram: kein separater 4-Bit-Schritt im Zyklus (Quantisierung im Befüllen des Eingabetensors),bestanden,Spalte q4_us
+211,Kamera-Dauertest,"BA_CAMERA_CONTROL_03/8qat_sram: Zeitfelder plausibel (total ≥ input + invoke, Zyklus ≥ Teilschritte)",bestanden,alle Zyklen
+212,Abdeckung,Z1: 2400 Originalaufnahmen aus acht Belegungszuständen mit je 300 Bildern,bestanden,"2400 Bilder, 8 Zustände"
+213,Abdeckung,Z1: 480 Aufnahmegruppen mit je fünf Bildern,bestanden,480 Gruppen
+214,Abdeckung,"Z1: Kamerawinkel, Drehtellerstellungen und Beleuchtungsprofile nach Aufnahmeplan variiert",bestanden,"3 Winkel, 5 Drehtellerstellungen, 5 Lichtprofile"
+215,Abdeckung,Z1: 8-Bit-Bildquelle und bitgepackte 4-Bit-Bildquellen durch Rundung und Abschneiden mit 96 × 96 Pixeln,bestanden,"Bildquellpuffer 8 Bit: 9216 Byte, 4 Bit R und A: 4608 Byte"
+216,Abdeckung,"Z1: Beide 4-Bit-Kennlinien im Vorversuch charakterisiert (Stufen, Quantisierungsfehler, abweichende Codes)",bestanden,5 Wertebereiche bzw. Kennlinien einschließlich Abschneiden
+217,Abdeckung,Z1: Aufteilung nach Anordnungen getrennt (keine Szene in mehreren Teilmengen),bestanden,"200 Szenen bzw. Gruppen, jede in genau einer Teilmenge"
+218,Abdeckung,"Z2: Gepaarte Makro-F1-Unterschiede 4 Bit R − 8 Bit, 4 Bit A − 8 Bit und A − R für FP32, PTQ und QAT mit Unsicherheitsintervallen",bestanden,9 von 9 Makro-F1-Kontrasten mit 90-/95-%-Intervall und Einordnung
+219,Abdeckung,Z2: Exact-Match-Unterschiede der Bildquellen (deskriptiv über Seeds),bestanden,9 von 9 Exact-Match-Kontrasten mit Mittel und SD über fünf Seeds
+220,Abdeckung,Z2: Klassenbezogene F1-Werte für die Fehleranalyse,bestanden,27 von 27 Werten (9 Konfigurationen × 3 Objektarten)
+221,Abdeckung,Z2: Exact-Match-Rate je Nenngröße und je Belegungszustand und Nenngröße für die Fehleranalyse,bestanden,"5 Nenngrößen bzw. ohne Objekte, 29 Kombinationen aus Zustand und Nenngröße, je 9 Konfigurationen"
+222,Abdeckung,Z3: PTQ − FP32 und QAT − FP32 getrennt für die drei Bildquellen (Makro-F1 und Exact Match),bestanden,"6 von 6 Makro-F1-Kontrasten mit 90-/95-%-Intervall und Einordnung, 6 Exact-Match-Kontraste"
+223,Abdeckung,Z3: QAT − PTQ je Bildquelle,bestanden,"3 von 3 Makro-F1-Kontrasten mit 90-/95-%-Intervall und Einordnung, 3 Exact-Match-Kontraste"
+224,Abdeckung,"Z4: Interaktionskontraste (Differenz der Differenzen) für PTQ und QAT, je 4-Bit-Kennlinie und für A gegenüber R",bestanden,"6 von 6 Makro-F1-Kontrasten mit 90-/95-%-Intervall und Einordnung, 6 Exact-Match-Kontraste"
+225,Abdeckung,Z2–Z5: Fünf Trainingsseeds je Konfiguration auf den Testdaten,bestanden,"9 Konfigurationen, je 5 Seeds"
+226,Abdeckung,Z5: 8-Bit-Artefakte mit 4-Bit-Eingaben (R und A): Änderung von Makro-F1 und Exact Match gegenüber dem regulären Betrieb,bestanden,"6 von 6 Fällen (zwei 4-Bit-Kennlinien × drei Verfahren; Makro-F1 mit Intervallen, Exact Match, Gewinn durch eigenes Training)"
+227,Abdeckung,Z5: Ergänzend: 4-Bit-Artefakte (R und A) mit 8-Bit-Eingaben,bestanden,"6 von 6 Fällen (zwei 4-Bit-Kennlinien × drei Verfahren; Makro-F1 mit Intervallen, Exact Match, Gewinn durch eigenes Training)"
+228,Abdeckung,Z5: Technische Prüfung aller Kreuzbetriebsfälle auf dem ESP32-S3 mit festen Verifikationsbildern,bestanden,"12 von 12 Fällen mit unveränderter Modelldatei, je 1200 Aufrufe"
+229,Abdeckung,"Z6: Ausführbarkeit und Laufzeit aller neun Hauptkonfigurationen (Eingabe einschließlich Entpacken, Inferenz, Gesamtzeit)",bestanden,"9 von 9 Konfigurationen, je 1200 Aufrufe"
+230,Abdeckung,"Z6: Rechenzeit der Grauwertquantisierung auf dem ESP32-S3 (8 Bit, R, A; direkt und gepackt)",bestanden,"20 Messreihen (5 Vorschriften × 2 Auflösungen × 2 Zielspeicher), je 12 Kamerabilder"
+231,Abdeckung,"Z6: Modelldatei, Bildquellpuffer, Eingabetensor, Arena genutzt und reserviert, Heap-Spitzen SRAM und PSRAM",bestanden,"9 von 9 Konfigurationen, 7 Speichergrößen"
+232,Abdeckung,Z6: Änderung von Speicher und Laufzeit durch die 4-Bit-Bildquellen je Verfahren,bestanden,"9 von 9 Vergleichen (R − 8, A − 8, A − R je Verfahren; Speicher und Zeit)"
+233,Abdeckung,Z6: Sechs INT8-Konfigurationen mit Arena im internen SRAM und Laufzeitunterschied zu PSRAM,bestanden,6 von 6 INT8-Konfigurationen mit Arena im internen SRAM
+234,Abdeckung,Z6: 30-minütige Inferenz-Dauertests der drei QAT-Konfigurationen mit protokollierten Fehlern und Neustarts,bestanden,9 von 9 Läufen (drei QAT-Konfigurationen mit Arena im PSRAM und SRAM sowie bei 128 × 128)
+235,Abdeckung,"Z6: 30-minütige Kamera-Dauertests der drei QAT-Konfigurationen mit Bildaufnahme, Vorverarbeitung und Inferenz",bestanden,"Hauptlauf mit 9 von 9 Konfigurationen, 14 Wiederholungsläufe"
+236,Abdeckung,Z7: Fünf Zielgrößen je Konfiguration und Dominanzprüfung für den Messseed,bestanden,"9 von 9 Konfigurationen, 5 Zielgrößen, Dominanz streng und mit Toleranz"
+237,Abdeckung,Z7: Unterschiede über die fünf Trainingsläufe getrennt ausgewiesen,bestanden,"Mittel, Minimum und Maximum über fünf Seeds je Konfiguration"
+238,Abdeckung,Zusatz: Höhere Auflösung 128 × 128 (Güte und Ressourcen),bestanden,"9 Konfigurationen bei 128 × 128, 15 Vergleiche"
+239,Abdeckung,Zusatz: Fehlerdiffusion vor beiden 4-Bit-Kennlinien,bestanden,9 Kontraste

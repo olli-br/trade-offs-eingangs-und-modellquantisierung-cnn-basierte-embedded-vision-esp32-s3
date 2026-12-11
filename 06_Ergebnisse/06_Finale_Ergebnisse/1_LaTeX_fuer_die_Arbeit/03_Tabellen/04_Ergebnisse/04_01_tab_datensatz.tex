@@ -1,0 +1,38 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/04_Ergebnisse/04_01_tab_datensatz.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 04_01: Aufteilung des Datensatzes
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_04_01_datensatz.csv
+% Label: tab:datensatz
+% Bildunterschrift (Vorschlag):
+%   Szenengetrennte Aufteilung des Datensatzes. Eine Szene ist ein Bauteilset in einer Platzierung, im Zustand
+%   ohne Objekte bildet jede Aufnahmegruppe eine eigene Einheit. Unabhängige Einheiten sind die Ziehungseinheiten
+%   des Bootstraps.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}
+\toprule
+\textbf{Teil} & \textbf{Bilder} & \begin{tabular}[b]{@{}r@{}}\textbf{Anteil}\\\textbf{in \%}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Aufnahme-}\\\textbf{gruppen}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Szenen mit}\\\textbf{Objekten}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Gruppen ohne}\\\textbf{Objekte}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{unabhängige}\\\textbf{Einheiten}\end{tabular} \\
+\midrule
+Training & \num{1440} & \num{60} & \num{288} & \num{84} & \num{36} & \num{120} \\
+Validierung & \num{480} & \num{20} & \num{96} & \num{28} & \num{12} & \num{40} \\
+Test & \num{480} & \num{20} & \num{96} & \num{28} & \num{12} & \num{40} \\
+\midrule
+Gesamt & \num{2400} & \num{100} & \num{480} & \num{140} & \num{60} & \num{200} \\
+\bottomrule
+\end{tabularx}
+\endgroup

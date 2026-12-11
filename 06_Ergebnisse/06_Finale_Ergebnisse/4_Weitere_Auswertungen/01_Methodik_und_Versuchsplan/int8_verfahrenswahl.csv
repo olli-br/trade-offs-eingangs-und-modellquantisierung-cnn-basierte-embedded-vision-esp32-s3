@@ -1,0 +1,5 @@
+aufloesung,verfahren,validierungs_makro_f1_prozent,validierungs_bce,bevorzugt
+96,PTQ,93.52822021,0.2550275241,False
+96,QAT,98.689109,0.04847808239,True
+128,PTQ,96.0617216,0.1988984989,False
+128,QAT,98.67748794,0.04027123823,True

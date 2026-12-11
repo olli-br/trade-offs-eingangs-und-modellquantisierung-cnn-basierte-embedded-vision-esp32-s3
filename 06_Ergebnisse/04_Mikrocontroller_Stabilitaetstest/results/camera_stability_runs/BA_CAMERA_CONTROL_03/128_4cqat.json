@@ -1,0 +1,632 @@
+{
+  "schema": 2,
+  "variant": "128_4cqat",
+  "mode": "stability",
+  "seed": 20262029,
+  "resolution": [
+    128,
+    128
+  ],
+  "input_source": "camera_live_ov2640_y8_uxga",
+  "duration_s_requested": 1800,
+  "duration_s_config": 1800,
+  "trial_run": false,
+  "passed": true,
+  "fail_reasons": [],
+  "scene": {
+    "image": "B2143_W0_T26_P3_D2_L0.png",
+    "group": "G429",
+    "split": "validation",
+    "verification_subset": true,
+    "verification_index": 21,
+    "state_id": "S111",
+    "state_name": "Schraube + Mutter + Unterlegscheibe",
+    "expected_decisions": [
+      1,
+      1,
+      1
+    ],
+    "class_order": [
+      "screw",
+      "nut",
+      "washer"
+    ],
+    "part_id": "T26",
+    "part_description": "Schraube M3*12 + Mutter M3 + Unterlegscheibe M3",
+    "placement_id": "P3",
+    "placement_description": "Schraube links, Unterlegscheibe mittig, Mutter rechts.",
+    "placement_turntable_angle_deg": 0.0,
+    "camera_id": "W0",
+    "camera_angle_deg": 0.0,
+    "turntable_id": "D2",
+    "turntable_angle_deg": 144.0,
+    "light_id": "L0",
+    "light_command": "LEDS 1,2,3,4 25",
+    "light_description": "dunkle, gleichmäßige Szene",
+    "other_images_of_group": [
+      "B2141_W0_T26_P3_D0_L3.png",
+      "B2142_W0_T26_P3_D1_L4.png",
+      "B2144_W0_T26_P3_D3_L1.png",
+      "B2145_W0_T26_P3_D4_L2.png"
+    ],
+    "reference_camera_gray": "dataset_camera_gray/verification/B2143_W0_T26_P3_D2_L0.png",
+    "reference_8bit_96x96": "dataset_8bit_master/verification/B2143_W0_T26_P3_D2_L0.png",
+    "pc_reference": {
+      "8fp32": {
+        "p": [
+          1.0,
+          1.0,
+          0.9999997616
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "8ptq": {
+        "p": [
+          0.99609375,
+          0.99609375,
+          0.99609375
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "8qat": {
+        "p": [
+          0.99609375,
+          0.99609375,
+          0.99609375
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "4rfp32": {
+        "p": [
+          0.999602735,
+          0.9999988079,
+          0.9999161959
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "4rptq": {
+        "p": [
+          0.99609375,
+          0.99609375,
+          0.99609375
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "4rqat": {
+        "p": [
+          0.99609375,
+          0.99609375,
+          0.99609375
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "4cfp32": {
+        "p": [
+          0.9999938011,
+          0.999992013,
+          1.0
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "4cptq": {
+        "p": [
+          0.99609375,
+          0.99609375,
+          0.99609375
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "4cqat": {
+        "p": [
+          0.99609375,
+          0.99609375,
+          0.99609375
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "128_8fp32": {
+        "p": [
+          0.9999989271,
+          0.9998165965,
+          1.0
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "128_8ptq": {
+        "p": [
+          0.99609375,
+          0.99609375,
+          0.99609375
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "128_8qat": {
+        "p": [
+          0.99609375,
+          0.99609375,
+          0.99609375
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "128_4rfp32": {
+        "p": [
+          0.9999535084,
+          0.9978944659,
+          0.999997735
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "128_4rptq": {
+        "p": [
+          0.99609375,
+          0.99609375,
+          0.98828125
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "128_4rqat": {
+        "p": [
+          0.99609375,
+          0.99609375,
+          0.99609375
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "128_4cfp32": {
+        "p": [
+          0.9997466207,
+          0.9999985695,
+          1.0
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "128_4cptq": {
+        "p": [
+          0.99609375,
+          0.99609375,
+          0.99609375
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "128_4cqat": {
+        "p": [
+          0.99609375,
+          0.99609375,
+          0.99609375
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "mcu_verification_position": 21
+  },
+  "model": {
+    "model": "models/128_4cqat.tflite",
+    "model_bytes": 628848,
+    "method": "QAT",
+    "input_bit_depth": 4,
+    "input_variant": "4bit_cut",
+    "resolution": [
+      128,
+      128
+    ],
+    "arena_location": "psram",
+    "source_key": "4bit_cut_QAT",
+    "source_variant": "4cqat"
+  },
+  "host": {
+    "started_utc": "2026-11-19T07:44:55+00:00",
+    "python": "3.11.15",
+    "pillow": "11.3.0",
+    "pyserial": "3.5",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "stability_started_utc": "2026-11-19T07:45:27+00:00",
+    "stability_finished_utc": "2026-11-19T08:15:27+00:00",
+    "finished_utc": "2026-11-19T08:15:40+00:00"
+  },
+  "sources": {
+    "dataset_root": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/01_Datensatz",
+    "dataset_config": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/01_Datensatz/configuration/dataset_config.json",
+    "mcu_root": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/03_Mikrocontroller_Inferenz",
+    "mcu_manifest_96": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/03_Mikrocontroller_Inferenz/assets/manifest.json",
+    "mcu_manifest_128": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/03_Mikrocontroller_Inferenz/128x128/assets/manifest.json",
+    "mcu_training_run": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/02_hauptvergleich_96x96/durchlauf_2026-11-16_02-16-50/seed_series"
+  },
+  "device": {
+    "chip_model": "9",
+    "chip_revision": "2",
+    "cores": "2",
+    "cpu_mhz": "240",
+    "flash_bytes": "8388608",
+    "psram_bytes": "8388608"
+  },
+  "firmware_info": {
+    "variant": "128_4cqat",
+    "input_bits": "4",
+    "model_int8": "1",
+    "arena_location": "psram",
+    "image": "128x128",
+    "frame": "1600x1200",
+    "crop": "1200x1200",
+    "lanczos_ksize": "59",
+    "precision_bits": "22",
+    "q4_reconstruction": "2",
+    "q4_in_cycle": "1",
+    "input_preparation": "direct_to_tensor",
+    "q4_packed_buffer": "0",
+    "input_transform_time_in_input_us": "1",
+    "init_order": "camera_before_arena",
+    "init_ok": "1",
+    "init_error": "NONE",
+    "reset_reason": "11",
+    "uptime_us": "16251888"
+  },
+  "arena": {
+    "location": "psram",
+    "probe_used_bytes": "350256",
+    "reserved_bytes": "354352",
+    "used_bytes": "350256",
+    "margin_bytes": "4096",
+    "model_bytes": "628848"
+  },
+  "arena_capacity": {
+    "location": "psram",
+    "requested_bytes": "354352",
+    "internal_free_before": "306111",
+    "internal_largest_before": "241664"
+  },
+  "memory_init": {
+    "internal_total": "381555",
+    "psram_total": "8388608",
+    "internal_free_boot": "320315",
+    "psram_free_boot": "8386188",
+    "internal_after_usb": "318187",
+    "psram_after_usb": "8386188",
+    "internal_largest_after_usb": "253952",
+    "internal_after_camera": "306287",
+    "psram_after_camera": "6464980",
+    "internal_largest_after_camera": "241664",
+    "internal_after_restore": "306287",
+    "psram_after_restore": "6464980",
+    "internal_after_model": "305895",
+    "psram_after_model": "6104528",
+    "internal_after_buffers": "305895",
+    "psram_after_buffers": "5901760",
+    "camera_frame_bytes": "1920000",
+    "camera_fb_count": "1",
+    "lanczos_tmp_bytes": "153600",
+    "lanczos_tmp_location": "psram",
+    "image_buffers_bytes": "16384",
+    "image_buffers_location": "psram",
+    "coeff_bytes": "30720",
+    "coeff_location": "psram",
+    "usb_tx_buffer_bytes": "1024",
+    "usb_rx_buffer_bytes": "512",
+    "camera_dma_buffer_max": "8192"
+  },
+  "input_tensor": {
+    "bytes": "16384",
+    "type": "9",
+    "scale": "0.0078125",
+    "zero_point": "0"
+  },
+  "output_tensor": {
+    "bytes": "3",
+    "type": "9",
+    "scale": "0.00390625",
+    "zero_point": "-128"
+  },
+  "camera": {
+    "restore_reply": "OK RESTORE_CAMERA",
+    "status_line": "OK STATUS pid=0x0026 firmware=CAMERA_STABILITY frame=1600x1200 pixfmt=GRAYSCALE fb_count=1 grab=WHEN_EMPTY fb_location=PSRAM xclk_hz=16000000 framesize=15 scale=0 binning=0 quality=12 brightness=0 contrast=0 saturation=0 sharpness=0 denoise=0 special_effect=0 wb_mode=0 awb=0 awb_gain=1 aec=0 aec2=0 ae_level=0 aec_value=156 agc=0 agc_gain=0 gainceiling=0 bpc=0 wpc=1 raw_gma=1 lenc=1 hmirror=0 vflip=1 dcw=1 colorbar=0 reg_com8=224 reg_reg04=120 reg_aec=39 reg_reg45=0 reg_gain=1 reg_ctrl1=247 reg_quality=12 reg_wb_r=128 reg_wb_g=128 reg_wb_b=128 reg_manual_ok=1",
+    "frozen_status_line": "OK STATUS pid=0x0026 firmware=DATASET_Y8_UXGA frame=1600x1200 pixfmt=GRAYSCALE fb_count=1 grab=WHEN_EMPTY fb_location=PSRAM xclk_hz=16000000 framesize=15 scale=0 binning=0 quality=12 brightness=0 contrast=0 saturation=0 sharpness=0 denoise=0 special_effect=0 wb_mode=0 awb=0 awb_gain=1 aec=0 aec2=0 ae_level=0 aec_value=156 agc=0 agc_gain=0 gainceiling=0 bpc=0 wpc=1 raw_gma=1 lenc=1 hmirror=0 vflip=1 dcw=1 colorbar=0 reg_com8=224 reg_reg04=120 reg_aec=39 reg_reg45=0 reg_gain=1 reg_ctrl1=247 reg_quality=12 reg_wb_r=128 reg_wb_g=128 reg_wb_b=128 reg_manual_ok=1",
+    "compared_keys": [
+      "ae_level",
+      "aec",
+      "aec2",
+      "aec_value",
+      "agc",
+      "agc_gain",
+      "awb",
+      "awb_gain",
+      "binning",
+      "bpc",
+      "brightness",
+      "colorbar",
+      "contrast",
+      "dcw",
+      "denoise",
+      "fb_count",
+      "fb_location",
+      "frame",
+      "framesize",
+      "gainceiling",
+      "grab",
+      "hmirror",
+      "lenc",
+      "pid",
+      "pixfmt",
+      "quality",
+      "raw_gma",
+      "reg_aec",
+      "reg_com8",
+      "reg_ctrl1",
+      "reg_gain",
+      "reg_manual_ok",
+      "reg_quality",
+      "reg_reg04",
+      "reg_reg45",
+      "reg_wb_b",
+      "reg_wb_g",
+      "reg_wb_r",
+      "saturation",
+      "scale",
+      "sharpness",
+      "special_effect",
+      "vflip",
+      "wb_mode",
+      "wpc",
+      "xclk_hz"
+    ],
+    "mismatched_keys": {},
+    "status_matches_dataset_config": true
+  },
+  "rig": {
+    "ping": "OK PING UNO_R4_DATASET_CONTROLLER",
+    "status_initial": "OK STATUS angle=0.0 speed=25.0 calibration=1.020 gear=2.500 led_pins=3,5,6,10 servo_pin=9 leds=off pwm=0",
+    "angle_reply": "OK ANGLE table=144.0",
+    "leds_reply": "OK LEDS channels=1,2,3,4 percent=25",
+    "turn_settle_s": 0.6,
+    "light_settle_s": 1.0,
+    "status_before": "OK STATUS angle=144.0 speed=25.0 calibration=1.020 gear=2.500 led_pins=3,5,6,10 servo_pin=9 leds=1,2,3,4 pwm=25",
+    "status_after": "OK STATUS angle=144.0 speed=25.0 calibration=1.020 gear=2.500 led_pins=3,5,6,10 servo_pin=9 leds=1,2,3,4 pwm=25",
+    "leds_off_reply": "OK LEDS_OFF",
+    "home_reply": "OK ANGLE table=0.0"
+  },
+  "check": {
+    "mcu_equals_pillow": true,
+    "differing_pixels": 0,
+    "max_abs_difference": 0,
+    "pillow_version": "11.3.0",
+    "q4_equals_training_formula": true,
+    "input_equals_training_formula": true,
+    "input_differing_pixels": 0,
+    "input_max_abs_difference": 0,
+    "input_source": "actual_model_tensor_pre_invoke",
+    "input_variant": "4bit_cut",
+    "arena_location": "psram",
+    "sum96_mcu": 798829,
+    "sum96_matches_image": true,
+    "frame_mean_gray": 50.5969921875,
+    "board": {
+      "sum96": "798829",
+      "preprocess_us": "301218",
+      "q4_us": "NA",
+      "input_us": "424",
+      "invoke_us": "232263",
+      "total_us": "232699",
+      "p0": "0.99609375",
+      "p1": "0.99609375",
+      "p2": "0.99609375",
+      "d0": "1",
+      "d1": "1",
+      "d2": "1"
+    },
+    "transfer_seconds": 5.7,
+    "images": [
+      "images/128_4cqat_start_frame_1600x1200.png",
+      "images/128_4cqat_start_mcu_128x128.png",
+      "images/128_4cqat_start_pillow_128x128.png",
+      "images/128_4cqat_start_model_input_128x128.png",
+      "images/128_4cqat_start_mcu_4bit_128x128.png"
+    ],
+    "dataset_comparison": {
+      "reference_file": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/01_Datensatz/dataset_camera_gray/verification/B2143_W0_T26_P3_D2_L0.png",
+      "reference_found": true,
+      "mean_abs_difference": 10.53729248046875,
+      "max_abs_difference": 223,
+      "mean_gray_dataset": 47.2996826171875,
+      "mean_gray_live": 48.75665283203125,
+      "image": "images/128_4cqat_start_dataset_vs_live_128x128.png"
+    },
+    "pc_reference_scene_image": {
+      "p": [
+        0.99609375,
+        0.99609375,
+        0.99609375
+      ],
+      "d": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "scene_comparison": {
+    "reference_file": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/01_Datensatz/dataset_camera_gray/verification/B2143_W0_T26_P3_D2_L0.png",
+    "reference_found": true,
+    "image": "images/128_4cqat_scene_reference_vs_live.png"
+  },
+  "start": {
+    "variant": "128_4cqat",
+    "duration_s": "1800",
+    "register_s": "60",
+    "snapshot_s": "300",
+    "internal_free": "305547",
+    "psram_free": "5901736"
+  },
+  "counts": {
+    "cycles": 2216,
+    "cycle_index_gaps": 0,
+    "camera_errors": 0,
+    "crc_errors": 0,
+    "q4_field_errors": 0,
+    "register_checks": 30,
+    "register_drift": 0,
+    "heap_integrity_failures": 0,
+    "reboot_or_panic_lines": 0,
+    "diagnostic_lines": 1,
+    "snapshots": 8,
+    "decisions_all_expected": 2216,
+    "decisions_positive": [
+      2216,
+      2216,
+      2216
+    ]
+  },
+  "done": {
+    "variant": "128_4cqat",
+    "cycles": "2216",
+    "elapsed_us": "1800342368",
+    "camera_errors": "0",
+    "register_checks": "30",
+    "register_drift": "0",
+    "heap_integrity_failures": "0",
+    "heap_integrity_end": "1",
+    "internal_total": "381555",
+    "psram_total": "8388608",
+    "internal_min_free": "305459",
+    "psram_min_free": "5901736",
+    "internal_free_end": "305547",
+    "psram_free_end": "5901760",
+    "stack_free_min_bytes": "2152"
+  },
+  "fatal": null,
+  "files": {
+    "cycles": "128_4cqat_cycles.csv",
+    "registers": "128_4cqat_registers.csv",
+    "events": "128_4cqat_events.csv",
+    "serial_log": "128_4cqat_serial.log.gz",
+    "images": "images/"
+  },
+  "check_end": {
+    "mcu_equals_pillow": true,
+    "differing_pixels": 0,
+    "max_abs_difference": 0,
+    "pillow_version": "11.3.0",
+    "q4_equals_training_formula": true,
+    "input_equals_training_formula": true,
+    "input_differing_pixels": 0,
+    "input_max_abs_difference": 0,
+    "input_source": "actual_model_tensor_pre_invoke",
+    "input_variant": "4bit_cut",
+    "arena_location": "psram",
+    "sum96_mcu": 797308,
+    "sum96_matches_image": true,
+    "frame_mean_gray": 50.4899546875,
+    "board": {
+      "sum96": "797308",
+      "preprocess_us": "301227",
+      "q4_us": "NA",
+      "input_us": "425",
+      "invoke_us": "232272",
+      "total_us": "232712",
+      "p0": "0.99609375",
+      "p1": "0.99609375",
+      "p2": "0.99609375",
+      "d0": "1",
+      "d1": "1",
+      "d2": "1"
+    },
+    "transfer_seconds": 6.2,
+    "images": [
+      "images/128_4cqat_end_frame_1600x1200.png",
+      "images/128_4cqat_end_mcu_128x128.png",
+      "images/128_4cqat_end_pillow_128x128.png",
+      "images/128_4cqat_end_model_input_128x128.png",
+      "images/128_4cqat_end_mcu_4bit_128x128.png"
+    ],
+    "dataset_comparison": {
+      "reference_file": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/01_Datensatz/dataset_camera_gray/verification/B2143_W0_T26_P3_D2_L0.png",
+      "reference_found": true,
+      "mean_abs_difference": 10.5118408203125,
+      "max_abs_difference": 223,
+      "mean_gray_dataset": 47.2996826171875,
+      "mean_gray_live": 48.663818359375,
+      "image": "images/128_4cqat_end_dataset_vs_live_128x128.png"
+    },
+    "pc_reference_scene_image": {
+      "p": [
+        0.99609375,
+        0.99609375,
+        0.99609375
+      ],
+      "d": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

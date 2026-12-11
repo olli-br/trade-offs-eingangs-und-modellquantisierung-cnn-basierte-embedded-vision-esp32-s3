@@ -1,0 +1,5 @@
+variant,model,mean_abs_probability_diff,max_abs_probability_diff,label_disagreement_pct,image_disagreement_pct,mean_signed_probability_diff_screw,mean_signed_probability_diff_nut,mean_signed_probability_diff_washer
+4bit_round,FP32,0,0,0,0,0,0,0
+4bit_round,PTQ_320_mit_randpixeln,0,0,0,0,0,0,0
+4bit_cut,FP32,0,0,0,0,0,0,0
+4bit_cut,PTQ_320_mit_randpixeln,0,0,0,0,0,0,0

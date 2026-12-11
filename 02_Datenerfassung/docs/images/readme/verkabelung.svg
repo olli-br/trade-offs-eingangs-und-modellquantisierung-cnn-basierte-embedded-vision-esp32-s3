@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Verkabelung der Datenerfassungsapparatur</title>
+  <desc id="d">Mac Mini per USB mit Arduino UNO R4 WiFi und ESP32-S3-EYE. Arduino D3, D5, D6 und D10 steuern die vier IRF520-Kanäle für LED 1 bis 4, D9 steuert den Servo. Die LED-Leistung kommt aus einem externen 5-V-Labornetzteil, alle Massen sind verbunden.</desc>
+  <style>
+    .box{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1.5}
+    .hd{fill:#1f2328;font-weight:600;font-size:15px}
+    .h2{fill:#1f2328;font-weight:600;font-size:13px}
+    .tx{fill:#59636e;font-size:12.5px}
+    .pin{fill:#1f2328;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .usb{stroke:#0969da;stroke-width:2.5;fill:none;stroke-dasharray:7 5}
+    .pwm{stroke:#bc4c00;stroke-width:2;fill:none}
+    .sig{stroke:#8250df;stroke-width:2;fill:none}
+    .v5{stroke:#cf222e;stroke-width:2;fill:none}
+    .gnd{stroke:#57606a;stroke-width:2;fill:none}
+    .led{fill:#fff8c5;stroke:#d4a72c;stroke-width:1.5}
+    .lg{font-size:12px;fill:#59636e}
+    @media (prefers-color-scheme: dark){
+      .box{fill:#161b22;stroke:#30363d}
+      .hd,.h2,.pin{fill:#e6edf3}.tx,.lg{fill:#9198a1}
+      .usb{stroke:#4493f8}.pwm{stroke:#f0883e}.sig{stroke:#a371f7}.v5{stroke:#ff7b72}.gnd{stroke:#8b949e}
+      .led{fill:#3b2e00;stroke:#d29922}
+    }
+  </style>
+  <defs>
+    <g id="gnd"><path class="gnd" d="M0 0 V8 M-9 8 H9 M-6 12 H6 M-3 16 H3"/></g>
+  </defs>
+
+  <!-- Mac Mini -->
+  <rect class="box" x="20" y="195" width="150" height="110" rx="10"/>
+  <text class="hd" x="36" y="223">Mac Mini M4</text>
+  <text class="tx" x="36" y="245">Python-GUI (app.py)</text>
+  <text class="tx" x="36" y="285">2 × USB</text>
+  <path class="usb" d="M170 230 H205 V150 H230"/>
+  <path class="usb" d="M170 270 H205 V435 H230"/>
+
+  <!-- Arduino -->
+  <rect class="box" x="230" y="40" width="230" height="300" rx="10"/>
+  <text class="hd" x="246" y="68">Arduino UNO R4 WiFi</text>
+  <text class="tx" x="246" y="88">uno_r4_controller.ino</text>
+  <text class="tx" x="246" y="150">USB · 115200 Baud</text>
+  <text class="pin" x="420" y="134" text-anchor="end">D3</text>
+  <text class="pin" x="420" y="174" text-anchor="end">D5</text>
+  <text class="pin" x="420" y="214" text-anchor="end">D6</text>
+  <text class="pin" x="420" y="254" text-anchor="end">D10</text>
+  <text class="pin" x="420" y="294" text-anchor="end">D9</text>
+  <text class="pin" x="290" y="330" text-anchor="middle">5V</text>
+  <text class="pin" x="380" y="330" text-anchor="middle">GND</text>
+  <use href="#gnd" x="380" y="340"/>
+
+  <!-- ESP32 -->
+  <rect class="box" x="230" y="390" width="230" height="90" rx="10"/>
+  <text class="hd" x="246" y="418">ESP32-S3-EYE v2.2</text>
+  <text class="tx" x="246" y="438">OV2640 · USB-Serial/JTAG</text>
+  <text class="tx" x="246" y="456">Firmware DATASET_Y8_UXGA</text>
+
+  <!-- IRF520 Block -->
+  <rect class="box" x="560" y="100" width="150" height="180" rx="10"/>
+  <text class="h2" x="635" y="122" text-anchor="middle">4 × IRF520</text>
+  <path class="v5" d="M600 100 V78"/><text class="lg" x="608" y="82">VCC · +5 V vom Arduino</text>
+  <text class="tx" x="572" y="134">K1</text><text class="tx" x="572" y="174">K2</text>
+  <text class="tx" x="572" y="214">K3</text><text class="tx" x="572" y="254">K4</text>
+  
+  <use href="#gnd" x="610" y="280"/>
+  <path class="pwm" d="M460 130 H560"/>
+  <path class="pwm" d="M460 170 H560"/>
+  <path class="pwm" d="M460 210 H560"/>
+  <path class="pwm" d="M460 250 H560"/>
+
+  <!-- LEDs -->
+  <text class="tx" x="806" y="104" text-anchor="middle">AXD-1W-5V</text>
+  <path class="v5" d="M710 130 H786"/><circle class="led" cx="800" cy="130" r="14"/><text class="tx" x="824" y="135">LED 1</text>
+  <path class="v5" d="M710 170 H786"/><circle class="led" cx="800" cy="170" r="14"/><text class="tx" x="824" y="175">LED 2</text>
+  <path class="v5" d="M710 210 H786"/><circle class="led" cx="800" cy="210" r="14"/><text class="tx" x="824" y="215">LED 3</text>
+  <path class="v5" d="M710 250 H786"/><circle class="led" cx="800" cy="250" r="14"/><text class="tx" x="824" y="255">LED 4</text>
+
+  <!-- Servo -->
+  <rect class="box" x="560" y="320" width="150" height="70" rx="10"/>
+  <text class="h2" x="576" y="344">Servo</text>
+  <text class="tx" x="576" y="363">Drehteller, 50 : 20</text>
+  <use href="#gnd" x="690" y="390"/>
+  <path class="sig" d="M460 290 H520 V336 H560"/>
+
+  <!-- Netzteil -->
+  <rect class="box" x="770" y="320" width="170" height="80" rx="10"/>
+  <text class="h2" x="786" y="344">Labornetzteil 5 V</text>
+  <text class="tx" x="786" y="363">Leistung für LEDs</text>
+  <use href="#gnd" x="900" y="400"/>
+  <path class="v5" d="M770 345 H740 V266 H710"/>
+  <text class="lg" x="716" y="285">VIN</text>
+
+  <!-- 5 V vom Arduino: Servo + Logik der IRF520 -->
+  <path class="v5" d="M290 340 V366 H560"/>
+
+  <!-- Legende -->
+  <g transform="translate(20,512)">
+    <path class="usb" d="M0 0 H28"/><text class="lg" x="34" y="4">USB</text>
+    <path class="pwm" d="M86 0 H114"/><text class="lg" x="120" y="4">PWM (LED-Kanäle)</text>
+    <path class="sig" d="M240 0 H268"/><text class="lg" x="274" y="4">Servo-Signal</text>
+    <path class="v5" d="M372 0 H400"/><text class="lg" x="406" y="4">+5 V</text>
+    <use href="#gnd" x="466" y="-8"/><text class="lg" x="482" y="4">gemeinsame Masse</text>
+  </g>
+  <text class="lg" x="20" y="546">Schematisch: Signal- und Versorgungswege, keine Klemmenbelegung der Module.</text>
+</svg>

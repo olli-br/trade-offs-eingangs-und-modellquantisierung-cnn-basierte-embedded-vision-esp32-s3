@@ -1,0 +1,20 @@
+{
+  "variant": "4bit_cut",
+  "resolution": [
+    96,
+    96
+  ],
+  "count": 2400,
+  "splits": {
+    "test": 360,
+    "training": 1680,
+    "validation": 360
+  },
+  "source": "/Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/01_Datensatz",
+  "source_variant": "dataset_8bit_master",
+  "cut_formula": "q=x>>4; reconstruction=(q<<4)|8",
+  "floyd_steinberg": false,
+  "dithering_parameters": null,
+  "round_dithering_pixel_identity_checked": false,
+  "verification": "exact input, PNG, packed BIN, split and image IDs"
+}

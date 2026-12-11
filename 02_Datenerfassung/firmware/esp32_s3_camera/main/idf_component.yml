@@ -1,0 +1,30 @@
+# =============================================================================
+# Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+# =============================================================================
+#
+# Arbeit:
+#   Systematische Analyse der Trade-offs zwischen Eingangs- und
+#   Modellquantisierung in einer CNN-basierten Embedded-Vision-Pipeline
+#   auf einem ESP32-S3-Mikrocontroller
+#
+# Teilbereich:
+#   Datenerfassung
+#
+# Projektpfad:
+#   02_Datenerfassung/firmware/esp32_s3_camera/main/idf_component.yml
+#
+# Autor:    Oliver Braun
+# GitHub:   https://github.com/olli-br
+# Webseite: http://olli-br.de
+# Jahr:     2026
+#
+# Copyright (c) 2026 Oliver Braun
+# SPDX-License-Identifier: MIT
+# Lizenztext: LICENSE im Hauptordner des Repositorys
+# =============================================================================
+
+
+
+dependencies:
+  espressif/esp32_s3_eye:
+    version: "5.0.2"

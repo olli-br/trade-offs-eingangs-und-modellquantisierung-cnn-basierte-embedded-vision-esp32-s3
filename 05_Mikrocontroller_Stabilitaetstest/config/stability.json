@@ -1,0 +1,81 @@
+{
+  "target": "esp32s3",
+  "reference_variant": "8qat",
+  "allowed_variants": [
+    "8fp32",
+    "8ptq",
+    "8qat",
+    "4rfp32",
+    "4rptq",
+    "4rqat",
+    "4cfp32",
+    "4cptq",
+    "4cqat",
+    "8ptq_sram",
+    "8qat_sram",
+    "4rptq_sram",
+    "4rqat_sram",
+    "4cptq_sram",
+    "4cqat_sram",
+    "128_8fp32",
+    "128_8ptq",
+    "128_8qat",
+    "128_4rfp32",
+    "128_4rptq",
+    "128_4rqat",
+    "128_4cfp32",
+    "128_4cptq",
+    "128_4cqat"
+  ],
+  "duration_seconds": 1800,
+  "register_check_seconds": 60,
+  "snapshot_seconds": 300,
+  "scene_image": "auto",
+  "camera_frame": [
+    1600,
+    1200
+  ],
+  "threshold": 0.5,
+  "serial_baud": 115200,
+  "esp_startup_timeout_seconds": 120,
+  "check_timeout_seconds": 600,
+  "cycle_idle_timeout_seconds": 120,
+  "max_consecutive_camera_errors": 50,
+  "arena_probe_capacity_bytes": 4194304,
+  "arena_safety_margin_bytes": 4096,
+  "selected_variants": [
+    "8qat_sram",
+    "4rqat_sram",
+    "4cqat_sram",
+    "8qat",
+    "4rqat",
+    "4cqat",
+    "128_8qat",
+    "128_4rqat",
+    "128_4cqat"
+  ],
+  "quant_benchmark": {
+    "enabled": true,
+    "frames_per_resolution": 12,
+    "repetitions_per_frame": 48,
+    "variants": [
+      "8qat_sram",
+      "128_8qat"
+    ],
+    "source": "live_camera_post_lanczos",
+    "methods": [
+      "8bit_direct",
+      "round_direct",
+      "cut_direct",
+      "round_packed",
+      "cut_packed"
+    ],
+    "destinations": [
+      "sram",
+      "psram"
+    ],
+    "comparison_focus": "cut_direct_vs_round_direct",
+    "primary_target": "model_input_tensor",
+    "storage_targets_role": "secondary_diagnostic"
+  }
+}

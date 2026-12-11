@@ -1,0 +1,53 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/C_04_tab_kreuz_absolut.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle C_04: Absolute Klassifikationsgüte im Kreuzbetrieb
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_C_04_kreuz_absolut.csv
+% Label: tab:kreuz_absolut
+% Bildunterschrift (Vorschlag):
+%   Makro-F1-Wert und Exact-Match-Rate im regulären Betrieb, im Kreuzbetrieb (Mittelwert $\pm$ Standardabweichung
+%   über fünf Seeds) und mit einem eigens auf der Bildquelle der Bilder trainierten Modell
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Makro-F1 in \%}} & \multicolumn{3}{c}{\textbf{Exact Match in \%}} \\ \cmidrule(lr){2-4}\cmidrule(l){5-7}
+\textbf{Verfahren} & \textbf{regulär} & \textbf{Kreuzbetrieb} & \begin{tabular}[b]{@{}r@{}}\textbf{eigenes}\\\textbf{Training}\end{tabular} & \textbf{regulär} & \textbf{Kreuzbetrieb} & \begin{tabular}[b]{@{}r@{}}\textbf{eigenes}\\\textbf{Training}\end{tabular} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{8-Bit-Modelle, 4 Bit R-Bilder}} \\
+FP32 & \num{98.02} & \num[uncertainty-mode=separate]{92.94 \pm 1.46} & \num{97.39} & \num{95.00} & \num[uncertainty-mode=separate]{79.71 \pm 5.38} & \num{93.42} \\
+PTQ & \num{95.42} & \num[uncertainty-mode=separate]{93.85 \pm 1.22} & \num{93.20} & \num{89.38} & \num[uncertainty-mode=separate]{85.04 \pm 2.36} & \num{82.33} \\
+QAT & \num{98.64} & \num[uncertainty-mode=separate]{94.46 \pm 1.19} & \num{98.09} & \num{96.46} & \num[uncertainty-mode=separate]{84.29 \pm 3.04} & \num{95.00} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{8-Bit-Modelle, 4 Bit A-Bilder}} \\
+FP32 & \num{98.02} & \num[uncertainty-mode=separate]{92.78 \pm 1.14} & \num{97.52} & \num{95.00} & \num[uncertainty-mode=separate]{79.38 \pm 4.64} & \num{93.54} \\
+PTQ & \num{95.42} & \num[uncertainty-mode=separate]{93.65 \pm 0.84} & \num{89.47} & \num{89.38} & \num[uncertainty-mode=separate]{84.92 \pm 1.71} & \num{66.04} \\
+QAT & \num{98.64} & \num[uncertainty-mode=separate]{93.78 \pm 0.90} & \num{98.28} & \num{96.46} & \num[uncertainty-mode=separate]{82.50 \pm 2.44} & \num{95.38} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{4 Bit R-Modelle, 8-Bit-Bilder}} \\
+FP32 & \num{97.39} & \num[uncertainty-mode=separate]{94.08 \pm 0.68} & \num{98.02} & \num{93.42} & \num[uncertainty-mode=separate]{83.25 \pm 2.68} & \num{95.00} \\
+PTQ & \num{93.20} & \num[uncertainty-mode=separate]{85.26 \pm 0.76} & \num{95.42} & \num{82.33} & \num[uncertainty-mode=separate]{55.88 \pm 3.02} & \num{89.38} \\
+QAT & \num{98.09} & \num[uncertainty-mode=separate]{95.74 \pm 0.32} & \num{98.64} & \num{95.00} & \num[uncertainty-mode=separate]{88.54 \pm 0.99} & \num{96.46} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{4 Bit A-Modelle, 8-Bit-Bilder}} \\
+FP32 & \num{97.52} & \num[uncertainty-mode=separate]{92.00 \pm 0.62} & \num{98.02} & \num{93.54} & \num[uncertainty-mode=separate]{74.25 \pm 1.96} & \num{95.00} \\
+PTQ & \num{89.47} & \num[uncertainty-mode=separate]{82.11 \pm 1.22} & \num{95.42} & \num{66.04} & \num[uncertainty-mode=separate]{41.42 \pm 3.56} & \num{89.38} \\
+QAT & \num{98.28} & \num[uncertainty-mode=separate]{93.84 \pm 1.28} & \num{98.64} & \num{95.38} & \num[uncertainty-mode=separate]{80.58 \pm 4.67} & \num{96.46} \\
+\bottomrule
+\end{tabularx}
+\endgroup

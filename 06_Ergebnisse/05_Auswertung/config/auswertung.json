@@ -1,0 +1,17 @@
+{
+  "bootstrap_ziehungen": 10000,
+  "bootstrap_startwert": 20262027,
+  "_bootstrap_hinweis": "Gekreuzter Rao-Wu-Bootstrap wie in der Modellentwicklung (Seeds × Testszenen). Fester Startwert für reproduzierbare Intervalle.",
+  "pareto_toleranzen": {
+    "makro_f1_pp": 0.0,
+    "ressourcen_relativ_prozent": 2.0
+  },
+  "_pareto_hinweis": "Nur für die ergänzende Toleranzbetrachtung zu Z7; die strikte Pareto-Prüfung nach Z7 verwendet keine Toleranzen. Makro-F1 bleibt streng (jeder Unterschied zählt). Ressourcenunterschiede unter 2 % gelten als gleichwertig.",
+  "kameratest_lauf": "BA_CAMERA_STABILITY",
+  "kameratest_wiederholungen": [
+    "BA_CAMERA_CONTROL_02",
+    "BA_CAMERA_CONTROL_03"
+  ],
+  "quantisierung_lauf": "BA_CAMERA_STABILITY",
+  "_kameratest_hinweis": "Laufnamen (RUN_ID) unter results/camera_stability_runs bzw. results/quant_benchmark_runs im Ergebnisordner des Stabilitätstests. Die Wiederholungsläufe verwenden dieselbe Firmware und Konfiguration wie der Hauptlauf."
+}

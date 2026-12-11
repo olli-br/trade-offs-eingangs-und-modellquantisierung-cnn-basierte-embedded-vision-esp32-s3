@@ -1,0 +1,68 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/04_Ergebnisse/04_05_tab_kontraste.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 04_05: Gepaarte Effekte der Eingangs- und Modellquantisierung
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_04_05_kontraste.csv
+% Label: tab:kontraste
+% Bildunterschrift (Vorschlag):
+%   Gepaarte Änderungen (Ziel minus Referenz) in Prozentpunkten (pp), Mittel über fünf Trainingsseeds. R: 4~Bit
+%   durch Rundung, A: 4~Bit durch Abschneiden. Z4: Änderung der Bildquelle unter PTQ bzw. QAT minus derselben
+%   Änderung unter FP32 (Differenz der Differenzen), für 4~Bit R und 4~Bit A jeweils gegenüber 8~Bit sowie für A
+%   gegenüber R. Intervalle aus dem gekreuzten Bootstrap über Testszenen und Trainingsseeds (\num{10000}
+%   Ziehungen). Einordnung: \emph{relevant}, wenn das 95-\%-Intervall die Null ausschließt und das 90-\%-Intervall
+%   vollständig jenseits von $\pm$\num{1}~Prozentpunkt liegt, \emph{nachweisbar}, wenn das 95-\%-Intervall die
+%   Null ausschließt, ohne dass ein relevanter Unterschied vorliegt, \emph{äquivalent}, wenn das 95-\%-Intervall
+%   die Null einschließt und das 90-\%-Intervall vollständig innerhalb von $\pm$\num{1}~Prozentpunkt liegt, sonst
+%   \emph{unentschieden} (nicht entscheidbar, \cref{tab:einordnung}). Exact Match: Mittelwert $\pm$
+%   Standardabweichung der gepaarten Seed-Differenzen.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\linewidth}{@{}lYrclr@{}}
+\toprule
+\textbf{Ziel} & \textbf{Vergleich} & \begin{tabular}[b]{@{}r@{}}\textbf{$\Delta$ Makro-F1 in pp}\\\textbf{(95-\%-Intervall)}\end{tabular} & \begin{tabular}[b]{@{}c@{}}\textbf{90-\%-Intervall}\\\textbf{in pp}\end{tabular} & \textbf{Einordnung} & \begin{tabular}[b]{@{}r@{}}\textbf{$\Delta$ Exact Match}\\\textbf{in pp}\end{tabular} \\
+\midrule
+Z2 & FP32: R $-$ 8 Bit & \num{-0.63} [\num{-1.49}; \num[retain-explicit-plus]{+0.12}] & [\num{-1.33}; \num{0.00}] & unentschieden & \num[uncertainty-mode=separate]{-1.58 \pm 0.77} \\
+ & FP32: A $-$ 8 Bit & \num{-0.50} [\num{-1.60}; \num[retain-explicit-plus]{+0.57}] & [\num{-1.43}; \num[retain-explicit-plus]{+0.41}] & unentschieden & \num[uncertainty-mode=separate]{-1.46 \pm 0.71} \\
+ & FP32: A $-$ R & \num[retain-explicit-plus]{+0.13} [\num{-0.99}; \num[retain-explicit-plus]{+1.34}] & [\num{-0.82}; \num[retain-explicit-plus]{+1.14}] & unentschieden & \num[uncertainty-mode=separate, retain-explicit-plus]{+0.13 \pm 1.22} \\
+ & PTQ: R $-$ 8 Bit & \num{-2.22} [\num{-4.32}; \num{-0.17}] & [\num{-3.97}; \num{-0.50}] & nachweisbar & \num[uncertainty-mode=separate]{-7.04 \pm 2.37} \\
+ & PTQ: A $-$ 8 Bit & \num{-5.94} [\num{-7.88}; \num{-3.67}] & [\num{-7.58}; \num{-4.06}] & relevant & \num[uncertainty-mode=separate]{-23.33 \pm 2.01} \\
+ & PTQ: A $-$ R & \num{-3.72} [\num{-5.24}; \num{-1.74}] & [\num{-5.06}; \num{-2.14}] & relevant & \num[uncertainty-mode=separate]{-16.29 \pm 1.71} \\
+ & QAT: R $-$ 8 Bit & \num{-0.55} [\num{-1.36}; \num[retain-explicit-plus]{+0.18}] & [\num{-1.22}; \num[retain-explicit-plus]{+0.06}] & unentschieden & \num[uncertainty-mode=separate]{-1.46 \pm 0.64} \\
+ & QAT: A $-$ 8 Bit & \num{-0.36} [\num{-1.36}; \num[retain-explicit-plus]{+0.51}] & [\num{-1.18}; \num[retain-explicit-plus]{+0.38}] & unentschieden & \num[uncertainty-mode=separate]{-1.08 \pm 1.34} \\
+ & QAT: A $-$ R & \num[retain-explicit-plus]{+0.19} [\num{-0.75}; \num[retain-explicit-plus]{+1.04}] & [\num{-0.56}; \num[retain-explicit-plus]{+0.91}] & äquivalent & \num[uncertainty-mode=separate, retain-explicit-plus]{+0.38 \pm 1.78} \\
+\addlinespace
+Z3 & 8 Bit: PTQ $-$ FP32 & \num{-2.60} [\num{-5.72}; \num{-0.07}] & [\num{-5.18}; \num{-0.41}] & nachweisbar & \num[uncertainty-mode=separate]{-5.63 \pm 1.32} \\
+ & R: PTQ $-$ FP32 & \num{-4.19} [\num{-6.51}; \num{-2.21}] & [\num{-6.11}; \num{-2.47}] & relevant & \num[uncertainty-mode=separate]{-11.08 \pm 1.17} \\
+ & A: PTQ $-$ FP32 & \num{-8.05} [\num{-9.95}; \num{-6.24}] & [\num{-9.60}; \num{-6.50}] & relevant & \num[uncertainty-mode=separate]{-27.50 \pm 2.01} \\
+ & 8 Bit: QAT $-$ FP32 & \num[retain-explicit-plus]{+0.62} [\num[retain-explicit-plus]{+0.11}; \num[retain-explicit-plus]{+1.26}] & [\num[retain-explicit-plus]{+0.18}; \num[retain-explicit-plus]{+1.14}] & nachweisbar & \num[uncertainty-mode=separate, retain-explicit-plus]{+1.46 \pm 0.44} \\
+ & R: QAT $-$ FP32 & \num[retain-explicit-plus]{+0.70} [\num[retain-explicit-plus]{+0.18}; \num[retain-explicit-plus]{+1.41}] & [\num[retain-explicit-plus]{+0.24}; \num[retain-explicit-plus]{+1.27}] & nachweisbar & \num[uncertainty-mode=separate, retain-explicit-plus]{+1.58 \pm 0.68} \\
+ & A: QAT $-$ FP32 & \num[retain-explicit-plus]{+0.76} [\num[retain-explicit-plus]{+0.10}; \num[retain-explicit-plus]{+1.52}] & [\num[retain-explicit-plus]{+0.20}; \num[retain-explicit-plus]{+1.38}] & nachweisbar & \num[uncertainty-mode=separate, retain-explicit-plus]{+1.83 \pm 0.91} \\
+\addlinespace
+Z4 & PTQ $-$ FP32, R & \num{-1.59} [\num{-3.72}; \num[retain-explicit-plus]{+0.58}] & [\num{-3.28}; \num[retain-explicit-plus]{+0.20}] & unentschieden & \num[uncertainty-mode=separate]{-5.46 \pm 2.07} \\
+ & PTQ $-$ FP32, A & \num{-5.44} [\num{-8.14}; \num{-2.50}] & [\num{-7.70}; \num{-2.99}] & relevant & \num[uncertainty-mode=separate]{-21.88 \pm 2.45} \\
+ & PTQ $-$ FP32, A $-$ R & \num{-3.86} [\num{-5.73}; \num{-1.77}] & [\num{-5.44}; \num{-2.13}] & relevant & \num[uncertainty-mode=separate]{-16.42 \pm 1.39} \\
+ & QAT $-$ FP32, R & \num[retain-explicit-plus]{+0.08} [\num{-0.51}; \num[retain-explicit-plus]{+0.67}] & [\num{-0.40}; \num[retain-explicit-plus]{+0.56}] & äquivalent & \num[uncertainty-mode=separate, retain-explicit-plus]{+0.13 \pm 0.64} \\
+ & QAT $-$ FP32, A & \num[retain-explicit-plus]{+0.14} [\num{-0.66}; \num[retain-explicit-plus]{+0.93}] & [\num{-0.52}; \num[retain-explicit-plus]{+0.80}] & äquivalent & \num[uncertainty-mode=separate, retain-explicit-plus]{+0.38 \pm 0.84} \\
+ & QAT $-$ FP32, A $-$ R & \num[retain-explicit-plus]{+0.06} [\num{-0.73}; \num[retain-explicit-plus]{+0.87}] & [\num{-0.61}; \num[retain-explicit-plus]{+0.73}] & äquivalent & \num[uncertainty-mode=separate, retain-explicit-plus]{+0.25 \pm 0.86} \\
+\addlinespace
+QAT/PTQ & 8 Bit: QAT $-$ PTQ & \num[retain-explicit-plus]{+3.23} [\num[retain-explicit-plus]{+0.62}; \num[retain-explicit-plus]{+6.45}] & [\num[retain-explicit-plus]{+0.95}; \num[retain-explicit-plus]{+5.90}] & nachweisbar & \num[uncertainty-mode=separate, retain-explicit-plus]{+7.08 \pm 1.41} \\
+ & R: QAT $-$ PTQ & \num[retain-explicit-plus]{+4.89} [\num[retain-explicit-plus]{+2.66}; \num[retain-explicit-plus]{+7.47}] & [\num[retain-explicit-plus]{+2.98}; \num[retain-explicit-plus]{+6.99}] & relevant & \num[uncertainty-mode=separate, retain-explicit-plus]{+12.67 \pm 0.68} \\
+ & A: QAT $-$ PTQ & \num[retain-explicit-plus]{+8.81} [\num[retain-explicit-plus]{+7.00}; \num[retain-explicit-plus]{+10.74}] & [\num[retain-explicit-plus]{+7.24}; \num[retain-explicit-plus]{+10.39}] & relevant & \num[uncertainty-mode=separate, retain-explicit-plus]{+29.33 \pm 2.05} \\
+\bottomrule
+\end{tabularx}
+\endgroup

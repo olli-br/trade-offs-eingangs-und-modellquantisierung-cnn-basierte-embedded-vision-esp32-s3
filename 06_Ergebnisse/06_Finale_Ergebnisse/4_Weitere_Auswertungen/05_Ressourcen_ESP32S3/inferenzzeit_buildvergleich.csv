@@ -1,0 +1,4 @@
+modellartefakt,inferenz_8bit_build_ms,eingabe_8bit_build_ms,inferenz_gleiches_artefakt_4bit_r_build_ms,eingabe_gleiches_artefakt_4bit_r_build_ms,inferenz_gleiches_artefakt_4bit_a_build_ms,eingabe_gleiches_artefakt_4bit_a_build_ms
+8 Bit · FP32,1853.432,0.648,1853.465,0.973,1853.46,0.935
+8 Bit · PTQ,136.593,0.114,136.332,0.689,136.343,0.577
+8 Bit · QAT,136.478,0.114,136.244,0.689,136.2445,0.577

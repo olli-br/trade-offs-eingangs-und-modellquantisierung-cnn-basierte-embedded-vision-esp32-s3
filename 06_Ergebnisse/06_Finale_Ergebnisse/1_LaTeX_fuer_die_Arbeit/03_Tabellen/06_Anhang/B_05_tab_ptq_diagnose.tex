@@ -1,0 +1,50 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/B_05_tab_ptq_diagnose.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle B_05: Prüfung der PTQ-Kalibrierung bei 4-Bit-Bildquellen
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_B_05_ptq_diagnose.csv
+% Label: tab:ptq_diagnose
+% Bildunterschrift (Vorschlag):
+%   Prüfung der PTQ-Kalibrierung an Seed \num{20262027} auf den 480 Validierungsbildern, aus den Einzelvorhersagen
+%   berechnet: FP32- und PTQ-Modell des Hauptlaufs sowie neu erzeugte PTQ-Exporte derselben, neu trainierten
+%   Gewichte mit der Kalibrierung der Hauptserie (320 Trainingsbilder, das erste mit künstlich eingefügten
+%   Grauwerten 0 und 255), ohne diese Extremwerte und mit 640 Kalibrierbildern. FP und FN: falsch positive und
+%   falsch negative Entscheidungen. Größte Abweichung der Ausgaben vom Hauptlauf: neu trainiertes FP32-Modell
+%   \num{0}, neuer Standardexport \num{0}. Testdaten wurden nicht verwendet.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lYrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{\textbf{Unterlegscheibe}} & \textbf{Mutter} & \textbf{Schraube} \\
+\cmidrule(lr){5-6}\cmidrule(lr){7-7}\cmidrule(l){8-8}
+\textbf{Bildquelle} & \textbf{Modell} & \begin{tabular}[b]{@{}r@{}}\textbf{Makro-F1}\\\textbf{in \%}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Exact Match}\\\textbf{in \%}\end{tabular} & \textbf{FP} & \textbf{FN} & \textbf{FP} & \textbf{FP} \\
+\midrule
+4 Bit R & FP32 (Hauptlauf) & \num{97.13} & \num{92.50} & \num{9} & \num{15} & \num{9} & \num{0} \\
+ & PTQ (Hauptlauf) & \num{92.23} & \num{79.38} & \num{19} & \num{32} & \num{47} & \num{14} \\
+ & PTQ neu, 320 Bilder wie Hauptlauf & \num{92.23} & \num{79.38} & \num{19} & \num{32} & \num{47} & \num{14} \\
+ & PTQ neu, ohne Extremwerte & \num{92.23} & \num{79.38} & \num{19} & \num{32} & \num{47} & \num{14} \\
+ & PTQ neu, 640 Bilder & \num{92.02} & \num{78.54} & \num{14} & \num{37} & \num{46} & \num{17} \\
+\addlinespace
+4 Bit A & FP32 (Hauptlauf) & \num{97.85} & \num{93.96} & \num{10} & \num{8} & \num{7} & \num{0} \\
+ & PTQ (Hauptlauf) & \num{89.69} & \num{67.29} & \num{81} & \num{5} & \num{61} & \num{21} \\
+ & PTQ neu, 320 Bilder wie Hauptlauf & \num{89.69} & \num{67.29} & \num{81} & \num{5} & \num{61} & \num{21} \\
+ & PTQ neu, ohne Extremwerte & \num{89.87} & \num{68.33} & \num{81} & \num{4} & \num{59} & \num{21} \\
+ & PTQ neu, 640 Bilder & \num{90.12} & \num{69.58} & \num{78} & \num{5} & \num{56} & \num{21} \\
+\bottomrule
+\end{tabularx}
+\endgroup

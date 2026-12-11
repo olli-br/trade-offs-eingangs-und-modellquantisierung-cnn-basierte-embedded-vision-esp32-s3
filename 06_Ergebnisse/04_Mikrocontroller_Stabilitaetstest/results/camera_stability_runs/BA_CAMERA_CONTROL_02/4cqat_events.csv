@@ -1,0 +1,11 @@
+host_s,type,detail
+0.42,SNAPSHOT,snapimg/c0
+35.435,DIAGNOSTIC,cam_hal: EV-VSYNC-OVF
+300.513,SNAPSHOT,snapimg/c372
+600.347,SNAPSHOT,snapimg/c744
+900.178,SNAPSHOT,snapimg/c1116
+1200.011,SNAPSHOT,snapimg/c1488
+1500.642,SNAPSHOT,snapimg/c1861
+1800.475,SNAPSHOT,snapimg/c2233
+1800.517,SNAPSHOT,snapimg/c2233
+1800.539,DONE,"DONE,variant=4cqat,cycles=2234,elapsed_us=1800486582,camera_errors=0,register_checks=30,register_drift=0,heap_integrity_failures=0,heap_integrity_end=1,internal_total=381555,psram_total=8388608,internal_min_free=305459,psram_min_free=6059048,internal_free_end=305547,psram_free_end=6059072,stack_free_min_bytes=2056"

@@ -1,0 +1,26 @@
+nicht_dominiert,gegenueber_besserem_f1,f1_nachteil_pp,ressourcenvorteile
+8 Bit · PTQ,8 Bit · FP32,3.282884157,"Gesamtzeit −1717,370 ms; Arena −373 996 B; Modelldatei −983 136 B"
+8 Bit · PTQ,8 Bit · QAT,3.765792667,Modelldatei −9864 B
+8 Bit · PTQ,4 Bit R · FP32,2.525682776,"Gesamtzeit −1717,728 ms; Arena −373 996 B; Modelldatei −983 136 B"
+8 Bit · PTQ,4 Bit R · QAT,3.416899538,"Gesamtzeit −0,223 ms; Modelldatei −9864 B"
+8 Bit · PTQ,4 Bit A · FP32,2.552267802,"Gesamtzeit −1717,680 ms; Arena −373 996 B; Modelldatei −983 136 B"
+8 Bit · PTQ,4 Bit A · QAT,3.257885839,"Gesamtzeit −0,060 ms; Modelldatei −9864 B"
+4 Bit R · PTQ,8 Bit · FP32,3.966080685,"Gesamtzeit −1717,049 ms; Arena −373 996 B; Modelldatei −983 136 B; Bildquellpuffer −4608 B"
+4 Bit R · PTQ,8 Bit · PTQ,0.6831965283,Bildquellpuffer −4608 B
+4 Bit R · PTQ,8 Bit · QAT,4.448989195,Modelldatei −9864 B; Bildquellpuffer −4608 B
+4 Bit R · PTQ,4 Bit R · FP32,3.208879305,"Gesamtzeit −1717,407 ms; Arena −373 996 B; Modelldatei −983 136 B"
+4 Bit R · PTQ,4 Bit R · QAT,4.100096066,Modelldatei −9864 B
+4 Bit R · PTQ,4 Bit A · FP32,3.23546433,"Gesamtzeit −1717,359 ms; Arena −373 996 B; Modelldatei −983 136 B"
+4 Bit R · PTQ,4 Bit A · QAT,3.941082367,Modelldatei −9864 B
+4 Bit R · QAT,8 Bit · QAT,0.3488931291,Bildquellpuffer −4608 B
+4 Bit A · PTQ,8 Bit · FP32,8.138368956,"Gesamtzeit −1717,163 ms; Arena −373 996 B; Modelldatei −983 136 B; Bildquellpuffer −4608 B"
+4 Bit A · PTQ,8 Bit · PTQ,4.855484798,Bildquellpuffer −4608 B
+4 Bit A · PTQ,8 Bit · QAT,8.621277465,Modelldatei −9864 B; Bildquellpuffer −4608 B
+4 Bit A · PTQ,4 Bit R · FP32,7.381167575,"Gesamtzeit −1717,521 ms; Arena −373 996 B; Modelldatei −983 136 B"
+4 Bit A · PTQ,4 Bit R · PTQ,4.17228827,"Gesamtzeit −0,114 ms"
+4 Bit A · PTQ,4 Bit R · QAT,8.272384336,"Gesamtzeit −0,016 ms; Modelldatei −9864 B"
+4 Bit A · PTQ,4 Bit A · FP32,7.4077526,"Gesamtzeit −1717,473 ms; Arena −373 996 B; Modelldatei −983 136 B"
+4 Bit A · PTQ,4 Bit A · QAT,8.113370637,Modelldatei −9864 B
+4 Bit A · QAT,8 Bit · FP32,0.02499831826,"Gesamtzeit −1717,310 ms; Arena −374 028 B; Modelldatei −973 272 B; Bildquellpuffer −4608 B"
+4 Bit A · QAT,8 Bit · QAT,0.507906828,Bildquellpuffer −4608 B
+4 Bit A · QAT,4 Bit R · QAT,0.159013699,"Gesamtzeit −0,163 ms"

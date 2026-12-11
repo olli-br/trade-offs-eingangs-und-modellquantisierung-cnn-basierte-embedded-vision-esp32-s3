@@ -1,0 +1,41 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/04_Ergebnisse/04_02_tab_perzentil.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 04_02: Kennlinien und Wertebereiche der 4-Bit-Quantisierung
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_04_02_perzentil.csv
+% Label: tab:perzentil
+% Bildunterschrift (Vorschlag):
+%   Vergleich der beiden Kennlinien im festen Wertebereich 0 bis 255, Rundung (R, Rückabbildung $17q_\mathrm{R}$)
+%   und Abschneiden der unteren vier Bit (A, Rückabbildung $16q_\mathrm{A}+8$), mit Perzentilbereichen für die
+%   4-Bit-Quantisierung. Grenzen aus den Trainingsbildern, Kennzahlen über Trainings- und Validierungsbilder
+%   (\num{1920} Bilder). RMSE: mittlerer Quantisierungsfehler nach Rückabbildung, begrenzte Pixel: Anteil in
+%   Bildern mit Bauteilen, anderer Code: Anteil der Pixel, die einer anderen Stufe als bei R zugeordnet werden.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}
+\toprule
+\textbf{Wertebereich} & \textbf{Grenzen} & \begin{tabular}[b]{@{}r@{}}\textbf{Stufenweite}\\\textbf{in Grauwerten}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{genutzte}\\\textbf{Stufen}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{RMSE in}\\\textbf{Grauwerten}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{begrenzte}\\\textbf{Pixel in \%}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{anderer Code}\\\textbf{als R in \%}\end{tabular} \\
+\midrule
+fest 0--255, Rundung (R) & 0--255 & \num{17.0} & \num{13.2} & \num{4.89} & \num{0.00} & \num{0.0} \\
+fest 0--255, Abschneiden (A) & 0--255 & \num{16.0} & \num{13.6} & \num{4.65} & \num{0.00} & \num{17.6} \\
+global P1--P99 & 33--183 & \num{10.0} & \num{14.5} & \num{5.06} & \num{2.21} & -- \\
+global P0,5--P99,5 & 22--220 & \num{13.2} & \num{14.1} & \num{4.22} & \num{1.12} & -- \\
+je Bild P1--P99 & bildabhängig & -- & \num{16.0} & \num{4.27} & \num{1.86} & -- \\
+\bottomrule
+\end{tabularx}
+\endgroup

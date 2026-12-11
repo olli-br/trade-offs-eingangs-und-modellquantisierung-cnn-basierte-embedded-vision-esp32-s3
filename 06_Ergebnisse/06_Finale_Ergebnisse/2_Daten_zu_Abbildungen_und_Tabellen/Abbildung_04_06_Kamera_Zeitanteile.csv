@@ -1,0 +1,10 @@
+variante,konfiguration,warten_ms,zuschnitt_lanczos_ms,eingabe_inferenz_entscheidung_ms,ausgabe_ms,zyklus_ms,abstand_zweier_zyklen_ms
+8qat,8 Bit · QAT (Arena im PSRAM),379.715,281.39,136.799,2.055,797.923,799.978
+4rqat,4 Bit R · QAT (Arena im PSRAM),379.307,281.39,137.246,1.996,797.966,799.962
+4cqat,4 Bit A · QAT (Arena im PSRAM),379.727,281.389,136.776,2.076,797.909,799.985
+8qat_sram,8 Bit · QAT (Arena im SRAM),392.121,281.336,124.65,1.868,798.129,799.997
+4rqat_sram,4 Bit R · QAT (Arena im SRAM),391.662,281.335,125.103,1.873,798.123,799.996
+4cqat_sram,4 Bit A · QAT (Arena im SRAM),392.091,281.334,124.694,1.859,798.136,799.995
+128_8qat,8 Bit · QAT (128 × 128),231.907,301.234,264.487,2.3085,797.6475,799.956
+128_4rqat,4 Bit R · QAT (128 × 128),230.304,301.232,266.109,2.303,797.654,799.957
+128_4cqat,4 Bit A · QAT (128 × 128),231.563,301.233,264.846,2.307,797.648,799.955

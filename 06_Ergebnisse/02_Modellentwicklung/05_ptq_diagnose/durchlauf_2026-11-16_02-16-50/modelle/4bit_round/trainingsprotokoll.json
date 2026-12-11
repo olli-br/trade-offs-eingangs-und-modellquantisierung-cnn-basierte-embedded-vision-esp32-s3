@@ -1,0 +1,10 @@
+{
+  "variant": "4bit_round",
+  "head_steps": 1800,
+  "finetune_steps": 1440,
+  "final_steps": 2160,
+  "final_epochs": 24,
+  "shuffle_fingerprint_head": "30dac94905951590",
+  "shuffle_fingerprint_finetune": "8e9f17ff742fd4d0",
+  "shuffle_fingerprint_final": "584c16867710e3c7"
+}

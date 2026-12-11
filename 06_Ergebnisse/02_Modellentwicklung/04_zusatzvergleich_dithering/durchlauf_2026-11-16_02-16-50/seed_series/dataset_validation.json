@@ -1,0 +1,259 @@
+{
+  "errors": [],
+  "warnings": [],
+  "observed": {
+    "capture_plan_rows": 2400,
+    "images_per_state": {
+      "S000": 300,
+      "S100": 300,
+      "S010": 300,
+      "S001": 300,
+      "S110": 300,
+      "S101": 300,
+      "S011": 300,
+      "S111": 300
+    },
+    "split_counts": {
+      "training": 1440,
+      "validation": 480,
+      "test": 480
+    },
+    "group_leakage_count": 0,
+    "scenes_with_objects": 140,
+    "scenes_in_multiple_splits": 0,
+    "scenes_per_split": {
+      "test": 28,
+      "training": 84,
+      "validation": 28
+    },
+    "images_outside_storage_split_folder": 1195,
+    "assignment_file": "dataset_split.csv",
+    "assignment_file_sha256": "f8d380a1914177942a9001a7459dc1f498319007e628c187054b2dcbaa3e9a3e",
+    "split_balance": {
+      "training_scenes_per_size_rank": {
+        "0": 21,
+        "1": 21,
+        "2": 21,
+        "3": 21
+      },
+      "training_scenes_per_placement": {
+        "P0": 17,
+        "P1": 17,
+        "P2": 17,
+        "P3": 16,
+        "P4": 17
+      },
+      "validation_scenes_per_size_rank": {
+        "0": 7,
+        "1": 7,
+        "2": 7,
+        "3": 7
+      },
+      "validation_scenes_per_placement": {
+        "P0": 6,
+        "P1": 5,
+        "P2": 6,
+        "P3": 6,
+        "P4": 5
+      },
+      "validation_state_size_combinations": 28,
+      "test_scenes_per_size_rank": {
+        "0": 7,
+        "1": 7,
+        "2": 7,
+        "3": 7
+      },
+      "test_scenes_per_placement": {
+        "P0": 5,
+        "P1": 6,
+        "P2": 5,
+        "P3": 6,
+        "P4": 6
+      },
+      "test_state_size_combinations": 28,
+      "state_size_combinations_total": 28,
+      "min_training_scenes_per_state_and_size": 3,
+      "max_training_scenes_per_state_and_size": 3,
+      "empty_state_groups_per_split_and_angle": {
+        "test": {
+          "0.0": 4,
+          "10.0": 4,
+          "20.0": 4
+        },
+        "training": {
+          "0.0": 12,
+          "10.0": 12,
+          "20.0": 12
+        },
+        "validation": {
+          "0.0": 4,
+          "10.0": 4,
+          "20.0": 4
+        }
+      },
+      "placement_balance_optimal": true
+    },
+    "scenes_per_split_and_size": {
+      "test": {
+        "M2": 7,
+        "M3": 7,
+        "M4": 7,
+        "M5": 7
+      },
+      "training": {
+        "M2": 21,
+        "M3": 21,
+        "M4": 21,
+        "M5": 21
+      },
+      "validation": {
+        "M2": 7,
+        "M3": 7,
+        "M4": 7,
+        "M5": 7
+      }
+    },
+    "scenes_per_split_and_placement": {
+      "test": {
+        "P0": 5,
+        "P1": 6,
+        "P2": 5,
+        "P3": 6,
+        "P4": 6
+      },
+      "training": {
+        "P0": 17,
+        "P1": 17,
+        "P2": 17,
+        "P3": 16,
+        "P4": 17
+      },
+      "validation": {
+        "P0": 6,
+        "P1": 5,
+        "P2": 6,
+        "P3": 6,
+        "P4": 5
+      }
+    },
+    "groups_per_state": {
+      "S000": 60,
+      "S001": 60,
+      "S010": 60,
+      "S011": 60,
+      "S100": 60,
+      "S101": 60,
+      "S110": 60,
+      "S111": 60
+    },
+    "group_size_distribution": {
+      "5": 480
+    },
+    "training_groups_per_state": {
+      "S000": 36,
+      "S001": 36,
+      "S010": 36,
+      "S011": 36,
+      "S100": 36,
+      "S101": 36,
+      "S110": 36,
+      "S111": 36
+    },
+    "validation_groups_per_state": {
+      "S000": 12,
+      "S001": 12,
+      "S010": 12,
+      "S011": 12,
+      "S100": 12,
+      "S101": 12,
+      "S110": 12,
+      "S111": 12
+    },
+    "test_groups_per_state": {
+      "S000": 12,
+      "S001": 12,
+      "S010": 12,
+      "S011": 12,
+      "S100": 12,
+      "S101": 12,
+      "S110": 12,
+      "S111": 12
+    },
+    "verification_column_present": true,
+    "verification_total": 24,
+    "verification_per_state": {
+      "S000": 3,
+      "S100": 3,
+      "S010": 3,
+      "S001": 3,
+      "S110": 3,
+      "S101": 3,
+      "S011": 3,
+      "S111": 3
+    },
+    "verification_split_counts": {
+      "validation": 24
+    },
+    "invalid_8bit_format_count": 0,
+    "orphan_8bit_png_count": 0,
+    "orphan_8bit_png_examples": [],
+    "qc_low_contrast_count": 0,
+    "qc_high_saturation_count": 0,
+    "plain_4bit_validation": {
+      "expected": 2400,
+      "missing_png": 0,
+      "missing_bin": 0,
+      "bad_png": 0,
+      "bad_bin": 0,
+      "non_quantized_png": 0,
+      "png_packed_mismatches": 0,
+      "dither_reproduction_mismatches": 0,
+      "orphan_png": 0,
+      "orphan_bin": 0
+    },
+    "orphan_4bit_png_count": 0,
+    "stored_4bit_pixel_mismatches": 0,
+    "dithered_4bit_validation": {
+      "expected": 2400,
+      "missing_png": 0,
+      "missing_bin": 0,
+      "bad_png": 0,
+      "bad_bin": 0,
+      "non_quantized_png": 0,
+      "png_packed_mismatches": 0,
+      "dither_reproduction_mismatches": 0,
+      "orphan_png": 0,
+      "orphan_bin": 0
+    },
+    "cut_4bit_derivation": {
+      "expected": 2400,
+      "mismatches": 0,
+      "source": "dataset_8bit_master",
+      "reconstruction": "16*q+8"
+    },
+    "camera_config_schema_version": 7
+  },
+  "expected": {
+    "expected_total_images": 2400,
+    "expected_states": 8,
+    "expected_per_state": 300,
+    "expected_train": 1440,
+    "expected_validation": 480,
+    "expected_test": 480,
+    "expected_groups_per_state": 60,
+    "expected_images_per_group": 5,
+    "expected_train_groups_per_state": 36,
+    "expected_validation_groups_per_state": 12,
+    "expected_test_groups_per_state": 12
+  },
+  "strict_schema": true,
+  "column_mapping": {
+    "filename": "output_filename",
+    "image_id": "image_number",
+    "state": "state_id",
+    "split": "split",
+    "group": "group_id",
+    "verification": "verification"
+  },
+  "hard_failure": false
+}

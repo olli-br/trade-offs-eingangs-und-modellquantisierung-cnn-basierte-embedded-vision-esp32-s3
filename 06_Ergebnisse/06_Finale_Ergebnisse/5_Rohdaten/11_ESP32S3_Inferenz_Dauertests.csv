@@ -1,0 +1,10 @@
+aufloesung,variante,seed,dauer_s,bildquelle_eingabe,bestanden,zyklen,gemessene_dauer_us,startvorgaenge,fehlerereignisse,statuszeilen
+96,4cqat,20262029,1800,stored_verification_set,True,13139,1800043669,1,0,525
+96,4cqat_sram,20262029,1800,stored_verification_set,True,14286,1800035672,1,0,571
+96,4rqat,20262029,1800,stored_verification_set,True,13136,1800134667,1,0,525
+96,4rqat_sram,20262029,1800,stored_verification_set,True,14286,1800035664,1,0,571
+96,8qat,20262029,1800,stored_verification_set,True,13139,1800042671,1,0,525
+96,8qat_sram,20262029,1800,stored_verification_set,True,14396,1800000673,1,0,575
+128,4cqat,20262029,1800,stored_verification_set,True,7693,1800161674,1,0,307
+128,4rqat,20262029,1800,stored_verification_set,True,7693,1800162632,1,0,307
+128,8qat,20262029,1800,stored_verification_set,True,7723,1800182663,1,0,308

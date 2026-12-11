@@ -1,0 +1,39 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/C_07_tab_pc_mcu.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle C_07: Abgleich aller Messungen auf dem ESP32-S3 mit der PC-Referenz
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_C_07_pc_mcu.csv
+% Label: tab:pc_mcu
+% Bildunterschrift (Vorschlag):
+%   Abgleich aller Messkonfigurationen auf dem ESP32-S3 mit den Referenzausgaben vom Entwicklungsrechner: Zahl der
+%   Konfigurationen und Aufrufe, abweichende Entscheidungen und größte absolute Abweichung der Ausgaben getrennt
+%   für FP32- und INT8-Modelle. Tensor-Arena im PSRAM, sofern nicht anders angegeben. Im Kreuzbetrieb laufen die
+%   unveränderten Modelldateien mit der jeweils anderen Bildquelle. Werte je Messung in den Daten zur Tabelle.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+\textbf{Messreihe} & \begin{tabular}[b]{@{}r@{}}\textbf{Konfi-}\\\textbf{gurationen}\end{tabular} & \textbf{Aufrufe} & \begin{tabular}[b]{@{}r@{}}\textbf{abweichende}\\\textbf{Entscheidungen}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{max. $|\Delta p|$}\\\textbf{FP32}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{max. $|\Delta p|$}\\\textbf{INT8}\end{tabular} \\
+\midrule
+$96\times96$, Hauptmessung & \num{9} & \num{10800} & \num{0} & \num{2.0e-06} & \num{0} \\
+$96\times96$, Kreuzbetrieb & \num{12} & \num{14400} & \num{0} & \num{1.6e-05} & \num{0} \\
+$96\times96$, Arena im SRAM & \num{6} & \num{7200} & \num{0} & -- & \num{0} \\
+$96\times96$, Fehlerdiffusion & \num{6} & \num{7200} & \num{0} & \num{7.0e-07} & \num{0} \\
+$128\times128$, Hauptmessung & \num{9} & \num{10800} & \num{0} & \num{2.7e-06} & \num{0} \\
+\bottomrule
+\end{tabularx}
+\endgroup

@@ -1,0 +1,16 @@
+merkmal,wert
+Chip,"ESP32-S3 (Chiprevision v0.2), 2 Kerne"
+CPU-Takt,240 MHz
+Flash / PSRAM,8 MiB / 8 MiB
+Bilder je Runde,24 feste Verifikationsbilder (Teilmenge der Validierung)
+Aufwärmrunden / Messrunden,5 / 50
+Aufrufe je Konfiguration,1200
+Tensor-Arena (Hauptvergleich),"PSRAM, knapp nach TFLM-Bedarf plus feste Reserve"
+Reserve der Arena,4096 Byte
+Bildquellpuffer,PSRAM (in allen Konfigurationen)
+Eingabezeit,Bereitstellung des Eingabetensors aus bereits geladenem PSRAM-Quellpuffer
+Inferenzzeit,nur TFLite-Micro Interpreter.Invoke()
+Gesamtzeit,input_us plus Invoke plus Dekodierung der Ausgabe und Entscheidungsfindung; ohne Flash-zu-PSRAM-Kopie und ohne USB-Transfer
+Kennzahl,"Median über alle Aufrufe; zusätzlich 5./95. Perzentil, Minimum, Maximum"
+Speicherspitzen,model_setup_first_invoke_warmup_first_measured_round_excluding_status_output
+PC-Abgleich,"Golden Vectors, FP32-Toleranz 0.0001, INT8-Ausgaben direkt verglichen (Ergebnis in pc_mcu_abgleich.csv)"

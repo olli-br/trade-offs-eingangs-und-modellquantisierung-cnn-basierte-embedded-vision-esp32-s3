@@ -1,0 +1,49 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/04_Ergebnisse/04_17_tab_kameratest_entscheidungen.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 04_17: Entscheidungen im Kamera-Dauertest in Haupt- und Wiederholungsläufen
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_04_17_kameratest_entscheidungen.csv
+% Label: tab:kameratest_entscheidungen
+% Bildunterschrift (Vorschlag):
+%   Entscheidungen der drei QAT-Konfigurationen im Kamera-Dauertest in allen Läufen mit derselben Firmware und
+%   Szene. Fehlentscheidungen: Zahl der Einzelentscheidungen, die vom Belegungszustand der Szene abweichen (alle
+%   betrafen die Unterlegscheibe), bei \num{2216} bis \num{2234} Zyklen je Lauf. min.~$p_\mathrm{U}$: kleinste
+%   Ausgabe für die Unterlegscheibe. Grauwert: mittlerer Grauwert des verkleinerten Bildes über alle Zyklen.
+%   Strich: in diesem Lauf nicht wiederholt.
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\linewidth}{@{}lYrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Hauptlauf}} & \multicolumn{3}{c}{\textbf{Wiederholung 1}} & \multicolumn{3}{c}{\textbf{Wiederholung 2}} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-8} \cmidrule(lr){9-11}
+\textbf{Bedingung} & \textbf{Konfiguration} & \begin{tabular}[b]{@{}r@{}}\textbf{Fehl-}\\\textbf{entscheid.}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{min.}\\\textbf{$p_\mathrm{U}$}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Grau-}\\\textbf{wert}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Fehl-}\\\textbf{entscheid.}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{min.}\\\textbf{$p_\mathrm{U}$}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Grau-}\\\textbf{wert}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Fehl-}\\\textbf{entscheid.}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{min.}\\\textbf{$p_\mathrm{U}$}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Grau-}\\\textbf{wert}\end{tabular} \\
+\midrule
+Arena im PSRAM & 8 Bit $\cdot$ QAT & \num{0} & \num{0.99} & \num{54.4} & \num{0} & \num{0.98} & \num{63.4} & -- & -- & -- \\
+ & 4 Bit R $\cdot$ QAT & \num{1} & \num{0.39} & \num{53.8} & \num{1} & \num{0.39} & \num{52.0} & -- & -- & -- \\
+ & 4 Bit A $\cdot$ QAT & \num{91} & \num{0.02} & \num{54.4} & \num{10} & \num{0.31} & \num{52.2} & -- & -- & -- \\
+\addlinespace
+Arena im SRAM & 8 Bit $\cdot$ QAT & \num{0} & \num{0.92} & \num{55.8} & \num{0} & \num{0.99} & \num{52.0} & \num{0} & \num{0.96} & \num{52.1} \\
+ & 4 Bit R $\cdot$ QAT & \num{13} & \num{0.30} & \num{54.3} & \num{0} & \num{0.66} & \num{52.3} & -- & -- & -- \\
+ & 4 Bit A $\cdot$ QAT & \num{128} & \num{0.07} & \num{54.1} & \num{2} & \num{0.35} & \num{53.2} & \num{0} & \num{0.50} & \num{67.9} \\
+\addlinespace
+$128\times128$ & 8 Bit $\cdot$ QAT & \num{0} & \num{0.96} & \num{52.2} & \num{0} & \num{0.88} & \num{53.2} & \num{0} & \num{0.99} & \num{52.4} \\
+ & 4 Bit R $\cdot$ QAT & \num{0} & \num{0.94} & \num{51.5} & \num{0} & \num{0.64} & \num{52.4} & \num{0} & \num{0.83} & \num{62.0} \\
+ & 4 Bit A $\cdot$ QAT & \num{0} & \num{0.96} & \num{51.0} & \num{0} & \num{0.98} & \num{53.0} & \num{0} & \num{1.00} & \num{52.1} \\
+\bottomrule
+\end{tabularx}
+\endgroup

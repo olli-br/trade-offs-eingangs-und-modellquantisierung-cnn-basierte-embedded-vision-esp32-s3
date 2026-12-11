@@ -1,0 +1,7 @@
+konfiguration,status,gesamtzeit_psram_ms,gesamtzeit_sram_ms,inferenz_psram_ms,inferenz_sram_ms,verkuerzung_gesamt_prozent,verkuerzung_gesamt_ms,arena_genutzt_sram_bytes,arena_reserviert_sram_bytes,heap_spitze_intern_sram_bytes,intern_frei_vor_arena_bytes,intern_rest_nach_arena_bytes,abweichende_entscheidungen
+8 Bit · PTQ,ok,136.712,124.527,136.593,124.469,8.912897185,12.185,245312,249424,300216,354511,104259,0
+8 Bit · QAT,ok,136.596,124.565,136.478,124.507,8.80772497,12.031,245280,249392,300216,354511,104259,0
+4 Bit R · PTQ,ok,137.033,124.906,136.339,124.242,8.84969314,12.127,245312,249424,300216,354511,104259,0
+4 Bit R · QAT,ok,136.9345,124.961,136.2395,124.296,8.743961529,11.9735,245280,249392,300216,354511,104259,0
+4 Bit A · PTQ,ok,136.919,124.788,136.336,124.239,8.85998291,12.131,245312,249424,300216,354511,104259,0
+4 Bit A · QAT,ok,136.772,124.807,136.1885,124.258,8.748135583,11.965,245280,249392,300216,354511,104259,0

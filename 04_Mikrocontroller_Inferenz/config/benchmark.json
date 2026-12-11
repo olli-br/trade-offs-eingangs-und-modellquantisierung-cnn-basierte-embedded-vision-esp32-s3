@@ -1,0 +1,18 @@
+{
+  "target": "esp32s3",
+  "warmup_rounds": 5,
+  "measured_rounds": 50,
+  "images_per_round": 24,
+  "threshold": 0.5,
+  "serial_baud": 115200,
+  "stability_seconds": 1800,
+  "primary_variants": ["8fp32", "8ptq", "8qat", "4rfp32", "4rptq", "4rqat", "4cfp32", "4cptq", "4cqat"],
+  "fp32_equivalence_atol": 0.0001,
+  "benchmark_capture_timeout_seconds": 21600,
+  "primary_arena_location": "psram",
+  "sram_variants_96x96": ["8ptq", "8qat", "4rptq", "4rqat", "4cptq", "4cqat"],
+  "arena_probe_capacity_bytes": 4194304,
+  "arena_safety_margin_bytes": 4096,
+  "benchmark_startup_timeout_seconds": 120,
+  "benchmark_idle_timeout_seconds": 1800
+}

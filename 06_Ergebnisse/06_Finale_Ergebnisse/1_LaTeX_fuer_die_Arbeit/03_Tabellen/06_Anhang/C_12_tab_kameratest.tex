@@ -1,0 +1,65 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/C_12_tab_kameratest.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle C_12: Technische Prüfungen aller Kamera-Dauertests
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_C_12_kameratest.csv
+% Label: tab:kameratest
+% Bildunterschrift (Vorschlag):
+%   Technische Prüfungen aller 30-minütigen Kamera-Dauertests im Hauptlauf (Haupt) und in den Wiederholungsläufen
+%   (Wdh.), alle Modelle mit QAT. Bedingung: Tensor-Arena im PSRAM oder SRAM bei $96\times96$ Pixeln bzw.
+%   Auflösung $128\times128$ mit Arena im PSRAM. Fehler: Kamera- und Prüfsummenfehler, Lücken in der Zyklusfolge
+%   und Heapfehler, Neustarts einschließlich Abstürzen. Register: Prüfungen der Kameraregister alle
+%   \qty{60}{\second}, davon abweichend. Prüfbilder: Bild vor und nach dem Dauerbetrieb bitgleich zur
+%   Verkleinerung mit Pillow und Modelleingabe wie die Trainingsformel. Bildausfälle: Abstand zweier Zyklen mehr
+%   als das 1,5-Fache des Medians. Richtig: Anteil der Zyklen, in denen alle drei Entscheidungen dem Zustand der
+%   Szene entsprechen. Inferenz: Median in ms im Kamera-Dauertest und in der Messung mit gespeicherten Bildern
+%   (\cref{tab:laufzeit}).
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{1.3pt}
+\begin{tabularx}{\linewidth}{@{}llYrrrcrrrr@{}}
+\toprule
+\textbf{Lauf} & \textbf{Bedingung} & \textbf{Bildquelle} & \textbf{Zyklen} & \begin{tabular}[b]{@{}r@{}}\textbf{Fehler/}\\\textbf{Neustarts}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Register}\\\textbf{gepr./abw.}\end{tabular} & \begin{tabular}[b]{@{}c@{}}\textbf{Prüf-}\\\textbf{bilder}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Bild-}\\\textbf{ausfälle}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{richtig}\\\textbf{in \%}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Inferenz}\\\textbf{Kamera}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Inferenz}\\\textbf{Benchmark}\end{tabular} \\
+\midrule
+Haupt & PSRAM & 8 Bit & \num{2234} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{18} & \num{100.0} & \num{136.6} & \num{136.5} \\
+ &  & 4 Bit R & \num{2234} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{18} & \num{100.0} & \num{136.7} & \num{136.2} \\
+ &  & 4 Bit A & \num{2234} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{18} & \num{95.9} & \num{136.5} & \num{136.2} \\
+ & SRAM & 8 Bit & \num{2234} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{18} & \num{100.0} & \num{124.5} & \num{124.5} \\
+ &  & 4 Bit R & \num{2234} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{18} & \num{99.4} & \num{124.6} & \num{124.3} \\
+ &  & 4 Bit A & \num{2216} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{36} & \num{94.2} & \num{124.5} & \num{124.3} \\
+ & $128\times128$ & 8 Bit & \num{2234} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{18} & \num{100.0} & \num{264.1} & \num{233.0} \\
+ &  & 4 Bit R & \num{2216} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{36} & \num{100.0} & \num{265.1} & \num{232.9} \\
+ &  & 4 Bit A & \num{2216} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{36} & \num{100.0} & \num{264.4} & \num{232.9} \\
+\midrule
+Wdh.~1 & PSRAM & 8 Bit & \num{2234} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{18} & \num{100.0} & \num{136.6} & \num{136.5} \\
+ &  & 4 Bit R & \num{2234} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{18} & \num{100.0} & \num{136.7} & \num{136.2} \\
+ &  & 4 Bit A & \num{2234} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{18} & \num{99.6} & \num{136.5} & \num{136.2} \\
+ & SRAM & 8 Bit & \num{2234} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{18} & \num{100.0} & \num{124.5} & \num{124.5} \\
+ &  & 4 Bit R & \num{2234} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{18} & \num{100.0} & \num{124.6} & \num{124.3} \\
+ &  & 4 Bit A & \num{2216} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{36} & \num{99.9} & \num{124.5} & \num{124.3} \\
+ & $128\times128$ & 8 Bit & \num{2234} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{18} & \num{100.0} & \num{264.1} & \num{233.0} \\
+ &  & 4 Bit R & \num{2216} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{36} & \num{100.0} & \num{265.1} & \num{232.9} \\
+ &  & 4 Bit A & \num{2216} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{36} & \num{100.0} & \num{264.4} & \num{232.9} \\
+\midrule
+Wdh.~2 & SRAM & 8 Bit & \num{2234} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{18} & \num{100.0} & \num{124.5} & \num{124.5} \\
+ &  & 4 Bit A & \num{2216} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{36} & \num{100.0} & \num{124.5} & \num{124.3} \\
+ & $128\times128$ & 8 Bit & \num{2216} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{36} & \num{100.0} & \num{264.1} & \num{233.0} \\
+ &  & 4 Bit R & \num{2216} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{36} & \num{100.0} & \num{265.1} & \num{232.9} \\
+ &  & 4 Bit A & \num{2216} & \num{0}/\num{0} & \num{30}/\num{0} & ja & \num{36} & \num{100.0} & \num{264.4} & \num{232.9} \\
+\bottomrule
+\end{tabularx}
+\endgroup

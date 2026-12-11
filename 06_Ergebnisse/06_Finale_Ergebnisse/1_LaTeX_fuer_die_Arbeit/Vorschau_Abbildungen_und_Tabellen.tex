@@ -1,0 +1,496 @@
+\documentclass[11pt,a4paper,oneside,parskip=half]{scrartcl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{ngerman.ldf}{\usepackage[ngerman]{babel}}{}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=25mm,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{siunitx}
+\sisetup{locale=DE,per-mode=symbol}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{positioning,arrows.meta,calc,decorations.pathreplacing}
+\usepackage{booktabs,longtable,tabularx,array,float,placeins}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\usepackage[table]{xcolor}
+\definecolor{THWSorange}{HTML}{F28C00}
+\definecolor{THWSdark}{HTML}{343434}
+\definecolor{LightGray}{HTML}{F2F3F4}
+\definecolor{MidGray}{HTML}{6B7280}
+\definecolor{AkzentBlau}{HTML}{3D6FA8}
+\usepackage[labelfont=bf,labelsep=space,font=small,justification=raggedright,singlelinecheck=false,skip=4pt]{caption}
+\usepackage[headsepline]{scrlayer-scrpage}
+\usepackage{needspace}
+\clearpairofpagestyles
+\ihead{\small\itshape\color{MidGray}Ergebnisse \enspace·\enspace Tabellen und Abbildungen}
+\ohead{\small\itshape\color{MidGray}THWS}
+\cfoot*{\small\pagemark}
+\pagestyle{scrheadings}
+\setkomafont{section}{\normalfont\Large}
+\setkomafont{subsection}{\normalfont\bfseries\large}
+\setkomafont{subsubsection}{\normalfont\bfseries}
+\setcounter{secnumdepth}{0}
+\newcommand{\ziele}[1]{{\small\color{MidGray}#1\par}\medskip}
+\AtBeginDocument{\renewcommand{\figurename}{Abbildung}\renewcommand{\tablename}{Tabelle}}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ergebnisse: Tabellen und Abbildungen}}
+\usepackage[ngerman,capitalise,noabbrev,nameinlink]{cleveref}
+\crefname{figure}{Abbildung}{Abbildungen}\Crefname{figure}{Abbildung}{Abbildungen}
+\crefname{table}{Tabelle}{Tabellen}\Crefname{table}{Tabelle}{Tabellen}
+\crefname{section}{Abschnitt}{Abschnitte}\Crefname{section}{Abschnitt}{Abschnitte}
+
+\begin{document}
+\clearpage
+\section{Kapitel 3: Methodik}
+\setcounter{table}{1}\setcounter{figure}{0}
+\renewcommand{\thetable}{3.\arabic{table}}\renewcommand{\thefigure}{3.\arabic{figure}}
+\Needspace*{14\baselineskip}
+\subsection{3.3\enspace Modellentwicklung und Modellquantisierung}
+\ziele{Z2 bis Z5}
+\begin{table}[H]
+  \centering
+  \caption{In der Pilotstudie festgelegter Trainingsplan}
+  \label{tab:trainingsplan}
+  \input{03_Tabellen/03_Methodik/03_01_tab_trainingsplan.tex}
+\end{table}
+
+\Needspace*{14\baselineskip}
+\subsection{3.4\enspace Embedded-Deployment und Inferenzmessungen}
+\ziele{Z6}
+\begin{table}[H]
+  \centering
+  \caption{Messbedingungen auf dem ESP32-S3}
+  \label{tab:messbedingungen}
+  \input{03_Tabellen/03_Methodik/03_02_tab_messbedingungen.tex}
+\end{table}
+
+\clearpage
+\section{Kapitel 4: Ergebnisse}
+\setcounter{table}{0}\setcounter{figure}{0}
+\renewcommand{\thetable}{4.\arabic{table}}\renewcommand{\thefigure}{4.\arabic{figure}}
+\Needspace*{14\baselineskip}
+\subsection{4.1\enspace Datensatzerfassung und technische Datenprüfung}
+\ziele{Z1}
+\begin{table}[H]
+  \centering
+  \caption{Aufteilung des Datensatzes}
+  \label{tab:datensatz}
+  \input{03_Tabellen/04_Ergebnisse/04_01_tab_datensatz.tex}
+\end{table}
+
+\clearpage
+\Needspace*{14\baselineskip}
+\subsection{4.2\enspace Kennlinien und Wertebereich der 4-Bit-Quantisierung}
+\ziele{Z1 (Vorversuch)}
+\begin{table}[H]
+  \centering
+  \caption{Kennlinien und Wertebereiche der 4-Bit-Quantisierung}
+  \label{tab:perzentil}
+  \input{03_Tabellen/04_Ergebnisse/04_02_tab_perzentil.tex}
+\end{table}
+
+\clearpage
+\Needspace*{14\baselineskip}
+\subsection{4.3\enspace Modellentwicklung und Klassifikationsgüte}
+\ziele{Z2, Z3}
+\begin{figure}[H]
+  \centering
+  \input{02_Abbildungen/04_Ergebnisse/04_01_Klassifikationsguete.tex}
+  \caption{Klassifikationsgüte der neun Hauptkonfigurationen}
+  \label{fig:guete}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Testgüte der neun Hauptkonfigurationen}
+  \label{tab:testguete}
+  \input{03_Tabellen/04_Ergebnisse/04_03_tab_testguete.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Exact-Match-Rate je Nenngröße}
+  \label{tab:nenngroesse}
+  \input{03_Tabellen/04_Ergebnisse/04_04_tab_nenngroesse.tex}
+\end{table}
+
+\clearpage
+\Needspace*{14\baselineskip}
+\subsection{4.4\enspace Einfluss von Eingangs- und Modellquantisierung}
+\ziele{Z2 bis Z4 (FF1)}
+\begin{figure}[H]
+  \centering
+  \input{02_Abbildungen/04_Ergebnisse/04_02_Quantisierungseffekte.tex}
+  \caption{Gepaarte Effekte der Eingangs- und Modellquantisierung auf den Makro-F1-Wert}
+  \label{fig:quantisierungseffekte}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Gepaarte Effekte der Eingangs- und Modellquantisierung}
+  \label{tab:kontraste}
+  \input{03_Tabellen/04_Ergebnisse/04_05_tab_kontraste.tex}
+\end{table}
+
+\clearpage
+\Needspace*{14\baselineskip}
+\subsection{4.5\enspace Betrieb mit geänderter Bildquelle}
+\ziele{Z5 (FF2)}
+\begin{figure}[H]
+  \centering
+  \input{02_Abbildungen/04_Ergebnisse/04_03_Kreuzbetrieb.tex}
+  \caption{Klassifikationsgüte bei geänderter Bildquelle}
+  \label{fig:kreuzbetrieb}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Änderung der Klassifikationsgüte bei geänderter Bildquelle}
+  \label{tab:kreuzbetrieb}
+  \input{03_Tabellen/04_Ergebnisse/04_06_tab_kreuzbetrieb.tex}
+\end{table}
+
+\clearpage
+\Needspace*{14\baselineskip}
+\subsection{4.6\enspace Embedded-Inferenz und Laufzeitmessungen}
+\ziele{Z6}
+\begin{figure}[H]
+  \centering
+  \input{02_Abbildungen/04_Ergebnisse/04_04_Laufzeit.tex}
+  \caption{Eingabebereitstellung und Gesamtverarbeitungszeit auf dem ESP32-S3}
+  \label{fig:laufzeit}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Laufzeiten der neun Hauptkonfigurationen auf dem ESP32-S3}
+  \label{tab:laufzeit}
+  \input{03_Tabellen/04_Ergebnisse/04_07_tab_laufzeit.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Rechenzeit der Grauwertquantisierung auf dem ESP32-S3}
+  \label{tab:rechenzeit_quantisierung}
+  \input{03_Tabellen/04_Ergebnisse/04_08_tab_rechenzeit_quantisierung.tex}
+\end{table}
+
+\clearpage
+\Needspace*{14\baselineskip}
+\subsection{4.7\enspace Speicherbedarf und Systemvergleich}
+\ziele{Z6, Z7}
+\begin{table}[H]
+  \centering
+  \caption{Speicherbedarf der neun Hauptkonfigurationen auf dem ESP32-S3}
+  \label{tab:speicher}
+  \input{03_Tabellen/04_Ergebnisse/04_09_tab_speicher.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Gemeinsame Bewertung der Konfigurationen nach Z7}
+  \label{tab:systemvergleich}
+  \input{03_Tabellen/04_Ergebnisse/04_10_tab_systemvergleich.tex}
+\end{table}
+
+\clearpage
+\Needspace*{14\baselineskip}
+\subsection{4.8\enspace Ergänzende Untersuchungen}
+\ziele{Zusatzversuche}
+\Needspace*{14\baselineskip}
+\subsubsection{4.8.1\enspace Höhere Bildauflösung}
+\begin{table}[H]
+  \centering
+  \caption{Klassifikationsgüte bei $128\times128$ gegenüber $96\times96$ Pixeln}
+  \label{tab:aufloesung_guete}
+  \input{03_Tabellen/04_Ergebnisse/04_11_tab_aufloesung_guete.tex}
+\end{table}
+
+\ziele{Siehe \cref{tab:aufloesung_ressourcen} im Anhang.}
+\Needspace*{14\baselineskip}
+\subsubsection{4.8.2\enspace Fehlerdiffusion vor der 4-Bit-Quantisierung}
+\begin{table}[H]
+  \centering
+  \caption{Einfluss der Fehlerdiffusion bei 4-Bit-Bildquellen}
+  \label{tab:fehlerdiffusion}
+  \input{03_Tabellen/04_Ergebnisse/04_13_tab_fehlerdiffusion.tex}
+\end{table}
+
+\Needspace*{14\baselineskip}
+\subsubsection{4.8.3\enspace Tensor-Arena im internen SRAM}
+\ziele{Siehe \cref{tab:sram_psram} im Anhang.}
+\Needspace*{14\baselineskip}
+\subsubsection{4.8.4\enspace Dauertests}
+\ziele{Z6}
+\begin{table}[H]
+  \centering
+  \caption{Ergebnisse der Dauertests}
+  \label{tab:dauertests}
+  \input{03_Tabellen/04_Ergebnisse/04_15_tab_dauertests.tex}
+\end{table}
+
+\ziele{Siehe \cref{tab:kameratest_zeiten} im Anhang.}
+\begin{figure}[H]
+  \centering
+  \input{02_Abbildungen/04_Ergebnisse/04_06_Kamera_Zeitanteile.tex}
+  \caption{Zeitanteile eines Zyklus im Kamera-Dauertest}
+  \label{fig:kameratest_zeitanteile}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \input{02_Abbildungen/04_Ergebnisse/04_07_Kamera_Bildkette.tex}
+  \caption{Bildkette im Kamera-Dauertest}
+  \label{fig:kameratest_bildkette}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Entscheidungen im Kamera-Dauertest in Haupt- und Wiederholungsläufen}
+  \label{tab:kameratest_entscheidungen}
+  \input{03_Tabellen/04_Ergebnisse/04_17_tab_kameratest_entscheidungen.tex}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \input{02_Abbildungen/04_Ergebnisse/04_08_Kamera_Ausgabe_Unterlegscheibe.tex}
+  \caption{Ausgabe für die Unterlegscheibe im Kamera-Dauertest mit 4 Bit A}
+  \label{fig:kameratest_scheibe}
+\end{figure}
+
+\ziele{Siehe \cref{tab:kameratest} im Anhang.}
+\clearpage
+\section{Anhang A: Aufnahmeapparatur, Datenerfassung und digitale Forschungsartefakte}
+\setcounter{table}{2}\setcounter{figure}{0}
+\renewcommand{\thetable}{A.\arabic{table}}\renewcommand{\thefigure}{A.\arabic{figure}}
+\Needspace*{14\baselineskip}
+\subsection{A.2\enspace Ablauf der Datenerfassung}
+\ziele{Z1}
+\begin{table}[H]
+  \centering
+  \caption{Eingefrorene Kamerakonfiguration der Datenerfassung}
+  \label{tab:kamerakonfiguration}
+  \input{03_Tabellen/06_Anhang/A_03_tab_kamerakonfiguration.tex}
+\end{table}
+
+\Needspace*{14\baselineskip}
+\subsection{A.3\enspace Aufteilung und Verifikationsbilder}
+\ziele{Z1}
+\begin{table}[H]
+  \centering
+  \caption{Aufteilung nach Belegungszustand und Nenngröße}
+  \label{tab:zustand_groesse}
+  \input{03_Tabellen/06_Anhang/A_01_tab_zustand_groesse.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Verifikationsbilder für die Messungen auf dem ESP32-S3}
+  \label{tab:verifikationsbilder}
+  \input{03_Tabellen/06_Anhang/A_02_tab_verifikationsbilder.tex}
+\end{table}
+
+\clearpage
+\section{Anhang B: Pilotstudie, Exportprüfung und Auswahlregeln}
+\setcounter{table}{0}\setcounter{figure}{0}
+\renewcommand{\thetable}{B.\arabic{table}}\renewcommand{\thefigure}{B.\arabic{figure}}
+\Needspace*{14\baselineskip}
+\subsection{B.1\enspace Pilotstudie}
+\ziele{Z2 bis Z5}
+\begin{table}[H]
+  \centering
+  \caption{Mittlere Validierungs-BCE aller Kandidaten der Pilotstudie}
+  \label{tab:pilot_kandidaten}
+  \input{03_Tabellen/06_Anhang/B_01_tab_pilot_kandidaten.tex}
+\end{table}
+
+\Needspace*{14\baselineskip}
+\subsection{B.2\enspace Prüfung der QAT-Exporte}
+\ziele{Z3}
+\begin{table}[H]
+  \centering
+  \caption{Prüfung der QAT-Exporte}
+  \label{tab:qat_export}
+  \input{03_Tabellen/06_Anhang/B_02_tab_qat_export.tex}
+\end{table}
+
+\Needspace*{14\baselineskip}
+\subsection{B.3\enspace Auswahl von Messseed und INT8-Verfahren}
+\ziele{Z6}
+\begin{table}[H]
+  \centering
+  \caption{Auswahl des Messseeds}
+  \label{tab:messseed}
+  \input{03_Tabellen/06_Anhang/B_03_tab_messseed.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Validierungsbasierte Wahl des INT8-Verfahrens}
+  \label{tab:int8_auswahl}
+  \input{03_Tabellen/06_Anhang/B_04_tab_int8_auswahl.tex}
+\end{table}
+
+\Needspace*{14\baselineskip}
+\subsection{B.4\enspace Prüfung der PTQ-Kalibrierung}
+\ziele{Z3}
+\begin{table}[H]
+  \centering
+  \caption{Prüfung der PTQ-Kalibrierung bei 4-Bit-Bildquellen}
+  \label{tab:ptq_diagnose}
+  \input{03_Tabellen/06_Anhang/B_05_tab_ptq_diagnose.tex}
+\end{table}
+
+\clearpage
+\section{Anhang C: Ergänzende Ergebnisse}
+\setcounter{table}{0}\setcounter{figure}{0}
+\renewcommand{\thetable}{C.\arabic{table}}\renewcommand{\thefigure}{C.\arabic{figure}}
+\Needspace*{14\baselineskip}
+\subsection{C.1\enspace Klassifikationsgüte im Detail}
+\ziele{Z2, Z3}
+\begin{table}[H]
+  \centering
+  \caption{Präzision und Recall je Objektart}
+  \label{tab:klassen_pr}
+  \input{03_Tabellen/06_Anhang/C_01_tab_klassen_pr.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Binäre Kreuzentropie und Brier-Score auf den Testdaten}
+  \label{tab:wahrscheinlichkeit}
+  \input{03_Tabellen/06_Anhang/C_02_tab_wahrscheinlichkeit.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Entscheidungswechsel zwischen FP32, PTQ und QAT}
+  \label{tab:entscheidungswechsel}
+  \input{03_Tabellen/06_Anhang/C_03_tab_entscheidungswechsel.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Exact-Match-Rate je Belegungszustand und Nenngröße}
+  \label{tab:zustand_nenngroesse}
+  \input{03_Tabellen/06_Anhang/C_10_tab_zustand_nenngroesse_guete.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Testszenen mit den meisten Fehlentscheidungen}
+  \label{tab:fehler_szenen}
+  \input{03_Tabellen/06_Anhang/C_14_tab_fehler_szenen.tex}
+\end{table}
+
+\Needspace*{14\baselineskip}
+\subsection{C.2\enspace Einordnung bei anderen Relevanzschwellen}
+\ziele{Z2 bis Z4}
+\begin{table}[H]
+  \centering
+  \caption{Einordnung der Makro-F1-Kontraste bei anderen Relevanzschwellen}
+  \label{tab:relevanzschwelle}
+  \input{03_Tabellen/06_Anhang/C_13_tab_relevanzschwelle.tex}
+\end{table}
+
+\Needspace*{14\baselineskip}
+\subsection{C.3\enspace Kreuzbetrieb und höhere Auflösung}
+\ziele{Z5, Zusatzversuche}
+\begin{table}[H]
+  \centering
+  \caption{Absolute Klassifikationsgüte im Kreuzbetrieb}
+  \label{tab:kreuz_absolut}
+  \input{03_Tabellen/06_Anhang/C_04_tab_kreuz_absolut.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Quantisierungseffekte bei $96\times96$ und $128\times128$ Pixeln}
+  \label{tab:effekte_128}
+  \input{03_Tabellen/06_Anhang/C_05_tab_effekte_128.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Exact-Match-Rate je Nenngröße bei 128 × 128 Pixeln}
+  \label{tab:nenngroesse_128}
+  \input{03_Tabellen/06_Anhang/C_11_tab_nenngroesse_128.tex}
+\end{table}
+
+\Needspace*{14\baselineskip}
+\subsection{C.4\enspace Messungen auf dem ESP32-S3}
+\ziele{Z5, Z6, Zusatzversuche}
+\begin{figure}[H]
+  \centering
+  \input{02_Abbildungen/04_Ergebnisse/04_05_Speicherbedarf.tex}
+  \caption{Speicherbedarf der neun Hauptkonfigurationen auf dem ESP32-S3}
+  \label{fig:speicher}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Zusammensetzung der Modelldateien}
+  \label{tab:modelldatei}
+  \input{03_Tabellen/06_Anhang/C_06_tab_modelldatei.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Abgleich aller Messungen auf dem ESP32-S3 mit der PC-Referenz}
+  \label{tab:pc_mcu}
+  \input{03_Tabellen/06_Anhang/C_07_tab_pc_mcu.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Ressourcenbedarf bei $128\times128$ gegenüber $96\times96$ Pixeln}
+  \label{tab:aufloesung_ressourcen}
+  \input{03_Tabellen/04_Ergebnisse/04_12_tab_aufloesung_ressourcen.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Tensor-Arena im internen SRAM gegenüber PSRAM}
+  \label{tab:sram_psram}
+  \input{03_Tabellen/04_Ergebnisse/04_14_tab_sram_psram.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Laufzeiten der Teilschritte im Kamera-Dauertest}
+  \label{tab:kameratest_zeiten}
+  \input{03_Tabellen/04_Ergebnisse/04_16_tab_kameratest_zeiten.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Technische Prüfungen aller Kamera-Dauertests}
+  \label{tab:kameratest}
+  \input{03_Tabellen/06_Anhang/C_12_tab_kameratest.tex}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \input{02_Abbildungen/06_Anhang/C_01_Kamera_Zeitverlauf.tex}
+  \caption{Mittlerer Grauwert im Kamera-Dauertest}
+  \label{fig:kameratest_verlauf}
+\end{figure}
+
+\Needspace*{14\baselineskip}
+\subsection{C.5\enspace Wertebereich der 4-Bit-Quantisierung}
+\ziele{Vorversuch}
+\begin{table}[H]
+  \centering
+  \caption{Abgeschnittene Pixel nach Zahl der Bauteile}
+  \label{tab:clipping_teile}
+  \input{03_Tabellen/06_Anhang/C_09_tab_clipping_teile.tex}
+\end{table}
+
+\end{document}

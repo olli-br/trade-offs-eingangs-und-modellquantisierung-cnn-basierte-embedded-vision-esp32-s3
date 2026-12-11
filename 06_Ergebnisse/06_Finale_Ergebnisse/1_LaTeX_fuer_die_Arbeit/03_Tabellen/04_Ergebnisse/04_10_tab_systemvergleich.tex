@@ -1,0 +1,49 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/04_Ergebnisse/04_10_tab_systemvergleich.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 04_10: Gemeinsame Bewertung der Konfigurationen nach Z7
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_04_10_systemvergleich.csv
+% Label: tab:systemvergleich
+% Bildunterschrift (Vorschlag):
+%   Fünf Zielgrößen der auf dem ESP32-S3 gemessenen Modellartefakte des Messseeds: Test-Makro-F1-Wert (höher ist
+%   besser), Median der Gesamtverarbeitungszeit, genutzte Tensor-Arena, Modelldatei und Bildquellpuffer (kleiner
+%   ist besser). Streng dominiert ist eine Konfiguration, wenn eine andere in keiner Größe schlechter und in
+%   mindestens einer besser ist. Bei der Toleranzbetrachtung gelten Ressourcenunterschiede bis \num{2}~\% als
+%   gleichwertig.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}Ylrrrrrrr@{}}
+\toprule
+ & & & & & & & \multicolumn{2}{c}{\textbf{dominiert}} \\
+\cmidrule(l){8-9}
+\textbf{Verfahren} & \begin{tabular}[b]{@{}l@{}}\textbf{Bild-}\\\textbf{quelle}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Makro-F1}\\\textbf{Messseed}\\\textbf{in \%}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Gesamt-}\\\textbf{zeit}\\\textbf{in ms}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Arena}\\\textbf{in Byte}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Modell-}\\\textbf{datei}\\\textbf{in Byte}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Quell-}\\\textbf{puffer}\\\textbf{in Byte}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{ohne}\\\textbf{Toleranz}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{mit}\\\textbf{Toleranz}\end{tabular} \\
+\midrule
+FP32 & 8 Bit & \num{98.06} & \num{1854.08} & \num{619304} & \num{1602120} & \num{9216} & ja & ja \\
+ & 4 Bit R & \num{97.31} & \num{1854.44} & \num{619304} & \num{1602120} & \num{4608} & ja & ja \\
+ & 4 Bit A & \num{97.33} & \num{1854.39} & \num{619304} & \num{1602120} & \num{4608} & ja & ja \\
+\addlinespace
+PTQ & 8 Bit & \num{94.78} & \num{136.71} & \num{245308} & \num{618984} & \num{9216} & \textbf{nein} & ja \\
+ & 4 Bit R & \num{94.10} & \num{137.03} & \num{245308} & \num{618984} & \num{4608} & \textbf{nein} & ja \\
+ & 4 Bit A & \num{89.93} & \num{136.92} & \num{245308} & \num{618984} & \num{4608} & \textbf{nein} & ja \\
+\addlinespace
+QAT & 8 Bit & \num{98.55} & \num{136.60} & \num{245276} & \num{628848} & \num{9216} & \textbf{nein} & \textbf{nein} \\
+ & 4 Bit R & \num{98.20} & \num{136.93} & \num{245276} & \num{628848} & \num{4608} & \textbf{nein} & \textbf{nein} \\
+ & 4 Bit A & \num{98.04} & \num{136.77} & \num{245276} & \num{628848} & \num{4608} & \textbf{nein} & ja \\
+\bottomrule
+\end{tabularx}
+\endgroup

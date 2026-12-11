@@ -1,0 +1,161 @@
+experiment:
+  name: BA_ESP32S3_InputQuantization_FP32_INT8
+  seed: 20262027
+  repeat_seeds:
+  - 20262028
+  - 20262029
+  - 20262030
+  - 20262031
+  threshold: 0.5
+  bootstrap_resamples: 10000
+  crossed_bootstrap_seed_offset: 500991
+environment:
+  platform_system: Darwin
+  machine: arm64
+  python_major_minor: '3.11'
+  required_environment:
+    PYTHONHASHSEED: '20262027'
+    TF_DETERMINISTIC_OPS: '1'
+  packages:
+    tensorflow: 2.18.1
+    tf-keras: 2.18.0
+    tensorflow-model-optimization: 0.8.0
+    numpy: 1.26.4
+    pandas: 2.2.3
+    Pillow: 11.3.0
+    scikit-learn: 1.6.1
+    scipy: 1.17.1
+    matplotlib: 3.10.9
+    PyYAML: 6.0.3
+protocol:
+  expected_total_images: 2400
+  expected_states: 8
+  expected_per_state: 300
+  expected_train: 1440
+  expected_validation: 480
+  expected_test: 480
+  expected_groups_per_state: 60
+  expected_images_per_group: 5
+  expected_train_groups_per_state: 36
+  expected_validation_groups_per_state: 12
+  expected_test_groups_per_state: 12
+split:
+  unit: scene
+  strategy: size_placement_stratified
+  assignment_seed: 20262100
+  size_labels:
+  - M2
+  - M3
+  - M4
+  - M5
+  min_train_scenes_per_state_size: 3
+  assignment_file: config/dataset_split.csv
+dataset_validation:
+  reject_orphan_pngs: true
+  require_capture_configuration: true
+  qc_min_pixel_std_warning: 2.0
+  qc_max_saturated_fraction_warning: 0.98
+input:
+  height: 128
+  width: 128
+  channels: 1
+  bit_depths:
+  - 8
+  - 4
+model:
+  backbone: MobileNetV2
+  alpha: 0.35
+  imagenet_weights: true
+  dropout: 0.2
+training:
+  batch_size: 32
+  head_epochs: 20
+  learning_rate_head: 0.003
+  finetune_epochs: 16
+  learning_rate_finetune: 1.0e-05
+  final_epochs: 24
+  fine_tune_from_layer: block_13_expand
+  reshuffle_each_epoch: true
+augmentation:
+  rotation_deg: 8.0
+  translate_fraction: 0.06
+  scale_min: 0.94
+  scale_max: 1.06
+  horizontal_flip_probability: 0.5
+  vertical_flip_probability: 0.5
+quantization:
+  representative_images_total: 320
+  calibration_selection_seed: 90271027
+  int8_candidates:
+  - PTQ
+  - QAT
+  int8_selection_variants:
+  - 8bit
+  - 4bit_round
+  - 4bit_cut
+  qat_activation_range_init: calibration_minmax
+verification:
+  fp32_tflite_max_abs_diff: 0.0001
+  equivalence_images_per_state: 2
+  require_column: true
+  expected_total: 24
+  expected_per_state: 3
+  required_split: validation
+  golden_vectors_per_state: 3
+  turntable_id: D2
+  qat_flatten_max_abs_diff: 1.0e-05
+  int8_output_tolerance_lsb: 1
+  fp32_output_tolerance: 0.0001
+  require_same_binary_decisions: true
+analysis:
+  equivalence_margin_pp: 1.0
+  equivalence_ci_level: 0.9
+  difference_ci_level: 0.95
+dithering_experiment:
+  enabled: false
+hyperparameter_pilot:
+  seeds:
+  - 20264001
+  - 20264002
+  boundary_extension_factors:
+  - 1.5
+  - 2.0
+  head:
+    learning_rates:
+    - 0.001
+    - 0.003
+    - 0.01
+    epoch_candidates:
+    - 10
+    - 20
+    - 40
+    - 60
+  finetune:
+    learning_rates:
+    - 3.0e-06
+    - 1.0e-05
+    - 3.0e-05
+    - 0.0001
+    epoch_candidates:
+    - 8
+    - 16
+    - 24
+    - 32
+  final:
+    epoch_candidates:
+    - 6
+    - 12
+    - 18
+    - 24
+pilot_provenance:
+  status: frozen_from_validation_only_pilot
+  evidence_directory: /Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/02_hauptvergleich_96x96/durchlauf_2026-11-16_02-16-50/pilot
+  selection_file: pilot_selection.json
+  dataset_identity_file: dataset_identity.csv
+  plan_uebernommen_fuer_eingang:
+  - 128
+  - 128
+  plan_quelle: /Users/oliverbraun/Bachelorarbeit/06_Ergebnisse/02_Modellentwicklung/02_hauptvergleich_96x96/durchlauf_2026-11-16_02-16-50/pilot/frozen_experiment.yaml
+  plan_quelle_eingang:
+  - 96
+  - 96

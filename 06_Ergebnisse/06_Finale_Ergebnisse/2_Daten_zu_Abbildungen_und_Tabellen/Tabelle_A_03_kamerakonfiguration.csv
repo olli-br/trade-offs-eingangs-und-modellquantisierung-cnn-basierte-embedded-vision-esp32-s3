@@ -1,0 +1,14 @@
+einstellung,wert
+Sensor und Board,"OV2640, ESP32-S3-EYE v2.2"
+Bildformat,"1600x1200 Pixel, GRAYSCALE, Bildpuffer im PSRAM"
+Kamera-Takt,16 MHz
+"Automatische Belichtung (AEC, AEC2)","aus (0, 0), Belichtungswert 156"
+Automatische Verstärkung (AGC),"aus (0), Verstärkung 0, Obergrenze 0"
+Automatischer Weißabgleich (AWB),"aus (0), Weißabgleich-Verstärkungen aktiv (1)"
+"Weißabgleich-Register R, G, B","128, 128, 128"
+"Helligkeit, Kontrast, Sättigung, Schärfe","0, 0, 0, 0"
+"Gammakorrektur (raw_gma), Linsenkorrektur (lenc)","1, 1"
+"Pixelkorrektur weiß (wpc), schwarz (bpc)","1, 0"
+"Spiegelung horizontal, vertikal","0, 1"
+Registerprüfung,"manuelle Register bestätigt (reg_manual_ok = 1), vor und nach jeder Aufnahme verglichen"
+Wartezeiten,"0,6 s nach dem Drehen, 1,0 s nach dem Einschalten"

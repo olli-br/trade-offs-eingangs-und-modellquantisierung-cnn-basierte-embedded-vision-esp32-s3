@@ -1,0 +1,10 @@
+verfahren,vergleich,delta_bildquellpuffer_bytes,delta_eingabetensor_bytes,delta_arena_bytes,delta_modelldatei_bytes,delta_heap_spitze_psram_bytes,delta_heap_spitze_psram_prozent,delta_eingabe_ms,delta_inferenz_ms,delta_gesamt_ms,delta_gesamt_prozent
+FP32,4 Bit R − 8 Bit,-4608,0,0,0,-4608,-0.707264813,0.325,0.033,0.358,0.01930874686
+FP32,4 Bit A − 8 Bit,-4608,0,0,0,-4608,-0.707264813,0.288,0.028,0.31,0.0167198646
+FP32,4 Bit A − 4 Bit R,0,0,0,0,0,0,-0.037,-0.005,-0.048,-0.002588382477
+PTQ,4 Bit R − 8 Bit,-4608,0,0,0,-4608,-1.756070792,0.575,-0.254,0.321,0.2348001638
+PTQ,4 Bit A − 8 Bit,-4608,0,0,0,-4608,-1.756070792,0.464,-0.257,0.207,0.1514131898
+PTQ,4 Bit A − 4 Bit R,0,0,0,0,0,0,-0.111,-0.003,-0.114,-0.08319163997
+QAT,4 Bit R − 8 Bit,-4608,0,0,0,-4608,-1.756070792,0.575,-0.2385,0.3385,0.2478110633
+QAT,4 Bit A − 8 Bit,-4608,0,0,0,-4608,-1.756070792,0.463,-0.2895,0.176,0.1288471112
+QAT,4 Bit A − 4 Bit R,0,0,0,0,0,0,-0.112,-0.051,-0.1625,-0.118669875

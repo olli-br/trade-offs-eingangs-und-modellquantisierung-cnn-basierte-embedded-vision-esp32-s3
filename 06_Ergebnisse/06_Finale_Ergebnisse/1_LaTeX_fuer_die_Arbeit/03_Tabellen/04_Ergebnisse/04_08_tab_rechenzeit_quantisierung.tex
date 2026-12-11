@@ -1,0 +1,41 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/04_Ergebnisse/04_08_tab_rechenzeit_quantisierung.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 04_08: Rechenzeit der Grauwertquantisierung auf dem ESP32-S3
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_04_08_rechenzeit_quantisierung.csv
+% Label: tab:rechenzeit_quantisierung
+% Bildunterschrift (Vorschlag):
+%   Rechenzeit in Mikrosekunden, um ein verkleinertes Kamerabild in den INT8-Eingabetensor zu übertragen, direkt
+%   mit der jeweiligen Kennlinie oder über gepackte 4-Bit-Codes. Median über 12 Live-Kamerabilder, je Bild Mittel
+%   aus 48 Wiederholungen nach vorangehenden Aufwärmdurchläufen. SRAM und PSRAM bezeichnen den Speicherort des
+%   Zielpuffers. Alle Ergebnisse stimmten pixelgenau mit der Rechenvorschrift überein.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}lYrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{$96\times96$}} & \multicolumn{2}{c}{\textbf{$128\times128$}} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+\textbf{Bildquelle} & \textbf{Rechenschritt je Pixel} & \textbf{SRAM} & \textbf{PSRAM} & \textbf{SRAM} & \textbf{PSRAM} \\
+\midrule
+8 Bit & $x-128$ & \num{48.6} & \num{48.5} & \num{103.7} & \num{103.4} \\
+4 Bit R & $17\lfloor(15x+127)/255\rfloor-128$ & \num{502.4} & \num{502.3} & \num{977.7} & \num{982.5} \\
+4 Bit A & $((x\,\&\,\mathrm{F0_{16}})\,|\,8)-128$ & \num{96.8} & \num{96.8} & \num{205.5} & \num{210.5} \\
+4 Bit R gepackt & Codes packen, entpacken & \num{656.9} & \num{656.9} & \num{1410.1} & \num{1442.9} \\
+4 Bit A gepackt & Codes packen, entpacken & \num{450.1} & \num{450.1} & \num{956.2} & \num{978.6} \\
+\bottomrule
+\end{tabularx}
+\endgroup

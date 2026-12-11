@@ -1,0 +1,35 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/02_Abbildungen/04_Ergebnisse/04_07_Kamera_Bildkette.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Abbildung 04_07: Bildkette im Kamera-Dauertest
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Abbildung_04_07_Kamera_Bildkette.csv
+% Label: fig:kameratest_bildkette
+% Bildunterschrift (Vorschlag):
+%   Bildkette des Kamera-Dauertests mit 4 Bit A $\cdot$ QAT am Prüfbild vor dem Dauerbetrieb: (a) Kamerabild mit
+%   mittigem Zuschnitt (gestrichelt), (b) auf dem ESP32-S3 berechnetes $96\times96$-Bild, bitgleich zur
+%   Verkleinerung mit Pillow, (c) daraus durch Abschneiden der unteren vier Bit gebildete Modelleingabe, (d)
+%   Verifikationsbild B2143\_W0\_T26\_P3\_D2\_L0 derselben Szene aus dem Datensatz.
+
+\begin{tikzpicture}[font=\footnotesize]
+\node[anchor=south west, inner sep=0] (a) at (0mm,0) {\includegraphics[width=50.0mm]{02_Abbildungen/04_Ergebnisse/04_07_a_kamerabild.png}};
+\draw[THWSorange, line width=0.8pt, dashed] (6.25mm,0) rectangle (43.75mm,37.5mm);
+\node[anchor=south west, inner sep=0] (b) at (53.5mm,0) {\includegraphics[width=30.0mm]{02_Abbildungen/04_Ergebnisse/04_07_b_96x96.png}};
+\node[anchor=south west, inner sep=0] (c) at (87.0mm,0) {\includegraphics[width=30.0mm]{02_Abbildungen/04_Ergebnisse/04_07_c_4bit.png}};
+\node[anchor=south west, inner sep=0] (d) at (120.5mm,0) {\includegraphics[width=30.0mm]{02_Abbildungen/04_Ergebnisse/04_07_d_datensatz.png}};
+\node[anchor=north, align=center] at (a.south) {(a) Kamerabild $1600\times1200$\\mit mittigem Zuschnitt};
+\node[anchor=north, align=center] at (b.south) {(b) $96\times96$, 8~Bit\\auf dem ESP32-S3};
+\node[anchor=north, align=center] at (c.south) {(c) Modelleingabe\\4~Bit A ($16q+8$)};
+\node[anchor=north, align=center] at (d.south) {(d) Datensatzbild\\B2143};
+\end{tikzpicture}

@@ -1,0 +1,5 @@
+variant,calibration,tensoren,tensoren_ueber_10_prozent,max_aenderung_prozent
+4bit_cut,320_ohne_randpixel,172,0,5.882353314
+4bit_cut,640_mit_randpixeln,172,2,13.93684768
+4bit_round,320_ohne_randpixel,172,0,0
+4bit_round,640_mit_randpixeln,172,0,7.189680734

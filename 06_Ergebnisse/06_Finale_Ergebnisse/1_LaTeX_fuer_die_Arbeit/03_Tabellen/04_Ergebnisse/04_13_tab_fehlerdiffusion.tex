@@ -1,0 +1,46 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/04_Ergebnisse/04_13_tab_fehlerdiffusion.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle 04_13: Einfluss der Fehlerdiffusion bei 4-Bit-Bildquellen
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_04_13_fehlerdiffusion.csv
+% Label: tab:fehlerdiffusion
+% Bildunterschrift (Vorschlag):
+%   Gepaarte Änderung des Makro-F1-Werts in Prozentpunkten (pp) durch Floyd-Steinberg-Fehlerdiffusion (FS) vor der
+%   4-Bit-Quantisierung durch Rundung (R) oder Abschneiden (A), jeweils mit eigenem Training auf der Bildvariante.
+%   Intervalle aus dem gekreuzten Bootstrap über Testszenen und Trainingsseeds (\num{10000} Ziehungen). Einordnung
+%   wie in \cref{tab:kontraste}.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}lYrclr@{}}
+\toprule
+\textbf{Vergleich} & \textbf{Verfahren} & \begin{tabular}[b]{@{}r@{}}\textbf{$\Delta$ Makro-F1 in pp}\\\textbf{(95-\%-Intervall)}\end{tabular} & \begin{tabular}[b]{@{}c@{}}\textbf{90-\%-Intervall}\\\textbf{in pp}\end{tabular} & \textbf{Einordnung} & \begin{tabular}[b]{@{}r@{}}\textbf{$\Delta$ Exact Match}\\\textbf{in pp}\end{tabular} \\
+\midrule
+R: mit $-$ ohne FS & FP32 & \num[retain-explicit-plus]{+0.25} [\num{-0.63}; \num[retain-explicit-plus]{+1.20}] & [\num{-0.51}; \num[retain-explicit-plus]{+1.04}] & unentschieden & \num[uncertainty-mode=separate, retain-explicit-plus]{+0.33 \pm 0.48} \\
+ & PTQ & \num[retain-explicit-plus]{+3.04} [\num[retain-explicit-plus]{+1.18}; \num[retain-explicit-plus]{+5.30}] & [\num[retain-explicit-plus]{+1.40}; \num[retain-explicit-plus]{+4.88}] & relevant & \num[uncertainty-mode=separate, retain-explicit-plus]{+7.75 \pm 1.74} \\
+ & QAT & \num{-0.08} [\num{-0.77}; \num[retain-explicit-plus]{+0.62}] & [\num{-0.65}; \num[retain-explicit-plus]{+0.49}] & äquivalent & \num[uncertainty-mode=separate]{-0.54 \pm 0.84} \\
+\addlinespace
+A: mit $-$ ohne FS & FP32 & \num{-0.12} [\num{-1.13}; \num[retain-explicit-plus]{+0.78}] & [\num{-0.96}; \num[retain-explicit-plus]{+0.63}] & äquivalent & \num[uncertainty-mode=separate]{-0.63 \pm 0.83} \\
+ & PTQ & \num[retain-explicit-plus]{+5.62} [\num[retain-explicit-plus]{+3.56}; \num[retain-explicit-plus]{+7.35}] & [\num[retain-explicit-plus]{+3.88}; \num[retain-explicit-plus]{+7.08}] & relevant & \num[uncertainty-mode=separate, retain-explicit-plus]{+22.17 \pm 2.13} \\
+ & QAT & \num{-0.15} [\num{-0.86}; \num[retain-explicit-plus]{+0.51}] & [\num{-0.73}; \num[retain-explicit-plus]{+0.41}] & äquivalent & \num[uncertainty-mode=separate]{-0.58 \pm 1.13} \\
+\addlinespace
+mit FS: A $-$ R & FP32 & \num{-0.24} [\num{-1.25}; \num[retain-explicit-plus]{+0.61}] & [\num{-1.06}; \num[retain-explicit-plus]{+0.49}] & unentschieden & \num[uncertainty-mode=separate]{-0.83 \pm 0.39} \\
+ & PTQ & \num{-1.15} [\num{-3.53}; \num[retain-explicit-plus]{+0.33}] & [\num{-3.04}; \num[retain-explicit-plus]{+0.18}] & unentschieden & \num[uncertainty-mode=separate]{-1.88 \pm 0.47} \\
+ & QAT & \num[retain-explicit-plus]{+0.13} [\num{-0.61}; \num[retain-explicit-plus]{+0.81}] & [\num{-0.48}; \num[retain-explicit-plus]{+0.68}] & äquivalent & \num[uncertainty-mode=separate, retain-explicit-plus]{+0.33 \pm 0.84} \\
+\bottomrule
+\end{tabularx}
+\endgroup

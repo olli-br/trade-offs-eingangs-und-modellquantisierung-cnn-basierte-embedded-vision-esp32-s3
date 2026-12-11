@@ -1,0 +1,38 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/B_03_tab_messseed.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle B_03: Auswahl des Messseeds
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_B_03_messseed.csv
+% Label: tab:messseed
+% Bildunterschrift (Vorschlag):
+%   Gewichteter mittlerer Validierungs-Makro-F1-Wert der neun Hauptkonfigurationen je Trainingsseed (8~Bit mit
+%   \num{0,5}, 4~Bit R und 4~Bit A mit je \num{0,25}). Gewählt wird der Seed mit dem Median der fünf Werte,
+%   Testdaten gehen nicht ein.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\textbf{Seed} & \begin{tabular}[b]{@{}r@{}}\textbf{mittlerer Validierungs-}\\\textbf{Makro-F1 in \%}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{Abstand zum}\\\textbf{Median in pp}\end{tabular} & \textbf{gewählt} \\
+\midrule
+\num{20262027} & \num{96.67} & \num{0.16} & nein \\
+\num{20262028} & \num{96.40} & \num{0.43} & nein \\
+\num{20262029} & \num{96.83} & \num{0.00} & ja \\
+\num{20262030} & \num{96.86} & \num{0.03} & nein \\
+\num{20262031} & \num{96.89} & \num{0.06} & nein \\
+\bottomrule
+\end{tabularx}
+\endgroup

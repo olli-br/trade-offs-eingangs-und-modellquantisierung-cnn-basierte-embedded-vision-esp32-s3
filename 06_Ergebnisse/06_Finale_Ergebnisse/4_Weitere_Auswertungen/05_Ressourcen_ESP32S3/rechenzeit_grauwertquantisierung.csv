@@ -1,0 +1,21 @@
+messung,aufloesung,zielspeicher,vorschrift,bildquelle,ausfuehrung,kamerabilder,median_us,min_us,max_us,abweichende_pixel
+128_8qat,128,PSRAM,8bit_direct,8 Bit,direkt,12,103.3541667,86.0625,106.2083333,0
+128_8qat,128,PSRAM,cut_direct,4 Bit A,direkt,12,210.4791667,171.8541667,212.9166667,0
+128_8qat,128,PSRAM,cut_packed,4 Bit A,mit Packen und Entpacken,12,978.5833333,789.9166667,980.9166667,0
+128_8qat,128,PSRAM,round_direct,4 Bit R,direkt,12,982.4791667,892.9375,1089.020833,0
+128_8qat,128,PSRAM,round_packed,4 Bit R,mit Packen und Entpacken,12,1442.927083,1167.583333,1447.25,0
+128_8qat,128,SRAM,8bit_direct,8 Bit,direkt,12,103.6979167,86.0625,107.0416667,0
+128_8qat,128,SRAM,cut_direct,4 Bit A,direkt,12,205.5,171.8541667,209.1041667,0
+128_8qat,128,SRAM,cut_packed,4 Bit A,mit Packen und Entpacken,12,956.1770833,789.9166667,960.4375,0
+128_8qat,128,SRAM,round_direct,4 Bit R,direkt,12,977.6770833,892.8125,1073.020833,0
+128_8qat,128,SRAM,round_packed,4 Bit R,mit Packen und Entpacken,12,1410.09375,1167.583333,1414.770833,0
+8qat_sram,96,PSRAM,8bit_direct,8 Bit,direkt,12,48.47916667,48.45833333,62.33333333,0
+8qat_sram,96,PSRAM,cut_direct,4 Bit A,direkt,12,96.83333333,96.70833333,117.5625,0
+8qat_sram,96,PSRAM,cut_packed,4 Bit A,mit Packen und Entpacken,12,450.0729167,444.3541667,538.8958333,0
+8qat_sram,96,PSRAM,round_direct,4 Bit R,direkt,12,502.3333333,502.3125,606,0
+8qat_sram,96,PSRAM,round_packed,4 Bit R,mit Packen und Entpacken,12,656.9166667,656.7916667,795.4583333,0
+8qat_sram,96,SRAM,8bit_direct,8 Bit,direkt,12,48.55208333,48.45833333,59.54166667,0
+8qat_sram,96,SRAM,cut_direct,4 Bit A,direkt,12,96.83333333,96.70833333,117.6666667,0
+8qat_sram,96,SRAM,cut_packed,4 Bit A,mit Packen und Entpacken,12,450.1145833,444.3541667,536.5,0
+8qat_sram,96,SRAM,round_direct,4 Bit R,direkt,12,502.3854167,502.3125,603.875,0
+8qat_sram,96,SRAM,round_packed,4 Bit R,mit Packen und Entpacken,12,656.9270833,656.7916667,791.7291667,0

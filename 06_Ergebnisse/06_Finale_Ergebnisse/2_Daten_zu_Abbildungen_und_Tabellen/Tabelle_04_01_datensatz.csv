@@ -1,0 +1,4 @@
+teil,bilder,anteil_prozent,aufnahmegruppen,szenen_mit_objekten,gruppen_ohne_objekte,unabhaengige_einheiten,verifikationsbilder
+Training,1440,60,288,84,36,120,0
+Validierung,480,20,96,28,12,40,24
+Test,480,20,96,28,12,40,0

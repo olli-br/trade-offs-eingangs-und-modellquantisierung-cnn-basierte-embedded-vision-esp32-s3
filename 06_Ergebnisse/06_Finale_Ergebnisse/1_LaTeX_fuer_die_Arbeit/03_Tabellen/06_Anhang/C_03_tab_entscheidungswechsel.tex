@@ -1,0 +1,46 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/C_03_tab_entscheidungswechsel.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle C_03: Entscheidungswechsel zwischen FP32, PTQ und QAT
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_C_03_entscheidungswechsel.csv
+% Label: tab:entscheidungswechsel
+% Bildunterschrift (Vorschlag):
+%   Entscheidungswechsel zwischen zwei Modellen derselben Bildquelle auf den \num{480} Testbildern, Mittel über
+%   fünf Seeds: Anteil geänderter Labelentscheidungen (\num{1440} je Seed) und Zustandsvorhersagen, Zahl der
+%   Labelentscheidungen je Seed, die von richtig zu falsch beziehungsweise umgekehrt wechseln, und mittlere
+%   absolute Änderung der Wahrscheinlichkeiten.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lYrrrrr@{}}
+\toprule
+\textbf{Vergleich} & \textbf{Bildquelle} & \begin{tabular}[b]{@{}r@{}}\textbf{geänderte}\\\textbf{Labels in \%}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{geänderte}\\\textbf{Zustände in \%}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{richtig}\\\textbf{$\rightarrow$ falsch}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{falsch}\\\textbf{$\rightarrow$ richtig}\end{tabular} & \begin{tabular}[b]{@{}r@{}}\textbf{mittlere}\\\textbf{$|\Delta p|$}\end{tabular} \\
+\midrule
+FP32 $\rightarrow$ PTQ & 8 Bit & \num{4.79} & \num{11.83} & \num{52.6} & \num{16.4} & \num{0.051} \\
+ & 4 Bit R & \num{6.93} & \num{18.13} & \num{81.2} & \num{18.6} & \num{0.076} \\
+ & 4 Bit A & \num{12.21} & \num{34.17} & \num{156.0} & \num{19.8} & \num{0.124} \\
+\addlinespace
+FP32 $\rightarrow$ QAT & 8 Bit & \num{1.29} & \num{3.42} & \num{4.8} & \num{13.8} & \num{0.015} \\
+ & 4 Bit R & \num{1.58} & \num{4.38} & \num{6.4} & \num{16.4} & \num{0.020} \\
+ & 4 Bit A & \num{1.69} & \num{4.75} & \num{6.8} & \num{17.6} & \num{0.020} \\
+\addlinespace
+PTQ $\rightarrow$ QAT & 8 Bit & \num{4.69} & \num{11.54} & \num{11.2} & \num{56.4} & \num{0.048} \\
+ & 4 Bit R & \num{6.93} & \num{18.13} & \num{13.6} & \num{86.2} & \num{0.074} \\
+ & 4 Bit A & \num{11.74} & \num{32.96} & \num{11.0} & \num{158.0} & \num{0.120} \\
+\bottomrule
+\end{tabularx}
+\endgroup

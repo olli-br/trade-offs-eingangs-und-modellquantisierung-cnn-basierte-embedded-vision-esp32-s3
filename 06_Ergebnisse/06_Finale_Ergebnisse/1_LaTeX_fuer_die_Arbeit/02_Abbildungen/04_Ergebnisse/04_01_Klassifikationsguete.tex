@@ -1,0 +1,74 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/02_Abbildungen/04_Ergebnisse/04_01_Klassifikationsguete.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Abbildung 04_01: Klassifikationsgüte der neun Hauptkonfigurationen
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Abbildung_04_01_Klassifikationsguete.csv
+% Label: fig:guete
+% Bildunterschrift (Vorschlag):
+%   Makro-F1-Wert (links) und Exact-Match-Rate (rechts) der neun Hauptkonfigurationen auf den Testdaten
+%   ($96\times96$ Pixel). Markierung: Mittelwert über fünf Trainingsseeds, Fehlerbalken: kleinster und größter
+%   Wert der fünf Seeds. Die y-Achsen beginnen nicht bei null.
+
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=19mm},
+  width=58mm, height=58mm, scale only axis,
+  tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  grid style={draw=MidGray!25}, axis lines=left,
+  /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+  /pgf/number format/min exponent for 1000 sep=4,
+  xmin=0.45, xmax=3.55, xtick={1,2,3}, xticklabels={FP32,PTQ,QAT},
+  major x tick style={draw=none}, ymajorgrids,
+  error bars/y dir=both, error bars/y explicit,
+  error bars/error bar style={line width=0.6pt},
+  error bars/error mark options={rotate=90, mark size=2.0pt, line width=0.6pt}]
+\nextgroupplot[ylabel={Makro-F1-Wert in \%}, ymin=88.0, ymax=100, ytick={88.0,90.0,...,100}, legend to name=leg:guete, legend columns=3, legend style={draw=none, fill=none, font=\footnotesize, inner sep=0pt, /tikz/every even column/.append style={column sep=5mm}}]
+\addplot[only marks, mark=*, mark size=2.3pt, color=THWSdark] coordinates {
+    (0.78,98.021) += (0,0.043) -= (0,0.028)
+    (1.78,95.416) += (0,0.876) -= (0,0.770)
+    (2.78,98.642) += (0,0.178) -= (0,0.164)
+  };
+\addlegendentry{8-Bit-Bildquelle}
+\addplot[only marks, mark=square*, mark size=2.1pt, color=THWSorange] coordinates {
+    (1.00,97.390) += (0,0.521) -= (0,0.286)
+    (2.00,93.196) += (0,0.902) -= (0,1.234)
+    (3.00,98.089) += (0,0.254) -= (0,0.293)
+  };
+\addlegendentry{4 Bit durch Rundung (R)}
+\addplot[only marks, mark=triangle*, mark size=2.8pt, color=AkzentBlau] coordinates {
+    (1.22,97.521) += (0,0.458) -= (0,0.394)
+    (2.22,89.472) += (0,0.594) -= (0,0.455)
+    (3.22,98.284) += (0,0.263) -= (0,0.467)
+  };
+\addlegendentry{4 Bit durch Abschneiden (A)}
+\nextgroupplot[ylabel={Exact-Match-Rate in \%}, ymin=60.0, ymax=100, ytick={60.0,70.0,...,100}]
+\addplot[only marks, mark=*, mark size=2.3pt, color=THWSdark] coordinates {
+    (0.78,95.000) += (0,0.208) -= (0,0.208)
+    (1.78,89.375) += (0,1.250) -= (0,1.458)
+    (2.78,96.458) += (0,0.625) -= (0,0.833)
+  };
+\addplot[only marks, mark=square*, mark size=2.1pt, color=THWSorange] coordinates {
+    (1.00,93.417) += (0,1.375) -= (0,0.500)
+    (2.00,82.333) += (0,1.417) -= (0,1.917)
+    (3.00,95.000) += (0,0.625) -= (0,0.833)
+  };
+\addplot[only marks, mark=triangle*, mark size=2.8pt, color=AkzentBlau] coordinates {
+    (1.22,93.542) += (0,0.833) -= (0,0.625)
+    (2.22,66.042) += (0,2.292) -= (0,1.875)
+    (3.22,95.375) += (0,1.083) -= (0,1.625)
+  };
+\end{groupplot}
+\node[anchor=south, yshift=2mm] at ($(group c1r1.north)!0.5!(group c2r1.north)$) {\pgfplotslegendfromname{leg:guete}};
+\end{tikzpicture}

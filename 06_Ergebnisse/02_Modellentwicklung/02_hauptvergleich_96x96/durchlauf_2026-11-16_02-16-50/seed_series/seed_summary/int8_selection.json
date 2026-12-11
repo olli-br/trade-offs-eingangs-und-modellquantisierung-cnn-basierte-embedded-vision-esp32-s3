@@ -1,0 +1,265 @@
+{
+  "selected_int8_method": "QAT",
+  "decided_by": "validation_macro_f1",
+  "rule": "hoeherer gewichteter Validierungs-Macro-F1 ueber 8 Bit, 4 Bit Round/Cut und 5 Seeds; Gleichstand -> niedrigeres Validierungs-BCE; erneuter Gleichstand -> PTQ",
+  "pooled_validation": [
+    {
+      "method": "PTQ",
+      "validation_macro_f1": 0.9352822021025193,
+      "validation_bce": 0.2550275240918086
+    },
+    {
+      "method": "QAT",
+      "validation_macro_f1": 0.986891090009817,
+      "validation_bce": 0.04847808239229322
+    }
+  ],
+  "per_variant_preference_info_only": {
+    "4bit_cut": "QAT",
+    "4bit_round": "QAT",
+    "8bit": "QAT"
+  },
+  "per_seed": [
+    {
+      "seed": 20262027,
+      "input_variant": "8bit",
+      "method": "PTQ",
+      "validation_macro_f1": 0.9525516752976584,
+      "validation_bce": 0.17952065242981283,
+      "weight": 0.5
+    },
+    {
+      "seed": 20262027,
+      "input_variant": "8bit",
+      "method": "QAT",
+      "validation_macro_f1": 0.9910024154589372,
+      "validation_bce": 0.03137140376428639,
+      "weight": 0.5
+    },
+    {
+      "seed": 20262027,
+      "input_variant": "4bit_round",
+      "method": "PTQ",
+      "validation_macro_f1": 0.9223441209735508,
+      "validation_bce": 0.32737099408363873,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262027,
+      "input_variant": "4bit_round",
+      "method": "QAT",
+      "validation_macro_f1": 0.9805779360743224,
+      "validation_bce": 0.0722384816307609,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262027,
+      "input_variant": "4bit_cut",
+      "method": "PTQ",
+      "validation_macro_f1": 0.8968844714592147,
+      "validation_bce": 0.39472849692515594,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262027,
+      "input_variant": "4bit_cut",
+      "method": "QAT",
+      "validation_macro_f1": 0.988281929531876,
+      "validation_bce": 0.03893824694832614,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262028,
+      "input_variant": "8bit",
+      "method": "PTQ",
+      "validation_macro_f1": 0.9459729642100464,
+      "validation_bce": 0.20208464096633208,
+      "weight": 0.5
+    },
+    {
+      "seed": 20262028,
+      "input_variant": "8bit",
+      "method": "QAT",
+      "validation_macro_f1": 0.9875341669715688,
+      "validation_bce": 0.05460165830443143,
+      "weight": 0.5
+    },
+    {
+      "seed": 20262028,
+      "input_variant": "4bit_round",
+      "method": "PTQ",
+      "validation_macro_f1": 0.9167604025187622,
+      "validation_bce": 0.3952213704410869,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262028,
+      "input_variant": "4bit_round",
+      "method": "QAT",
+      "validation_macro_f1": 0.983402489626556,
+      "validation_bce": 0.06504375844446049,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262028,
+      "input_variant": "4bit_cut",
+      "method": "PTQ",
+      "validation_macro_f1": 0.9030548672339718,
+      "validation_bce": 0.3738335962733435,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262028,
+      "input_variant": "4bit_cut",
+      "method": "QAT",
+      "validation_macro_f1": 0.9860078461773376,
+      "validation_bce": 0.04782405276398868,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262029,
+      "input_variant": "8bit",
+      "method": "PTQ",
+      "validation_macro_f1": 0.9523474816498072,
+      "validation_bce": 0.18364778413067886,
+      "weight": 0.5
+    },
+    {
+      "seed": 20262029,
+      "input_variant": "8bit",
+      "method": "QAT",
+      "validation_macro_f1": 0.990318077274599,
+      "validation_bce": 0.030202802853506204,
+      "weight": 0.5
+    },
+    {
+      "seed": 20262029,
+      "input_variant": "4bit_round",
+      "method": "PTQ",
+      "validation_macro_f1": 0.9302752862752864,
+      "validation_bce": 0.28891048507871364,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262029,
+      "input_variant": "4bit_round",
+      "method": "QAT",
+      "validation_macro_f1": 0.9784783223891286,
+      "validation_bce": 0.07194709048944634,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262029,
+      "input_variant": "4bit_cut",
+      "method": "PTQ",
+      "validation_macro_f1": 0.914650207994156,
+      "validation_bce": 0.33914705042168836,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262029,
+      "input_variant": "4bit_cut",
+      "method": "QAT",
+      "validation_macro_f1": 0.9838759881132764,
+      "validation_bce": 0.052181470818385825,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262030,
+      "input_variant": "8bit",
+      "method": "PTQ",
+      "validation_macro_f1": 0.96948937457876,
+      "validation_bce": 0.08267720245424108,
+      "weight": 0.5
+    },
+    {
+      "seed": 20262030,
+      "input_variant": "8bit",
+      "method": "QAT",
+      "validation_macro_f1": 0.9909873227641572,
+      "validation_bce": 0.025556603957955372,
+      "weight": 0.5
+    },
+    {
+      "seed": 20262030,
+      "input_variant": "4bit_round",
+      "method": "PTQ",
+      "validation_macro_f1": 0.9163769010888247,
+      "validation_bce": 0.38526160743116417,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262030,
+      "input_variant": "4bit_round",
+      "method": "QAT",
+      "validation_macro_f1": 0.980552577629822,
+      "validation_bce": 0.05798499766879181,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262030,
+      "input_variant": "4bit_cut",
+      "method": "PTQ",
+      "validation_macro_f1": 0.9080396908841404,
+      "validation_bce": 0.39683793563484066,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262030,
+      "input_variant": "4bit_cut",
+      "method": "QAT",
+      "validation_macro_f1": 0.9868213226610304,
+      "validation_bce": 0.05380429473989113,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262031,
+      "input_variant": "8bit",
+      "method": "PTQ",
+      "validation_macro_f1": 0.9716083750461908,
+      "validation_bce": 0.07837912989581165,
+      "weight": 0.5
+    },
+    {
+      "seed": 20262031,
+      "input_variant": "8bit",
+      "method": "QAT",
+      "validation_macro_f1": 0.9889332782293244,
+      "validation_bce": 0.0427561123579736,
+      "weight": 0.5
+    },
+    {
+      "seed": 20262031,
+      "input_variant": "4bit_round",
+      "method": "PTQ",
+      "validation_macro_f1": 0.9113196003868892,
+      "validation_bce": 0.39844885743615305,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262031,
+      "input_variant": "4bit_round",
+      "method": "QAT",
+      "validation_macro_f1": 0.9833553062885878,
+      "validation_bce": 0.0915298845592362,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262031,
+      "input_variant": "4bit_cut",
+      "method": "PTQ",
+      "validation_macro_f1": 0.9019987516706656,
+      "validation_bce": 0.34817126835663537,
+      "weight": 0.25
+    },
+    {
+      "seed": 20262031,
+      "input_variant": "4bit_cut",
+      "method": "QAT",
+      "validation_macro_f1": 0.9889175603072308,
+      "validation_bce": 0.04909220730627072,
+      "weight": 0.25
+    }
+  ],
+  "uses_test_data": false
+}

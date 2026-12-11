@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "design": "fp32_ptq_qat_equal_budget",
+  "calibration_selection_seed": 90271027,
+  "calibration_image_count": 320,
+  "batch_size": 32,
+  "optimizer_updates": {
+    "head_optimizer_steps": 1800,
+    "finetune_optimizer_steps": 1440,
+    "final_fp32_optimizer_steps": 2160,
+    "final_qat_optimizer_steps": 2160
+  },
+  "total_optimizer_updates_per_model": 5400,
+  "identical_across_variants": [
+    "training_original_images",
+    "training_augmented_images",
+    "training_samples_total",
+    "head_epochs_run",
+    "finetune_epochs_run",
+    "final_fp32_epochs_run",
+    "final_qat_epochs_run",
+    "head_optimizer_steps",
+    "finetune_optimizer_steps",
+    "final_fp32_optimizer_steps",
+    "final_qat_optimizer_steps",
+    "shuffle_fingerprint_head",
+    "shuffle_fingerprint_finetune",
+    "shuffle_fingerprint_final"
+  ],
+  "validation_used_for": "nichts in diesem Lauf (INT8-Wahl erst in der Aggregation)"
+}

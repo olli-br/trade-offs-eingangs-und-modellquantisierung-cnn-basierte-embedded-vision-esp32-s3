@@ -1,0 +1,80 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/02_Abbildungen/04_Ergebnisse/04_02_Quantisierungseffekte.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Abbildung 04_02: Gepaarte Effekte der Eingangs- und Modellquantisierung auf den Makro-F1-Wert
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Abbildung_04_02_Quantisierungseffekte.csv
+% Label: fig:quantisierungseffekte
+% Bildunterschrift (Vorschlag):
+%   Gepaarte Änderung des Makro-F1-Werts (Zielkonfiguration minus Referenz, Mittel über fünf Seeds) für den
+%   Einfluss der Bildquelle (Z2), der Modellquantisierung (Z3) und deren Wechselwirkung (Z4). R: 4~Bit durch
+%   Rundung, A: 4~Bit durch Abschneiden, A$-$R: Unterschied der beiden 4-Bit-Kennlinien. Fehlerbalken:
+%   95-\%-Intervall aus dem gekreuzten Bootstrap über Testszenen und Seeds. Grau hinterlegt ist die
+%   Relevanzschwelle von $\pm$\num{1}~Prozentpunkt. Die Einordnung beruht zusätzlich auf dem 90-\%-Intervall
+%   (\cref{tab:kontraste}).
+
+\begin{tikzpicture}
+\begin{axis}[
+  width=134mm, height=66mm, scale only axis,
+  tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  grid style={draw=MidGray!25}, axis lines=left,
+  /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+  /pgf/number format/min exponent for 1000 sep=4,
+  xmin=0.2, xmax=26.2, ymin=-12, ymax=2, ytick={-12,-10,...,2},
+  ymajorgrids, major x tick style={draw=none},
+  xtick={1.0,2.0,3.0,4.5,5.5,6.5,8.0,9.0,10.0,12.2,13.2,14.2,15.7,16.7,17.7,19.9,20.9,21.9,23.4,24.4,25.4},
+  xticklabels={{R},{A},{A$-$R},{R},{A},{A$-$R},{R},{A},{A$-$R},{8},{R},{A},{8},{R},{A},{R},{A},{A$-$R},{R},{A},{A$-$R}},
+  xticklabel style={font=\tiny, align=center},
+  ylabel={Änderung des Makro-F1-Werts\\in Prozentpunkten}, ylabel style={align=center},
+  clip=false]
+\fill[MidGray!14] (axis cs:0.2,-1) rectangle (axis cs:26.2,1);
+\draw[MidGray, dashed, line width=0.5pt] (axis cs:0.2,1) -- (axis cs:26.2,1);
+\draw[MidGray, dashed, line width=0.5pt] (axis cs:0.2,-1) -- (axis cs:26.2,-1);
+\draw[THWSdark!80, line width=0.5pt] (axis cs:0.2,0) -- (axis cs:26.2,0);
+\addplot[ybar, bar width=4.6mm, fill=THWSorange!80, draw=THWSorange, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(1.0,-0.631) += (0,0.746) -= (0,0.856)};
+\addplot[ybar, bar width=4.6mm, fill=AkzentBlau!80, draw=AkzentBlau, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(2.0,-0.500) += (0,1.068) -= (0,1.105)};
+\addplot[ybar, bar width=4.6mm, fill=MidGray!35, draw=MidGray, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(3.0,0.131) += (0,1.204) -= (0,1.125)};
+\addplot[ybar, bar width=4.6mm, fill=THWSorange!80, draw=THWSorange, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(4.5,-2.220) += (0,2.055) -= (0,2.104)};
+\addplot[ybar, bar width=4.6mm, fill=AkzentBlau!80, draw=AkzentBlau, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(5.5,-5.945) += (0,2.276) -= (0,1.931)};
+\addplot[ybar, bar width=4.6mm, fill=MidGray!35, draw=MidGray, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(6.5,-3.725) += (0,1.984) -= (0,1.514)};
+\addplot[ybar, bar width=4.6mm, fill=THWSorange!80, draw=THWSorange, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(8.0,-0.553) += (0,0.734) -= (0,0.806)};
+\addplot[ybar, bar width=4.6mm, fill=AkzentBlau!80, draw=AkzentBlau, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(9.0,-0.358) += (0,0.865) -= (0,1.006)};
+\addplot[ybar, bar width=4.6mm, fill=MidGray!35, draw=MidGray, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(10.0,0.194) += (0,0.842) -= (0,0.940)};
+\addplot[ybar, bar width=4.6mm, fill=THWSdark!70, draw=THWSdark, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(12.2,-2.605) += (0,2.534) -= (0,3.116)};
+\addplot[ybar, bar width=4.6mm, fill=THWSorange!80, draw=THWSorange, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(13.2,-4.194) += (0,1.980) -= (0,2.314)};
+\addplot[ybar, bar width=4.6mm, fill=AkzentBlau!80, draw=AkzentBlau, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(14.2,-8.050) += (0,1.813) -= (0,1.904)};
+\addplot[ybar, bar width=4.6mm, fill=THWSdark!70, draw=THWSdark, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(15.7,0.621) += (0,0.637) -= (0,0.511)};
+\addplot[ybar, bar width=4.6mm, fill=THWSorange!80, draw=THWSorange, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(16.7,0.699) += (0,0.706) -= (0,0.523)};
+\addplot[ybar, bar width=4.6mm, fill=AkzentBlau!80, draw=AkzentBlau, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(17.7,0.763) += (0,0.760) -= (0,0.665)};
+\addplot[ybar, bar width=4.6mm, fill=THWSorange!80, draw=THWSorange, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(19.9,-1.589) += (0,2.165) -= (0,2.128)};
+\addplot[ybar, bar width=4.6mm, fill=AkzentBlau!80, draw=AkzentBlau, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(20.9,-5.445) += (0,2.944) -= (0,2.697)};
+\addplot[ybar, bar width=4.6mm, fill=MidGray!35, draw=MidGray, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(21.9,-3.855) += (0,2.081) -= (0,1.871)};
+\addplot[ybar, bar width=4.6mm, fill=THWSorange!80, draw=THWSorange, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(23.4,0.078) += (0,0.597) -= (0,0.586)};
+\addplot[ybar, bar width=4.6mm, fill=AkzentBlau!80, draw=AkzentBlau, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(24.4,0.142) += (0,0.792) -= (0,0.805)};
+\addplot[ybar, bar width=4.6mm, fill=MidGray!35, draw=MidGray, error bars/.cd, y dir=both, y explicit, error bar style={THWSdark, line width=0.5pt}, error mark options={rotate=90, THWSdark, mark size=1.6pt, line width=0.5pt}] coordinates {(25.4,0.063) += (0,0.809) -= (0,0.797)};
+\node[anchor=north, font=\scriptsize, yshift=-4.2mm] at (axis cs:2.00,-12) {FP32};
+\node[anchor=north, font=\scriptsize, yshift=-4.2mm] at (axis cs:5.50,-12) {PTQ};
+\node[anchor=north, font=\scriptsize, yshift=-4.2mm] at (axis cs:9.00,-12) {QAT};
+\node[anchor=north, font=\scriptsize, yshift=-4.2mm] at (axis cs:13.20,-12) {PTQ};
+\node[anchor=north, font=\scriptsize, yshift=-4.2mm] at (axis cs:16.70,-12) {QAT};
+\node[anchor=north, font=\scriptsize, yshift=-4.2mm] at (axis cs:20.90,-12) {PTQ};
+\node[anchor=north, font=\scriptsize, yshift=-4.2mm] at (axis cs:24.40,-12) {QAT};
+\node[anchor=north, font=\footnotesize, yshift=-8.4mm] at (axis cs:5.50,-12) {Z2: Bildquelle (4~Bit $-$ 8~Bit, A $-$ R)};
+\node[anchor=north, font=\footnotesize, yshift=-8.4mm] at (axis cs:14.95,-12) {Z3: INT8 $-$ FP32};
+\node[anchor=north, font=\footnotesize, yshift=-8.4mm] at (axis cs:22.65,-12) {Z4: Wechselwirkung};
+\draw[MidGray!60, densely dotted] (axis cs:11.10,-12) -- (axis cs:11.10,2);
+\draw[MidGray!60, densely dotted] (axis cs:18.80,-12) -- (axis cs:18.80,2);
+\node[anchor=south west, font=\scriptsize, text=MidGray, inner sep=1pt] at (axis cs:0.2,1) {Relevanzschwelle $\pm$\num{1}~Prozentpunkt};
+\end{axis}
+\end{tikzpicture}

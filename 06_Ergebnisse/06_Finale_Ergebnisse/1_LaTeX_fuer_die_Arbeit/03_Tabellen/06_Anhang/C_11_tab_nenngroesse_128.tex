@@ -1,0 +1,39 @@
+% =============================================================================
+% Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+% =============================================================================
+%
+% Projektpfad:
+%   01_Schriftliche_Arbeit/01_LaTeX/03_Tabellen/06_Anhang/C_11_tab_nenngroesse_128.tex
+%
+% Autor:   Oliver Braun
+% GitHub:  https://github.com/olli-br
+% Jahr:    2026
+%
+% Copyright (c) 2026 Oliver Braun. Alle Rechte vorbehalten.
+% =============================================================================
+
+% Tabelle C_11: Exact-Match-Rate je Nenngröße bei 128 × 128 Pixeln
+% Automatisch erzeugt von der Auswertung (AUSWERTUNG_VERSION: BA_ERGEBNISSE).
+% Werte: 2_Daten_zu_Abbildungen_und_Tabellen/Tabelle_C_11_nenngroesse_128.csv
+% Label: tab:nenngroesse_128
+% Bildunterschrift (Vorschlag):
+%   Exact-Match-Rate in Prozent je Nenngröße auf den Testdaten bei $128\times128$ Pixeln, Mittel über fünf
+%   Trainingsseeds. Werte für $96\times96$ Pixel in \cref{tab:nenngroesse}.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{8 Bit}} & \multicolumn{3}{c}{\textbf{4 Bit R}} & \multicolumn{3}{c}{\textbf{4 Bit A}} \\ \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+\textbf{Nenngröße} & \textbf{Bilder} & \textbf{FP32} & \textbf{PTQ} & \textbf{QAT} & \textbf{FP32} & \textbf{PTQ} & \textbf{QAT} & \textbf{FP32} & \textbf{PTQ} & \textbf{QAT} \\
+\midrule
+ohne Objekte & \num{60} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} & \num{100.0} \\
+M2 & \num{105} & \num{89.0} & \num{74.5} & \num{91.8} & \num{86.3} & \num{71.8} & \num{90.3} & \num{88.0} & \num{69.1} & \num{89.5} \\
+M3 & \num{105} & \num{97.0} & \num{93.7} & \num{98.9} & \num{97.9} & \num{95.0} & \num{99.0} & \num{96.0} & \num{92.4} & \num{97.1} \\
+M4 & \num{105} & \num{98.5} & \num{95.0} & \num{98.1} & \num{97.1} & \num{95.8} & \num{97.9} & \num{95.8} & \num{93.0} & \num{96.6} \\
+M5 & \num{105} & \num{99.0} & \num{97.1} & \num{98.9} & \num{98.5} & \num{98.9} & \num{98.5} & \num{97.9} & \num{97.1} & \num{99.2} \\
+\bottomrule
+\end{tabularx}
+\endgroup

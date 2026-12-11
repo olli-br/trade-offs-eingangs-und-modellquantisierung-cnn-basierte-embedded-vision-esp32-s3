@@ -1,0 +1,33 @@
+# =============================================================================
+# Bachelorarbeit | Embedded Vision auf dem ESP32-S3
+# =============================================================================
+#
+# Arbeit:
+#   Systematische Analyse der Trade-offs zwischen Eingangs- und
+#   Modellquantisierung in einer CNN-basierten Embedded-Vision-Pipeline
+#   auf einem ESP32-S3-Mikrocontroller
+#
+# Teilbereich:
+#   Mikrocontroller-Stabilitaetstest (Kamera-Dauertest)
+#
+# Projektpfad:
+#   05_Mikrocontroller_Stabilitaetstest/firmware/main/idf_component.yml
+#
+# Autor:    Oliver Braun
+# GitHub:   https://github.com/olli-br
+# Webseite: http://olli-br.de
+# Jahr:     2026
+#
+# Copyright (c) 2026 Oliver Braun
+# SPDX-License-Identifier: MIT
+# Lizenztext: LICENSE im Hauptordner des Repositorys
+# =============================================================================
+
+
+
+dependencies:
+  idf: ">=5.4,<5.5"
+  espressif/esp-tflite-micro: "1.3.7"
+  espressif/esp-nn: "1.4.0"
+  espressif/esp32_s3_eye: "5.0.2"
+  espressif/esp32-camera: "2.1.7"
